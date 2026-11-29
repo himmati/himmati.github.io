@@ -705,6 +705,8 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 .reel.rend{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b2366,#0b0820)}
 .rec{text-align:center;color:#fff;padding:24px;max-width:320px}.rei{font-size:64px}.rec h3{font:700 26px Amiri,serif;margin:8px 0}.rec p{font-size:15px;line-height:1.8;opacity:.85}.rec .btn{width:100%;margin-top:12px}
 .rsh{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;pointer-events:none}
+.dk .ft b.opt{font-weight:600;font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.14)}html.friday .dk .ft b.opt{background:rgba(212,160,23,.15)}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.mnav .btn{margin:0;min-height:34px}.mnav b{font-size:14px}.mtab em{font-style:normal;text-decoration:underline;cursor:pointer}.mtab i{font-style:normal;font-size:11.5px;opacity:.8}
 </style>
 </head>
 <body>
@@ -1372,15 +1374,18 @@ function myStats(){const a=S.members[S.me]?.adhkar||{};let total=0;for(const d i
   let streak=0;const d=new Date();if(!(a[today()]?.m&&a[today()]?.e))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(a[k]?.m&&a[k]?.e){streak++;d.setDate(d.getDate()-1)}else break}
   return {total,streak}}
+/* في الصباح والمساء: الأذكار اللي عددها ١٠٠ اختيارية، والإتمام يُحسب بدونها */
+const optAd=a=>(S.mode==='m'||S.mode==='e')&&a.n>=100;
+const reqDone=()=>list().every((a,i)=>optAd(a)||(S.left[S.mode+i]??a.n)===0);
 function renderAdhkar(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
-  const L=list();let done=0;
-  $('#adList').innerHTML=L.map((a,i)=>{const k=S.mode+i,left=S.left[k]??a.n;if(left===0)done++;
+  const L=list();let done=0;const need=L.filter(a=>!optAd(a)).length;
+  $('#adList').innerHTML=L.map((a,i)=>{const k=S.mode+i,left=S.left[k]??a.n;if(left===0&&!optAd(a))done++;
     const tx=typeof a.t==='string'?a.t:a.t[S.mode],fa=typeof a.f==='string'?a.f:a.f?.[S.mode];
-    return `<button class="dk ${left===0?'ok':''}" data-k="${k}" data-n="${a.n}" data-i="${i}"><p class="ar">${+PREF.tsk?tx:noTsk(tx)}</p>${fa?`<p class="fd">✦ ${fa}</p>`:''}<div class="ft"><span>${a.s}${a.n>1?' · '+ar(a.n)+' مرات':''}</span><span class="ct">${left===0?'تم':ar(left)}</span></div></button>`}).join('');
-  const p=done/L.length,C=2*Math.PI*30;
+    return `<button class="dk ${left===0?'ok':''}" data-k="${k}" data-n="${a.n}" data-i="${i}"><p class="ar">${+PREF.tsk?tx:noTsk(tx)}</p>${fa?`<p class="fd">✦ ${fa}</p>`:''}<div class="ft"><span>${a.s}${a.n>1?' · '+ar(a.n)+(a.n>10?' مرة':' مرات'):''}${optAd(a)?' · <b class="opt">اختياري</b>':''}</span><span class="ct">${left===0?'تم':ar(left)}</span></div></button>`}).join('');
+  const p=need?done/need:1,C=2*Math.PI*30;
   $('#ring').innerHTML=`<circle cx="36" cy="36" r="30" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 36 36)"/>`;
-  const all=done===L.length;$('#ruleNote').textContent='اضغطي على الذكر كل مرة تقولينه. '+RULE[S.mode]+(S.mode!=='m'&&S.mode!=='e'?'':'. ولو قرأتيها بعد وقتها تاخذين نقطة وحدة')+'.';$('#pt').textContent=`${ar(done)} / ${ar(L.length)} ذكر · ${ar(Math.round(p*100))}٪`;$('#barI').style.width=p*100+'%';
+  const all=done===need;$('#ruleNote').textContent='اضغطي على الذكر كل مرة تقولينه. '+RULE[S.mode]+(S.mode!=='m'&&S.mode!=='e'?'':'. ولو قرأتيها بعد وقتها تاخذين نقطة وحدة')+'.';$('#pt').textContent=`${ar(done)} / ${ar(need)} ذكر · ${ar(Math.round(p*100))}٪`;$('#barI').style.width=p*100+'%';
   $('#fin').innerHTML=all?`<div class="fin"><h3>أتممتِ ${MODE[S.mode]}</h3><p>تقبّل الله منك${S.me?' — '+earnText(S.mode):''}</p><button class="btn" id="again">إعادة من البداية</button></div>`:'';
   const st=myStats();$('#stats').innerHTML=`<div><b>${ar(st.streak)}</b><small>أيام متتالية</small></div><div><b>${ar(st.total)}</b><small>مرات الإتمام</small></div><div><b class="bmini">${(b=>`${gem('ruby',16)}${ar(b.ruby)} ${gem('blue',16)}${ar(b.blue)}`)(S.me?bal(S.me):split(0))}</b><small>رصيدك</small></div>`;
 }
@@ -1391,7 +1396,7 @@ $('#adList').addEventListener('click',e=>{const b=e.target.closest('.dk');if(!b)
   renderAdhkar();
   if(left-1===0){const i=+b.dataset.i,nx=[...document.querySelectorAll('#adList .dk')].slice(i+1).find(x=>!x.classList.contains('ok'));
     if(nx)setTimeout(()=>nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}),250)}
-  if(list().every((a,i)=>(S.left[S.mode+i]??a.n)===0))logAdhkar();});
+  const it=list()[+b.dataset.i];if(left-1===0&&it&&!optAd(it)&&reqDone())logAdhkar();});
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;sky();renderAdhkar()});
 $('#reset').onclick=()=>{list().forEach((a,i)=>delete S.left[S.mode+i]);saveLeft();renderAdhkar()};
 async function logAdhkar(){if(!S.db||!S.me||!S.canWrite)return;
@@ -1420,11 +1425,12 @@ function spinRing(){const n=BDS().length||33;$('#beadRing').style.transform=`rot
 const linked=()=>{const done=S.members[S.me]?.done||{};return S.tasks.filter(t=>t.dz&&t.need&&(t.to==='all'||t.to===S.me)&&!done[t.id])};
 const tprog=id=>+(S.tprog||{})[id]||0;
 $('#bead').onclick=()=>{clack();S.session++;SPIN++;spinRing();S.tally[S.dz]=(S.tally[S.dz]||0)+1;
+  const td=today();if(S.tdk!==td){S.tdk=td;S.tdd={...((S.members[S.me]?.tday||{})[td]||{})}}S.tdd[S.dz]=(S.tdd[S.dz]||0)+1;
   S.tprog=S.tprog||{};for(const t of (S.me?linked():[]))if(t.dz===S.dz&&tprog(t.id)<t.need){S.tprog[t.id]=tprog(t.id)+1;if(S.tprog[t.id]===t.need){setTimeout(()=>{chime();vib([200,80,200]);toast('ما شاء الله! كمّلتِ «'+t.title+'» — تقدرين الحين تعلّمينها من «مهامي»')},150)}}
   renderTb();
   const G=+PREF.goal;if(G&&S.session===G){vib([300,120,300]);chime();toast('ما شاء الله! وصلتِ للهدف '+ar(G))}else vib(S.session%100===0?[40,40,40]:10);
   if(!S.db||!S.me||!S.canWrite)return;S.pending=true;clearTimeout(tWait);
-  tWait=setTimeout(async()=>{await wr(S.db.doc('members/'+S.me).update({tally:{...S.tally},tprog:{...(S.tprog||{})}}));S.pending=false},1500)};
+  tWait=setTimeout(async()=>{await wr(S.db.doc('members/'+S.me).update({tally:{...S.tally},tprog:{...(S.tprog||{})},tday:{[S.tdk||today()]:{...(S.tdd||{})}}}));S.pending=false},1500)};
 $('#zero').onclick=()=>{S.session=0;renderTb()};
 
 /* ===== النقاط ===== */
@@ -1759,7 +1765,7 @@ $('#jum').addEventListener('click',e=>{if(e.target.closest('#kOpen')){openKahf()
 /* دعواتي: تنحفظ في الجوال */
 try{$('#duaT').value=localStorage.getItem('wird-dua')||''}catch(_){}
 let duaW;$('#duaT').addEventListener('input',()=>{clearTimeout(duaW);duaW=setTimeout(()=>{const v=$('#duaT').value.slice(0,1500);try{localStorage.setItem('wird-dua',v)}catch(_){}
-  if(S.db&&S.me&&S.canWrite)S.db.doc('members/'+S.me).update({dua:v,duaAt:Date.now()}).catch(()=>{})},900)});
+  if(S.db&&S.me&&S.canWrite)S.db.doc('members/'+S.me).update({dua:v,duaAt:Date.now(),duaLog:{[today()]:v}}).catch(()=>{})},900)});
 /* تذكير ساعة الاستجابة: قبل أذان المغرب بساعة يوم الجمعة */
 function checkDua(){if(!duaHour()){renderJum();return}const k='wird-duaf-'+today();let f=null;try{f=localStorage.getItem(k)}catch(_){}renderJum();if(f)return;
   try{localStorage.setItem(k,'1')}catch(_){}const t=($('#duaT').value||'').trim();
@@ -1905,9 +1911,8 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
    ${Object.keys(jToday).length?`<p class="mrow"><b>سنن الجمعة:</b> ${JUM.filter(x=>jDone(jToday,x)).map(x=>x[1]).join(' · ')||'—'}${jToday.salawat&&!jDone(jToday,JUM[4])?` (الصلاة على النبي: ${ar(jToday.salawat)}/١٠٠)`:''}</p>`:''}
    <h4>🤲 دعواته</h4>
    ${m.dua?`<div class="mdua">${esc(m.dua)}</div><p class="note" style="margin:4px 0 0">آخر تعديل ${esc(rel(m.duaAt||0))}</p>`:'<p class="note">ما كتب دعاء للحين.</p>'}
-   <h4>🗓️ آخر ٧ أيام</h4>
-   <div class="mtab"><div class="mth"><span>اليوم</span><span>الأذكار</span><span>الصلوات</span></div>${days.map(d=>{const k=dkey(d),a=ad[k]||{},p=pr[k]||{};
-     return `<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)} / ٥</span></div>`}).join('')}</div>
+   <h4>📊 من أول يوم سجّل فيه</h4>${histSum(m)}
+   <h4>🗓️ السجل اليومي كامل</h4><div id="mHist"></div>
    <h4>✅ المهام</h4>
    <p class="mrow">أتمّ ${ar(dn.length)} من ${ar(tasks.length)}</p>
    ${tasks.length?`<div class="mlist">${tasks.slice(0,30).map(t=>`<span class="mchip${m.done?.[t.id]?' ok':''}">${m.done?.[t.id]?'✓ ':''}${esc(t.title)}${t.dz&&t.need&&!m.done?.[t.id]?` <i>${ar(Math.min(+(m.tprog||{})[t.id]||0,t.need))}/${ar(t.need)}</i>`:''}</span>`).join('')}</div>`:''}
@@ -1915,8 +1920,30 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
    ${tally.length?`<div class="mlist">${tally.map(([k,v])=>`<span class="mchip">${esc(DZ[k]||k)} <i>${ar(v)}</i></span>`).join('')}</div>`:'<p class="note">ما سبّح للحين.</p>'}
    <h4>🎬 ريلز وجوائز</h4>
    <p class="mrow">شاف ${ar(seen)} ريلز · فتح ${ar(gifts)} جائزة</p>`;
-  $('#mdet').hidden=false;$('#mdetB').scrollTop=0}
+  $('#mdet').hidden=false;$('#mdetB').scrollTop=0;HU=uid;HM=0;drawHist()}
 $('#mdetX').onclick=()=>{$('#mdet').hidden=true};
+/* السجل الكامل: كل الأيام من أول تسجيل، شهر شهر */
+const pk=k=>{const [y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d)};
+function allDays(m){const ks=new Set([...Object.keys(m.adhkar||{}),...Object.keys(m.prayers||{}),...Object.keys(m.tday||{}),...Object.keys(m.jum||{}),...Object.keys(m.duaLog||{})].filter(k=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)));
+  let first=m.joined?new Date(m.joined):null;for(const k of ks){const d=pk(k);if(!first||d<first)first=d}return {ks,first:first||new Date()}}
+const dw=n=>n>=3&&n<=10?'أيام':'يوم';
+function histSum(m){const {ks,first}=allDays(m),ad=m.adhkar||{},pr=m.prayers||{},cnt={};let act=0,prays=0,tb=0;
+  for(const k of ks){const a=ad[k]||{},p=pr[k]||{},t=(m.tday||{})[k]||{};const n=Object.keys(ADN).filter(x=>a[x]).length,pp=Object.keys(PNM).filter(x=>p[x]).length;if(n||pp||Object.keys(t).length||Object.keys((m.jum||{})[k]||{}).length||(m.duaLog||{})[k])act++;prays+=pp;
+    Object.keys(ADN).forEach(x=>{if(a[x])cnt[x]=(cnt[x]||0)+1});tb+=Object.values(t).reduce((x,y)=>x+(+y||0),0)}
+  const days=Math.max(1,Math.round((Date.now()-first)/864e5)+1);
+  return `<p class="mrow">من ${first.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'})} · ${ar(days)} ${dw(days)}، نشِط منها <b>${ar(act)}</b> ${dw(act)}</p>
+   <div class="mlist">${Object.keys(ADN).map(x=>`<span class="mchip">${ADN[x]} <i>${ar(cnt[x]||0)}</i></span>`).join('')}<span class="mchip">🕌 الصلوات <i>${ar(prays)}</i></span><span class="mchip">📿 تسبيح مسجّل يوميًا <i>${ar(tb)}</i></span></div>`}
+let HU=null,HM=0;
+function drawHist(){const el=$('#mHist');if(!el||!HU)return;const m=S.members[HU]||{},{first}=allDays(m),ad=m.adhkar||{},pr=m.prayers||{},td=m.tday||{},jm=m.jum||{},dl=m.duaLog||{};
+  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()-HM,1),last=new Date(base.getFullYear(),base.getMonth()+1,0);
+  const firstM=new Date(first.getFullYear(),first.getMonth(),1),maxHM=(now.getFullYear()-firstM.getFullYear())*12+now.getMonth()-firstM.getMonth();
+  const rows=[];for(let d=new Date(Math.min(last,now));d>=base&&d>=new Date(first.getFullYear(),first.getMonth(),first.getDate());d.setDate(d.getDate()-1)){const k=dkey(d),a=ad[k]||{},p=pr[k]||{},t=td[k]||{},j=jm[k]||{};
+    const tbn=Object.values(t).reduce((x,y)=>x+(+y||0),0),jn=JUM.filter(x=>jDone(j,x)).length;
+    rows.push(`<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}${jn?` · ✨ سنن الجمعة ${ar(jn)}/${ar(JUM.length)}`:''}${dl[k]?` · 🤲 <em title="${esc(dl[k])}">دعاء</em>`:''}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)}/٥${tbn?`<br><i>📿${ar(tbn)}</i>`:''}</span></div>`)}
+  el.innerHTML=`<div class="mnav"><button type="button" class="btn sm" data-hm="1" ${HM>=maxHM?'disabled':''}>‹ الشهر اللي قبل</button><b>${base.toLocaleDateString('ar-SA',{month:'long',year:'numeric'})}</b><button type="button" class="btn sm" data-hm="-1" ${HM<=0?'disabled':''}>اللي بعده ›</button></div>
+   <div class="mtab"><div class="mth"><span>اليوم</span><span>الأذكار</span><span>الصلوات</span></div>${rows.join('')||'<div><span>—</span><span>ما فيه سجل هالشهر</span><span></span></div>'}</div>`}
+$('#mdetB').addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(b&&!b.disabled){HM+=+b.dataset.hm;drawHist()}
+  const em=e.target.closest('.mtab em[title]');if(em)toast(em.title.slice(0,200))});
 $('#board').addEventListener('click',e=>{if(!S.admin)return;const r=e.target.closest('[data-uid]');if(r)openMember(r.dataset.uid)});
 /* ===== صفحة المنظم: كل قسم خانة تنفتح وتنقفل ===== */
 (()=>{const v=$('#v-admin');if(!v)return;let OPEN={};try{OPEN=JSON.parse(localStorage.getItem('wird-acc')||'{}')}catch(_){}
@@ -2401,7 +2428,7 @@ function start(u,fs){if(S.started===u.uid)return;S.started=u.uid;
   sub(db.collection('bonus').onSnapshot(s=>{S.bonus=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));render()},err));
   sub(db.collection('members').onSnapshot(s=>{
     S.members={};s.docs.forEach(d=>S.members[d.id]=d.data());
-    const mine=S.members[S.me];if(mine&&!S.pending){S.tally={...(mine.tally||{})};S.tprog={...(mine.tprog||{})}}
+    const mine=S.members[S.me];if(mine&&!S.pending){S.tally={...(mine.tally||{})};S.tprog={...(mine.tprog||{})};S.tdk=today();S.tdd={...((mine.tday||{})[S.tdk]||{})}}
     if(mine?.prefs&&!S.prefLoaded){S.prefLoaded=true;Object.assign(PREF,mine.prefs);try{localStorage.setItem('wird-prefs',JSON.stringify(PREF))}catch(_){}applyPrefs()}
     if(mine&&S.admin&&mine.org!==true&&!S.emSaved){S.emSaved=true;db.doc('members/'+S.me).update({org:true}).catch(()=>{})}
     if(mine&&!mine.profile?.name&&!S.asked){S.asked=true;location.hash='profile'}
