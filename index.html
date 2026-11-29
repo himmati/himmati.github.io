@@ -700,6 +700,11 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 .rtip{direction:ltr}.rtip .rz,.rtb{direction:rtl}
 .rtb{grid-column:1/-1;padding:12px 14px;font-size:13.5px;line-height:1.8}.rtip .btn{grid-column:1/-1;margin:0 16px calc(24px + env(safe-area-inset-bottom))}
 .dupw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;margin-bottom:10px;border-radius:18px;background:rgba(255,120,120,.14);border:1px solid rgba(255,120,120,.4);font-size:14px}.dupw.ok{background:rgba(255,255,255,.06);border-color:var(--line)}.dupw .btn{margin:0}
+
+/* ===== نهاية الريلز / ما تمت مشاهدته ===== */
+.reel.rend{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b2366,#0b0820)}
+.rec{text-align:center;color:#fff;padding:24px;max-width:320px}.rei{font-size:64px}.rec h3{font:700 26px Amiri,serif;margin:8px 0}.rec p{font-size:15px;line-height:1.8;opacity:.85}.rec .btn{width:100%;margin-top:12px}
+.rsh{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -907,7 +912,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
     </form>
 
     <h2>إدارة الريلز 🎬</h2>
-    <p class="note">من هنا ترتّبين الريلز والمنشورات، وتخفينها، وتشوفين مين شافها. شاشة الريلز نفسها نظيفة: فيديو وخط بس.</p>
+    <p class="note">الريلز تطلع للأعضاء بترتيب عشوائي، واللي يشوفه العضو ينتقل عنده لخانة «ما تمت مشاهدته». من هنا تخفينها، وتحددين مين يشوفها، وتشوفين مين شافها. شاشة الريلز نفسها نظيفة: فيديو وخط بس.</p>
     <div id="rDup"></div>
     <div id="rAdm"></div>
     <h2>إضافة ريلز 🎬</h2>
@@ -1939,7 +1944,7 @@ const TOUR0=[
  {sel:'#pray',v:'adhkar',t:'🕌 مواقيت الصلاة',d:'تشوفين الصلاة القادمة وكم باقي عليها. سجّلي صلاتك في وقتها وتاخذين نقطتين. واختاري مدينتك من الزر اللي فوق.'},
  {sel:'nav a[data-v=tasbeeh]',v:'tasbeeh',t:'📿 المسبحة',d:'اضغطي على الدائرة مع كل تسبيحة، وتقدرين تغيّرين الذكر من تحت.'},
  {sel:'nav a[data-v=tasks]',v:'tasks',t:'✅ مهامي',d:'المهام اللي ترسلها لك المنظمة. لو شفتي مهمة عليها 🔒 يعني لازم تكمّلين عددها من المسبحة أول، اضغطي «كمّليها من المسبحة» وبعدها ينفتح زر «أتممتها».'},
- {sel:'#navPosts',v:'adhkar',t:'🎬 ريلز',d:'فيديوهات ومنشورات. النقطة الذهبية على الزر تعني فيه شي جديد. أول ما تفتحينه بنوريك كيف تتحكمين بالفيديو.'},
+ {sel:'#navPosts',v:'adhkar',t:'🎬 ريلز',d:'فيديوهات ومنشورات بترتيب عشوائي. اللي تشوفينه ينتقل لخانة «ما تمت مشاهدته» وتلقينها في آخر الريلز. النقطة الذهبية على الزر تعني فيه شي جديد.'},
  {sel:'nav a[data-v=board]',v:'board',t:'📊 الترتيب',d:'ترتيب الأعضاء حسب النقاط، وتشوفين مستواك.'},
  {sel:'#meBtn',v:'board',t:'👤 حسابي',d:'هذا الزر يفتح صفحتك. خليني أوريك وش فيها بالتفصيل 👇'},
  ...PTOUR(),
@@ -2171,23 +2176,35 @@ S.msgReady=true;renderMsgs();
    $('#rvw').hidden=false}
  $('#rvwX').onclick=()=>{$('#rvw').hidden=true};
  const adm=r=>S.admin?`<div class="radm"><button type="button" class="rbtn" data-adm="top" data-c="${r.c}" data-id="${esc(r.id)}" >⬆ الأول</button><button type="button" class="rbtn" data-adm="bot" data-c="${r.c}" data-id="${esc(r.id)}" >⬇ الأخير</button><button type="button" class="rbtn" data-vw="${r.c}:${esc(r.id)}">👀 ${ar(viewers(r.c+':'+r.id).length)}</button><button type="button" class="rbtn" data-adm="hide" data-c="${r.c}" data-id="${esc(r.id)}" >${r.hidden?'👁 إظهار':'🙈 إخفاء'}</button></div>${r.hidden?'<span class="rhid">🙈 مخفي عن الأعضاء</span>':''}`:'';
+ /* عشوائي + اللي شافه العضو ينتقل لخانة «ما تمت مشاهدته» */
+ const watchedSet=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('wird-watched-'+S.me)||'[]')}catch(_){}return new Set([...a,...Object.keys(S.members[S.me]?.watched||{})])};
+ function markWatched(c,id){if(!c||!id||!S.me)return;const k=c+':'+id,w=watchedSet();if(w.has(k))return;
+   try{const a=JSON.parse(localStorage.getItem('wird-watched-'+S.me)||'[]');a.push(k);localStorage.setItem('wird-watched-'+S.me,JSON.stringify(a.slice(-2000)))}catch(_){}
+   if(S.db&&!S.admin&&S.canWrite){const m=S.members[S.me];if(m)m.watched={...(m.watched||{}),[k]:Date.now()};S.db.doc('members/'+S.me).update({watched:{[k]:Date.now()}}).catch(()=>{})}}
+ let RMODE='new',RSEEN=new Set(),RORD={};
+ const rk=r=>r.c+':'+r.id;
  function draw(){const L=$('#rList');if(!L)return;
-   const items=reelItems();
+   const pool=reelItems().filter(r=>RMODE==='new'?!RSEEN.has(rk(r)):RSEEN.has(rk(r)));pool.forEach(r=>{if(RORD[rk(r)]==null)RORD[rk(r)]=Math.random()});
+   const items=pool.sort((a,b)=>RORD[rk(a)]-RORD[rk(b)]);
+   const nSeen=reelItems().filter(r=>RSEEN.has(rk(r))).length,nNew=reelItems().length-nSeen;
+   const endCard=RMODE==='new'
+     ?`<section class="reel rend"><div class="rec"><div class="rei">${items.length?'🎉':'✨'}</div><h3>${items.length?'خلصت الريلز الجديدة':'ما فيه ريلز جديدة'}</h3><p>${nSeen?'الريلز اللي شفتيها محفوظة في «ما تمت مشاهدته».':'أول ما ينزل شي جديد بيطلع هنا.'}</p>${nSeen?`<button type="button" class="btn p" data-rmode="seen">👁 ما تمت مشاهدته (${ar(nSeen)})</button>`:''}</div></section>`
+     :`<section class="reel rend"><div class="rec"><div class="rei">👁</div><h3>${items.length?'هذي كل اللي شفتيه':'ما شفتي شي للحين'}</h3>${nNew?`<button type="button" class="btn p" data-rmode="new">🎬 الريلز الجديدة (${ar(nNew)})</button>`:''}</div></section>`;
    L.innerHTML=items.length?items.map(r=>r.t==='v'?`<section class="reel" data-c="reels" data-id="${esc(r.id)}"><video src="${opt(r.url)}" poster="${poster(r.url)}" playsinline loop preload="metadata" ${MUTED?'muted':''}></video>
      <div class="rbar"><input type="range" class="rseek" min="0" max="1000" value="0" aria-label="مكان الفيديو"></div>
      <div class="rind"></div></section>`
      :`<section class="reel rpost" data-c="posts" data-id="${esc(r.id)}"><div class="rpc">${r.text?`<p class="rpt">${esc(r.text)}</p>`:''}${(Array.isArray(r.media)?r.media:[]).length?`<div class="pm n${Math.min(r.media.length,4)}">${r.media.slice(0,4).map(media).join('')}</div>`:''}</div></section>`).join('')
-     :'<div class="empty" style="margin:30vh 20px">ما فيه ريلز للحين 🎬</div>';
+     :'';L.innerHTML+=endCard;if(RMODE==='seen'&&items.length)L.insertAdjacentHTML('afterbegin','<div class="rsh">👁 ما تمت مشاهدته</div>');L.scrollTop=0;
    markSeen();
    IO&&IO.disconnect();IO=new IntersectionObserver(es=>{for(const e of es){const sec=e.target,v=sec.querySelector('video'),on=e.isIntersecting&&e.intersectionRatio>.6;
-     clearTimeout(sec.__vt);if(on)sec.__vt=setTimeout(()=>markView(sec.dataset.c,sec.dataset.id),2500);
+     clearTimeout(sec.__vt);if(on&&sec.dataset.id)sec.__vt=setTimeout(()=>{markView(sec.dataset.c,sec.dataset.id);if(!v)markWatched(sec.dataset.c,sec.dataset.id)},2500);
      if(!v)continue;if(on){v.muted=MUTED;v.play().catch(()=>{MUTED=true;v.muted=true;v.play().catch(()=>{})})}else{v.pause()}}},{threshold:[0,.6,1]});
    L.addEventListener('pointerdown',()=>{if(MUTED){MUTED=false;L.querySelectorAll('video').forEach(x=>x.muted=false)}},{once:true});
    L.querySelectorAll('.reel').forEach(x=>IO.observe(x));
    L.querySelectorAll('.reel video').forEach(v=>{const sec=v.closest('.reel'),rg=sec.querySelector('.rseek');v.playbackRate=1;
      v.addEventListener('play',()=>sec.classList.remove('paused'));v.addEventListener('pause',()=>sec.classList.add('paused'));
      /* الخط يتبع الفيديو نفسه كل فريم: ما يسبقه ولا يعلق */
-     const paint=()=>{if(sec.__drag||!v.duration)return;const p=v.currentTime/v.duration;rg.value=Math.round(p*1000);rg.style.setProperty('--p',p*100+'%')};
+     const paint=()=>{if(sec.__drag||!v.duration)return;const p=v.currentTime/v.duration;if(p>=.7&&!sec.__w){sec.__w=1;markWatched(sec.dataset.c,sec.dataset.id)}rg.value=Math.round(p*1000);rg.style.setProperty('--p',p*100+'%')};
      const loop=()=>{paint();if(!v.paused&&!v.ended)sec.__raf=requestAnimationFrame(loop)};
      v.addEventListener('playing',()=>{cancelAnimationFrame(sec.__raf);loop()});v.addEventListener('pause',paint);v.addEventListener('waiting',paint);
      v.addEventListener('seeked',()=>{if(!sec.__hold)sec.__drag=false;paint()});v.addEventListener('loadedmetadata',paint);v.addEventListener('timeupdate',()=>{if(v.paused)paint()});
@@ -2224,7 +2241,7 @@ S.msgReady=true;renderMsgs();
  function renderRAdm(){const el=$('#rAdm');if(!el||!S.admin)return;renderDup();const it=reelItems();
    el.innerHTML=it.length?it.map((r,i)=>`<div class="task radmi${r.hidden?' hid':''}"><span class="rnum">${ar(i+1)}</span>${r.t==='v'?`<img class="rth" src="${poster(r.url)}" alt="" loading="lazy">`:`<span class="rth rtx">📝</span>`}
      <div class="tx"><h3>${esc((r.t==='v'?(r.caption||'فيديو'):(r.text||'منشور')).slice(0,40))}</h3><p>${r.hidden?'🙈 مخفي عن الأعضاء':Array.isArray(r.only)&&r.only.length?'👤 يشوفه بس: '+esc(r.only.map(nm).join('، ')):'ظاهر للكل'}</p>
-     <div class="rab"><button type="button" class="btn sm" data-adm="top" data-c="${r.c}" data-id="${esc(r.id)}">⬆ الأول</button><button type="button" class="btn sm" data-adm="bot" data-c="${r.c}" data-id="${esc(r.id)}">⬇ الأخير</button><button type="button" class="btn sm" data-adm="hide" data-c="${r.c}" data-id="${esc(r.id)}">${r.hidden?'👁 إظهار':'🙈 إخفاء'}</button><button type="button" class="btn sm" data-aud="${r.c}:${esc(r.id)}">👥 مين يشوفه</button><button type="button" class="btn sm" data-vw="${r.c}:${esc(r.id)}">👀 ${ar(viewers(r.c+':'+r.id).length)}</button><button type="button" class="btn sm x" data-rm="${r.c}:${esc(r.id)}">🗑</button></div></div></div>`).join('')
+     <div class="rab"><button type="button" class="btn sm" data-adm="hide" data-c="${r.c}" data-id="${esc(r.id)}">${r.hidden?'👁 إظهار':'🙈 إخفاء'}</button><button type="button" class="btn sm" data-aud="${r.c}:${esc(r.id)}">👥 مين يشوفه</button><button type="button" class="btn sm" data-vw="${r.c}:${esc(r.id)}">👀 ${ar(viewers(r.c+':'+r.id).length)}</button><button type="button" class="btn sm x" data-rm="${r.c}:${esc(r.id)}">🗑</button></div></div></div>`).join('')
      :'<div class="empty">ما فيه ريلز أو منشورات للحين.</div>'}
  window.__rAdm=renderRAdm;
  let AUD=null;
@@ -2250,7 +2267,7 @@ S.msgReady=true;renderMsgs();
  function markSeen(){const n=newestAll();if(n>seenAll()){try{localStorage.setItem('wird-seen',n)}catch(_){}}dotUpd()}
  function dotUpd(){const d=document.querySelector('#navPosts .dot');if(d)d.hidden=$('#reels').hidden?!(newestAll()>seenAll()):true}
  window.__dotUpd=dotUpd;
- function openR(){$('#reels').hidden=false;document.body.style.overflow='hidden';draw();window.__reelsTip&&window.__reelsTip()}
+ function openR(){RSEEN=watchedSet();RORD={};RMODE=reelItems().some(r=>!RSEEN.has(rk(r)))?'new':(RSEEN.size?'seen':'new');$('#reels').hidden=false;document.body.style.overflow='hidden';draw();window.__reelsTip&&window.__reelsTip()}
  function closeR(){$('#reels').hidden=true;document.body.style.overflow='';IO&&IO.disconnect();$('#rList').querySelectorAll('video').forEach(v=>v.pause());dotUpd()}
  addEventListener('hashchange',()=>{if(location.hash==='#posts')openR();else if(!$('#reels').hidden)closeR()});
  if(location.hash==='#posts')setTimeout(openR,0);
@@ -2266,6 +2283,7 @@ S.msgReady=true;renderMsgs();
    if(v.duration){clearTimeout(sec.__dt);v.currentTime=rg.value/1000*v.duration}else sec.__drag=false});
  $('#rList').addEventListener('click',async e=>{
    if(e.target.closest('.rseek,.rbar'))return;
+   const mb=e.target.closest('[data-rmode]');if(mb){RSEEN=watchedSet();RMODE=mb.dataset.rmode;RORD={};draw();return}
    const vb=e.target.closest('[data-vw]');if(vb){if(S.admin)openViewers(vb.dataset.vw);return}
    const ab=e.target.closest('[data-adm]');if(ab){if(!S.admin||!S.db)return;const op=ab.dataset.adm,c=ab.dataset.c,id=ab.dataset.id,all=allItems(),it=all.find(x=>x.c===c&&x.id===id);if(!it)return;
      const ks=all.filter(x=>x!==it).map(rkey);let upd;
