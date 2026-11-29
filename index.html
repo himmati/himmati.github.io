@@ -699,6 +699,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 .rz.l{grid-column:1}.rz.m{grid-column:2;background:rgba(255,255,255,.06)}.rz.r{grid-column:3}
 .rtip{direction:ltr}.rtip .rz,.rtb{direction:rtl}
 .rtb{grid-column:1/-1;padding:12px 14px;font-size:13.5px;line-height:1.8}.rtip .btn{grid-column:1/-1;margin:0 16px calc(24px + env(safe-area-inset-bottom))}
+.dupw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;margin-bottom:10px;border-radius:18px;background:rgba(255,120,120,.14);border:1px solid rgba(255,120,120,.4);font-size:14px}.dupw.ok{background:rgba(255,255,255,.06);border-color:var(--line)}.dupw .btn{margin:0}
 </style>
 </head>
 <body>
@@ -845,7 +846,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
       <button type="button" class="btn" id="sReset">رجّعي الإعدادات الأصلية</button>
       <p class="note" style="margin:0">التغييرات تنحفظ تلقائياً في حسابك.</p>
     </form>
-    <button type="button" class="btn" id="tourAgain" style="width:100%;margin-top:12px">🧭 شرح التطبيق من جديد</button>
+    <div class="shrow" style="margin-top:12px"><button type="button" class="btn p" id="tourMe">🎨 اشرحي لي صفحتي</button><button type="button" class="btn" id="tourAgain">🧭 شرح التطبيق كامل</button></div>
   </section>
 
   <section class="view" id="v-posts">
@@ -907,6 +908,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 
     <h2>إدارة الريلز 🎬</h2>
     <p class="note">من هنا ترتّبين الريلز والمنشورات، وتخفينها، وتشوفين مين شافها. شاشة الريلز نفسها نظيفة: فيديو وخط بس.</p>
+    <div id="rDup"></div>
     <div id="rAdm"></div>
     <h2>إضافة ريلز 🎬</h2>
     <form class="box" id="fReel">
@@ -1919,7 +1921,19 @@ $('#board').addEventListener('click',e=>{if(!S.admin)return;const r=e.target.clo
       el.replaceWith(cur);const d=cur;d.addEventListener('toggle',()=>{OPEN[k]=d.open;try{localStorage.setItem('wird-acc',JSON.stringify(OPEN))}catch(_){}})}
     else if(cur)cur.querySelector('.accb').appendChild(el)}})();
 /* ===== شرح التطبيق للمستخدم الجديد ===== */
-const TOUR=[
+function PTOUR(){return[
+ {sel:'#pHero',v:'profile',t:'🪪 بطاقتك',d:'هذي شخصيتك واسمك زي ما يشوفها الكل في الترتيب. وتحتها مستواك: كل ما جمعتي نقاط من الأذكار والصلوات والمهام يرتفع مستواك.'},
+ {sel:'#pName',v:'profile',t:'✏️ اسمك',d:'الاسم اللي يطلع للكل. أول مرة مجاني، وبعدها تغييره بـ ١٠ ياقوت.'},
+ {sel:'#pAv',v:'profile',t:'🧸 اختاري شخصيتك',d:'اضغطي على أي شخصية عشان تلبسينها. اللي عليها 🔒 ومعها سعر مقفلة: اضغطي عليها يطلع لك سعرها ورصيدك، ولو نقاطك تكفي اضغطي «شراء» وتنفتح لك على طول. واللي مكتوب عليها «مقفل» بدون سعر، المنظمة قافلتها الحين.'},
+ {sel:'#pPrev',v:'profile',t:'👀 المعاينة',d:'هنا تشوفين شكلك قبل ما تحفظين، مع كل تغيير تسوينه.'},
+ {sel:'#cBg',v:'profile',t:'🎨 لون الخلفية',d:'لون الدائرة اللي ورا شخصيتك. الألوان المقفلة 🔒 نفس الشخصيات: اضغطي عليها وتشوفين سعرها.'},
+ {sel:'#cFg',v:'profile',t:'🎨 لون الصورة',d:'لون الشخصية نفسها.'},
+ {sel:'#cDt',v:'profile',t:'✨ لون التفاصيل',d:'لون التفاصيل الصغيرة في الشخصية، مثل العيون والزينة.'},
+ {sel:'#sBead',v:'profile',t:'📿 لون المسبحة',d:'اللون اللي تختارينه هنا يتلوّن فيه التطبيق كله: الأزرار والعدّاد والمسبحة. ويوم الجمعة يصير التطبيق ذهبي لحاله.'},
+ {sel:'#sFs',v:'profile',t:'🔠 حجم الخط',d:'كبّري أو صغّري خط الأذكار على راحتك، وتحتها تشكيل الأذكار: تقدرين تخفينه لو تحبين تقرين بدونه.'},
+ {sel:'#sGoal',v:'profile',t:'🎯 الهدف والصوت والاهتزاز',d:'هدف المسبحة: لما توصلين له في الجلسة يجيك تنبيه. وتحته تقدرين تطفين أصوات الأزرار أو الاهتزاز. وكل شي ينحفظ لحاله.'},
+ {sel:'#installBox',opt:1,v:'profile',t:'📲 ثبّتي التطبيق',d:'لو يطلع لك هذا الزر، اضغطيه عشان ينحط «هِمتي» على شاشة جوالك زي أي تطبيق.'}]}
+const TOUR0=[
  {t:'أهلًا في هِمتي 🌙',d:'خليني أوريك وين كل شي في دقيقة. تقدرين تتخطين الشرح في أي وقت.'},
  {sel:'#navAdhkar',v:'adhkar',t:'📖 الأذكار',d:'الاستيقاظ، والصباح، وبعد الصلاة، والمساء، والنوم. اضغطي على الذكر كل مرة تقولينه، ولما تخلصين القسم تنجمع لك نقاط.'},
  {sel:'#pray',v:'adhkar',t:'🕌 مواقيت الصلاة',d:'تشوفين الصلاة القادمة وكم باقي عليها. سجّلي صلاتك في وقتها وتاخذين نقطتين. واختاري مدينتك من الزر اللي فوق.'},
@@ -1927,25 +1941,31 @@ const TOUR=[
  {sel:'nav a[data-v=tasks]',v:'tasks',t:'✅ مهامي',d:'المهام اللي ترسلها لك المنظمة. لو شفتي مهمة عليها 🔒 يعني لازم تكمّلين عددها من المسبحة أول، اضغطي «كمّليها من المسبحة» وبعدها ينفتح زر «أتممتها».'},
  {sel:'#navPosts',v:'adhkar',t:'🎬 ريلز',d:'فيديوهات ومنشورات. النقطة الذهبية على الزر تعني فيه شي جديد. أول ما تفتحينه بنوريك كيف تتحكمين بالفيديو.'},
  {sel:'nav a[data-v=board]',v:'board',t:'📊 الترتيب',d:'ترتيب الأعضاء حسب النقاط، وتشوفين مستواك.'},
- {sel:'#meBtn',v:'board',t:'👤 حسابي',d:'هنا اسمك وشخصيتك ونقاطك. الشخصيات والألوان اللي عليها 🔒 مقفلة، وتفتحينها بنقاطك من هنا. وفيه إعدادات الخط والاهتزاز والصوت.'},
+ {sel:'#meBtn',v:'board',t:'👤 حسابي',d:'هذا الزر يفتح صفحتك. خليني أوريك وش فيها بالتفصيل 👇'},
+ ...PTOUR(),
  {t:'جاهزة! 🤍',d:'إذا نسيتي شي، تقدرين تعيدين الشرح من «حسابي» ← «شرح التطبيق». الله يعينك ويتقبّل منك.'}];
 let TI=-1;
-function tourShow(){const st=TOUR[TI],o=$('#tour'),h=$('#tHole'),tp=$('#tTip');if(!st){tourEnd();return}
+function tourShow(){const st=CUR[TI],o=$('#tour'),h=$('#tHole'),tp=$('#tTip');if(!st){tourEnd();return}
   if(st.v&&location.hash!=='#'+st.v)location.hash=st.v;
-  $('#tT').textContent=st.t;$('#tD').textContent=st.d;$('#tN').textContent=ar(TI+1)+' / '+ar(TOUR.length);$('#tNext').textContent=TI===TOUR.length-1?'يلا نبدأ':'التالي';$('#tPrev').hidden=TI===0;
+  $('#tT').textContent=st.t;$('#tD').textContent=st.d;$('#tN').textContent=ar(TI+1)+' / '+ar(CUR.length);$('#tNext').textContent=TI===CUR.length-1?(CUR===TOUR?'يلا نبدأ':'تمام 👍'):'التالي';$('#tPrev').hidden=TI===0;
   o.hidden=false;
   setTimeout(()=>{const el=st.sel&&document.querySelector(st.sel);
+    if((!el||el.hidden||!el.getClientRects().length)&&st.opt){TI+=TDIR;tourShow();return}
     if(!el||el.hidden||!el.getClientRects().length){TEL=null;h.style.cssText='left:50%;top:50%;width:0;height:0';tp.className='ttip mid';tp.style.top='';tp.style.bottom='';return}
-    if(!el.closest('nav,header'))el.scrollIntoView({block:'start',behavior:'auto'});TEL=el;tourPlace();setTimeout(tourPlace,350);setTimeout(tourPlace,800)},120)}
+    if(!el.closest('nav,header')){const hh=el.getBoundingClientRect().height;el.scrollIntoView({block:hh<innerHeight*.4?'center':'start',behavior:'auto'});if(hh>=innerHeight*.4)scrollBy(0,-16)}TEL=el;tourPlace();setTimeout(tourPlace,350);setTimeout(tourPlace,800)},120)}
 let TEL=null;
 function tourPlace(){const el=TEL,h=$('#tHole'),tp=$('#tTip');if(!el||TI<0)return;const r=el.getBoundingClientRect(),p=8,top=Math.max(4,r.top-p),bot=Math.min(innerHeight-4,r.bottom+p);
   h.style.cssText=`left:${r.left-p}px;top:${top}px;width:${r.width+p*2}px;height:${Math.max(0,bot-top)}px`;
   const below=(top+bot)/2<innerHeight/2;tp.className='ttip '+(below?'bel':'abv');tp.style.top=below?Math.min(bot+14,innerHeight-260)+'px':'';tp.style.bottom=below?'':(innerHeight-top+14)+'px'}
 addEventListener('scroll',()=>{if(TI>=0)tourPlace()},{passive:true});
-function tourStart(){TI=0;tourShow()}
-function tourEnd(){$('#tour').hidden=true;TI=-1;try{localStorage.setItem('wird-tour-v1','1')}catch(_){}location.hash='adhkar'}
-$('#tNext').onclick=()=>{TI++;tourShow()};$('#tPrev').onclick=()=>{if(TI>0){TI--;tourShow()}};$('#tSkip').onclick=tourEnd;
+let TOUR=TOUR0,CUR=TOUR;
+const tFilter=l=>l.filter(st=>{if(!st.opt)return true;const el=document.querySelector(st.sel);return el&&!el.hidden&&!el.closest('[hidden]:not(.view)')});
+function tourStart(){CUR=TOUR=tFilter(TOUR0);TI=0;tourShow()}
+function TOURX(list){CUR=tFilter(list);TI=0;tourShow()}
+function tourEnd(){$('#tour').hidden=true;const was=CUR;TI=-1;try{localStorage.setItem('wird-tour-v1','1')}catch(_){}if(was===TOUR)location.hash='adhkar'}
+let TDIR=1;$('#tNext').onclick=()=>{TDIR=1;TI++;tourShow()};$('#tPrev').onclick=()=>{if(TI>0){TDIR=-1;TI--;tourShow()}};$('#tSkip').onclick=tourEnd;
 addEventListener('resize',()=>{if(TI>=0)tourShow()});
+$('#tourMe').onclick=()=>{TOURX(PTOUR())};
 $('#tourAgain').onclick=()=>{try{localStorage.removeItem('wird-reels-tip')}catch(_){}tourStart()};
 /* أول مرة بعد تسجيل الدخول */
 (function waitTour(){let seen=false;try{seen=localStorage.getItem('wird-tour-v1')==='1'}catch(_){}if(seen)return;
@@ -2188,7 +2208,20 @@ S.msgReady=true;renderMsgs();
      else last={z,t:now}};
    sec.addEventListener('pointerup',end);sec.addEventListener('pointercancel',end)}
  window.__reelsDraw=()=>{if(!$('#reels').hidden)draw();dotUpd();renderRAdm()};
- function renderRAdm(){const el=$('#rAdm');if(!el||!S.admin)return;const it=reelItems();
+ const dupGroups=()=>{const g={};for(const r of S.reels)if(r.h)(g[r.h]=g[r.h]||[]).push(r);return Object.values(g).filter(a=>a.length>1)};
+ function renderDup(){const el=$('#rDup');if(!el||!S.admin)return;const G=dupGroups(),extra=G.reduce((n,a)=>n+a.length-1,0),un=S.reels.filter(r=>!r.h&&okUrl(r.url)).length;
+   el.innerHTML=extra?`<div class="dupw">🧹 فيه <b>${ar(extra)}</b> ريلز مكرر <button type="button" class="btn sm x" id="dupDel">احذفي المكرر وخلي نسخة وحدة</button></div>`
+     :un?`<div class="dupw ok">ريلز قديمة ما انفحصت (${ar(un)}) <button type="button" class="btn sm" id="dupScan">🔍 افحصي المكرر</button></div>`:'<p class="note" style="margin:0 0 8px">✅ ما فيه ريلز مكررة.</p>'}
+ let SCAN=false;
+ async function scanDup(btn){if(SCAN||!S.db)return;SCAN=true;const L=S.reels.filter(r=>!r.h&&okUrl(r.url));let i=0,fail=0;
+   for(const r of L){i++;if(btn)btn.textContent='جاري الفحص… '+ar(i)+' من '+ar(L.length);try{const h=await fpUrl(r.url);r.h=h;await S.db.doc('reels/'+r.id).update({h})}catch(_){fail++}}
+   SCAN=false;renderDup();const x=dupGroups().reduce((n,a)=>n+a.length-1,0);toast(x?'لقيت '+ar(x)+' مكرر':'ما فيه مكرر ✅'+(fail?' — ما قدرت أفحص '+ar(fail):''))}
+ async function delDup(btn){const G=dupGroups();if(!G.length)return;if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='متأكدة؟ اضغطي مرة ثانية';setTimeout(()=>{if(btn.isConnected){btn.dataset.sure='';btn.textContent='احذفي المكرر وخلي نسخة وحدة'}},3500);return}
+   btn.disabled=true;let n=0;for(const a of G){const keep=a.slice().sort((x,y)=>(x.at||0)-(y.at||0))[0];for(const r of a)if(r!==keep&&await wr(S.db.doc('reels/'+r.id).delete()))n++}
+   toast('انحذف '+ar(n)+' مكرر 🧹');renderDup()}
+ $('#rDup').addEventListener('click',e=>{const s=e.target.closest('#dupScan'),d=e.target.closest('#dupDel');if(s)scanDup(s);else if(d)delDup(d)});
+ window.__dup={scanDup,dupGroups};
+ function renderRAdm(){const el=$('#rAdm');if(!el||!S.admin)return;renderDup();const it=reelItems();
    el.innerHTML=it.length?it.map((r,i)=>`<div class="task radmi${r.hidden?' hid':''}"><span class="rnum">${ar(i+1)}</span>${r.t==='v'?`<img class="rth" src="${poster(r.url)}" alt="" loading="lazy">`:`<span class="rth rtx">📝</span>`}
      <div class="tx"><h3>${esc((r.t==='v'?(r.caption||'فيديو'):(r.text||'منشور')).slice(0,40))}</h3><p>${r.hidden?'🙈 مخفي عن الأعضاء':Array.isArray(r.only)&&r.only.length?'👤 يشوفه بس: '+esc(r.only.map(nm).join('، ')):'ظاهر للكل'}</p>
      <div class="rab"><button type="button" class="btn sm" data-adm="top" data-c="${r.c}" data-id="${esc(r.id)}">⬆ الأول</button><button type="button" class="btn sm" data-adm="bot" data-c="${r.c}" data-id="${esc(r.id)}">⬇ الأخير</button><button type="button" class="btn sm" data-adm="hide" data-c="${r.c}" data-id="${esc(r.id)}">${r.hidden?'👁 إظهار':'🙈 إخفاء'}</button><button type="button" class="btn sm" data-aud="${r.c}:${esc(r.id)}">👥 مين يشوفه</button><button type="button" class="btn sm" data-vw="${r.c}:${esc(r.id)}">👀 ${ar(viewers(r.c+':'+r.id).length)}</button><button type="button" class="btn sm x" data-rm="${r.c}:${esc(r.id)}">🗑</button></div></div></div>`).join('')
@@ -2256,21 +2289,35 @@ S.msgReady=true;renderMsgs();
  const MB=1048576;
  $('#rFile').onchange=e=>{const fs=[...e.target.files];if(!fs.length){$('#rName').textContent='';return}
    $('#rName').innerHTML=(fs.length>1?`<b>${ar(fs.length)} ملفات</b> — تنرفع وتطلع بنفس الترتيب:<br>`:'')+fs.map((f,i)=>`${fs.length>1?ar(i+1)+'. ':''}${esc(f.name)} — ${(f.size/MB).toFixed(1)} ميغا${!f.type.startsWith('video/')?' <b>(مو فيديو، ما ينرفع)</b>':f.size>100*MB?' <b>(أكبر من ١٠٠ ميغا، ما ينرفع)</b>':''}`).join('<br>')};
+ /* بصمة الفيديو: أول ميغا + آخر ميغا (تتطابق للملف نفسه حتى لو انرفع مرتين) */
+ const FPB=1048576;
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const fpOf=async(a,b)=>{const u=new Uint8Array(a.byteLength+b.byteLength);u.set(new Uint8Array(a),0);u.set(new Uint8Array(b),a.byteLength);return hex(await crypto.subtle.digest('SHA-256',u))};
+ const fpFile=async f=>fpOf(await f.slice(0,FPB).arrayBuffer(),await f.slice(Math.max(0,f.size-FPB)).arrayBuffer());
+ async function fpUrl(url){const g=async rg=>{const r=await fetch(url,{headers:{Range:rg}});if(!r.ok)throw 0;return{full:r.status===200,buf:await r.arrayBuffer()}};
+   const a=await g('bytes=0-'+(FPB-1));if(a.full)return fpOf(a.buf.slice(0,FPB),a.buf.slice(Math.max(0,a.buf.byteLength-FPB)));
+   const b=await g('bytes=-'+FPB);return fpOf(a.buf,b.buf)}
+ window.__fp={fpFile,fpUrl};
  const upOne=(f,onp)=>new Promise(res=>{const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CL.uploadPreset);fd.append('folder','himmati');
    const x=new XMLHttpRequest();x.upload.onprogress=ev=>{if(ev.lengthComputable)onp(ev.loaded/ev.total)};
    x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(_){}res(x.status>=200&&x.status<300&&okUrl(r.secure_url)?{ok:1,r}:{err:(r.error&&r.error.message)||'خطأ في الرفع'})};
    x.onerror=()=>res({err:'انقطع الاتصال'});x.open('POST','https://api.cloudinary.com/v1_1/'+encodeURIComponent(CL.cloudName)+'/video/upload');x.send(fd)});
  $('#fReel').onsubmit=async e=>{e.preventDefault();if(!S.admin||!S.db)return;if(!clOk){toast('حطي إعدادات Cloudinary في config.js أول');return}
    const all=[...$('#rFile').files];if(!all.length){toast('اختاري فيديو');return}if(!upOk('rAud'))return;
-   const fs=all.filter(f=>f.type.startsWith('video/')&&f.size<=100*MB),skip=all.length-fs.length;if(!fs.length){toast('الملفات لازم تكون فيديو وأصغر من ١٠٠ ميغا');return}
+   let fs=all.filter(f=>f.type.startsWith('video/')&&f.size<=100*MB);const skip=all.length-fs.length;if(!fs.length){toast('الملفات لازم تكون فيديو وأصغر من ١٠٠ ميغا');return}
+   /* تخطي المكرر: نفس الفيديو موجود من قبل، أو مختار مرتين */
+   $('#rBtn').disabled=true;$('#rBtn').textContent='جاري الفحص…';const have=new Set(S.reels.map(r=>r.h).filter(Boolean)),hs=[],dup=[];
+   for(const f of fs){f.__dup=false;f.__h='';let h='';try{h=await fpFile(f)}catch(_){}if(h&&(have.has(h)||hs.includes(h))){dup.push(f.name);f.__dup=true;continue}if(h)hs.push(h);f.__h=h}
+   fs=fs.filter(f=>!f.__dup);$('#rBtn').disabled=false;$('#rBtn').textContent='رفع ونشر';
+   if(!fs.length){toast('هذا الفيديو مرفوع من قبل — ما رفعته مرة ثانية');return}
    const only=upOnly('rAud'),cap=$('#rCap').value.trim().slice(0,150),bar=$('#rBar'),bi=bar.querySelector('i'),btn=$('#rBtn'),n=fs.length,base=Date.now();
    bar.hidden=false;btn.disabled=true;let ok=0,bad=[];
    for(let i=0;i<n;i++){const lbl=n>1?'فيديو '+ar(i+1)+' من '+ar(n)+' — ':'';btn.textContent='جاري الرفع… '+lbl;
      const res=await upOne(fs[i],p=>{bi.style.width=Math.round((i+p)/n*100)+'%';btn.textContent='جاري الرفع… '+lbl+ar(Math.round(p*100))+'٪'});
-     if(res.ok&&await wr(S.db.collection('reels').add({url:res.r.secure_url,pid:res.r.public_id||'',caption:cap,at:base-i,only})))ok++;else bad.push(fs[i].name)}
+     if(res.ok&&await wr(S.db.collection('reels').add({url:res.r.secure_url,pid:res.r.public_id||'',caption:cap,at:base-i,only,...(fs[i].__h?{h:fs[i].__h}:{})})))ok++;else bad.push(fs[i].name)}
    bar.hidden=true;bi.style.width='0%';btn.disabled=false;btn.textContent='رفع ونشر';
    const who=only.length?' لـ '+(only.length===1?nm(only[0]):ar(only.length)+' أشخاص'):'';
-   if(ok){toast((n>1?'انتشر '+ar(ok)+' من '+ar(n)+' ريلز':'انتشر الريلز')+who+' 🎬'+(bad.length?' — ما انرفع: '+bad.slice(0,2).join('، '):'')+(skip?' — تخطّيت '+ar(skip)+' ملف':''));e.target.reset();$('#rName').textContent='';upReset('rAud')}
+   if(ok){toast((n>1?'انتشر '+ar(ok)+' من '+ar(n)+' ريلز':'انتشر الريلز')+who+' 🎬'+(bad.length?' — ما انرفع: '+bad.slice(0,2).join('، '):'')+(skip?' — تخطّيت '+ar(skip)+' ملف':'')+(dup.length?' — تخطّيت '+ar(dup.length)+' مكرر':''));e.target.reset();$('#rName').textContent='';upReset('rAud')}
    else toast('ما انرفع شي — تأكدي من الإنترنت وجربي مرة ثانية')};
 }
 
