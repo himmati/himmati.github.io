@@ -707,6 +707,36 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 .rsh{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;pointer-events:none}
 .dk .ft b.opt{font-weight:600;font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.14)}html.friday .dk .ft b.opt{background:rgba(212,160,23,.15)}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.mnav .btn{margin:0;min-height:34px}.mnav b{font-size:14px}.mtab em{font-style:normal;text-decoration:underline;cursor:pointer}.mtab i{font-style:normal;font-size:11.5px;opacity:.8}
+
+/* ===== اطلب المساعدة + الحضور ===== */
+#helpBtn{position:absolute;inset-inline-start:max(5vw,16px);top:12px;z-index:2;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+header.hashelp{padding-top:50px}
+.help{z-index:56}.help .bb{max-width:85%}.help .bb.me{align-self:flex-start}.help .bb.them{align-self:flex-end}.help .bb p{margin:0;white-space:pre-wrap;color:inherit;opacity:1}.help .bb.me,.help .bb.me p{color:#fff}.help .bb small{display:block;opacity:.75;font-size:11px;margin-top:2px}.help .abox{width:min(100%,460px);height:min(78dvh,640px);display:flex;flex-direction:column;text-align:start;padding:14px}
+.hlph{display:flex;justify-content:space-between;align-items:center}.hlph h3{margin:0;font:700 22px Amiri,serif}.hlph .btn{margin:0}
+.hlpl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px 2px}.hlpw{margin:auto;text-align:center;line-height:1.9;opacity:.9}
+.hlpf{display:flex;gap:8px;align-items:flex-end}.hlpf textarea{flex:1;min-height:46px;resize:none}.hlpf .btn{margin:0;min-height:46px}
+.avw{position:relative;display:inline-flex}.odot{position:absolute;bottom:0;inset-inline-end:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-shadow:0 0 6px #22c55e}
+.minfo{margin-top:10px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.07);display:grid;gap:3px;font-size:14px}.minfo p{margin:0}.minfo .btn{justify-self:start;margin:6px 0 0}
+.mst{font-weight:700;color:var(--mut)}.mst.on{color:#22c55e}
+html.friday .minfo{background:rgba(212,160,23,.08)}
+
+/* ===== الأصحاب ===== */
+.frbox{margin:12px 0}.frbox h3{margin:0 0 4px;font:700 20px Amiri,serif}
+.frcode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}.frcode b{font:700 20px/1 monospace;letter-spacing:3px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.12)}.frcode .btn{margin:0}
+.frad{display:flex;gap:6px;margin:10px 0}.frad input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:3px;font-family:monospace}.frad .btn{margin:0}
+.frc{margin-top:10px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.frh{display:flex;gap:10px;align-items:center}.frh small{display:block;font-size:12.5px;color:var(--mut)}.frb{display:flex;gap:6px;margin-top:8px}.frb .btn{margin:0}
+.nudl{display:grid;gap:6px}.nudb{text-align:start;padding:11px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:15px}
+.nin .abox{text-align:center;animation:gPop2 .45s cubic-bezier(.2,1.8,.35,1) both}.ninf{display:grid;justify-items:center;gap:6px;font-size:17px}.nint{font:700 22px/1.7 Amiri,serif;margin:10px 0 16px;color:var(--ink)}
+html.friday .frc,html.friday .nudb{background:rgba(212,160,23,.08)}html.friday .frcode b{background:rgba(212,160,23,.15)}
+
+/* ===== منع التحديد والتظليل في كل التطبيق (إلا خانات الكتابة) ===== */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,video{-webkit-user-drag:none;user-drag:none}
+::selection{background:transparent}input::selection,textarea::selection{background:rgba(120,160,255,.35)}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible),#bead:focus,svg:focus{outline:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -738,6 +768,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 <header>
   <button id="themeBtn" type="button" aria-label="تبديل الوضع بين النهار والليل" title="نهار / ليل"><svg id="sky" viewBox="0 0 80 80" aria-hidden="true"></svg><span id="themeLbl"></span></button>
   <button id="meBtn" aria-label="حسابي" hidden></button>
+  <button id="helpBtn" type="button" hidden>🙋‍♀️ اطلب المساعدة</button>
   <h1>هِمتي</h1>
   <p id="greet">أذكار الصباح والمساء، والتسبيح، ومهام بنقاط</p>
 </header>
@@ -819,6 +850,7 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
     <div class="welcome" id="welcome" hidden>أهلاً فيك! اختاري اسمك وشخصيتك عشان يظهرون في الترتيب ولوحة المنظم.</div>
     <div class="hero" id="pHero"></div>
     <div id="pLv"></div>
+    <div class="box frbox" id="friends"></div>
     <form class="box" id="fProf">
       <label>اسمك اللي يظهر للكل<input id="pName" required maxlength="30" placeholder="مثال: دعاء"></label>
       <p class="note" id="pNameNote" style="margin:-4px 0 0"></p>
@@ -880,6 +912,9 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
   </section>
 
   <section class="view" id="v-admin">
+    <h2>الأصحاب 👭</h2>
+    <p class="note">مين ضاف مين بالكود، وكم تشجيع بينهم.</p>
+    <div id="aPairs"></div>
     <h2>إظهار الأعضاء</h2>
     <form class="box vis" onsubmit="return false">
       <div><b>لوحة الترتيب (الأعضاء ونقاطهم)</b><p class="note" id="visTxt" style="margin:2px 0 0"></p></div>
@@ -1039,6 +1074,10 @@ details.acc[open]>summary{border-bottom:1px solid var(--line)}
 <div id="tour" class="tour" hidden role="dialog" aria-labelledby="tT"><div class="thole" id="tHole"></div>
   <div class="ttip mid" id="tTip"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p>
     <div class="trow"><button type="button" class="btn p" id="tNext">التالي</button><button type="button" class="btn" id="tPrev">السابق</button><button type="button" class="tskip" id="tSkip">تخطي الشرح</button></div></div></div>
+<div id="help" class="alarm help" hidden role="dialog" aria-labelledby="hlpH"><div class="abox"><div class="hlph"><h3 id="hlpH">🙋‍♀️ اطلب المساعدة</h3><button type="button" class="btn sm" id="hlpX">✕</button></div>
+  <div class="hlpl" id="hlpL"></div><form class="hlpf" id="hlpF"><textarea id="hlpT" rows="2" maxlength="900" placeholder="اكتبي مشكلتك أو سؤالك…"></textarea><button type="submit" class="btn p" id="hlpS">إرسال</button></form></div></div>
+<div id="nud" class="alarm" hidden role="dialog" aria-labelledby="nudT"><div class="abox"><h3 id="nudT"></h3><p class="note">اختاري رسالة التشجيع:</p><div class="nudl" id="nudL"></div><button type="button" class="btn" id="nudX" style="width:100%;margin-top:10px">إلغاء</button></div></div>
+<div id="nin" class="alarm nin" hidden role="alertdialog" aria-labelledby="ninT"><div class="abox"><div class="ninf" id="ninF"></div><p class="nint" id="ninT"></p><div class="arow"><button type="button" class="btn p" id="ninOk">يلا 💪</button><button type="button" class="btn" id="ninBack">ردّي عليها 📣</button></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1069,7 +1108,7 @@ const PEN_START=Date.parse('2026-11-23T21:00:00Z');
 const onTime=v=>v===true||(!!v&&typeof v==='object'&&+v.p>=7);
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const at=(d,h,mi,plus=0)=>{const x=new Date(d);x.setDate(x.getDate()+plus);x.setHours(h,mi,0,0);return x.getTime()};
-function missed(uid){const m=S.members[uid];if(!m)return 0;const ad=m.adhkar||{},now=Date.now(),from=Math.max(PEN_START,m.joined||0);let n=0;
+function missed(uid){const m=S.members[uid];if(!m||m.org===true)return 0;const ad=m.adhkar||{},now=Date.now(),from=Math.max(PEN_START,m.joined||0);let n=0;
   const d=new Date(from);d.setHours(0,0,0,0);
   for(let i=0;i<4000&&d.getTime()<now;i++,d.setDate(d.getDate()+1)){const day=ad[dkey(d)]||{};
     if(at(d,4,0)>=from&&now>=at(d,13,0)&&!onTime(day.m))n++;
@@ -1441,7 +1480,7 @@ function value(uid){let v=0;const done=S.members[uid]?.done||{},ad=S.members[uid
   for(const b of S.bonus)if(b.uid===uid)v+=units(b.medal,b.pts);
   return Math.max(0,v-late(uid).length-3*missed(uid))}
 function pts(uid){return split(value(uid))}
-const late=uid=>{const m=S.members[uid];if(!m)return[];const done=m.done||{},now=Date.now();
+const late=uid=>{const m=S.members[uid];if(!m||m.org===true)return[];const done=m.done||{},now=Date.now();
   return S.tasks.filter(t=>t.due&&t.due<now&&(t.to==='all'||t.to===uid)&&(m.joined||0)<t.due&&!(done[t.id]&&done[t.id]<=t.due))};
 const medTiles=p=>Object.entries(MED).map(([k,m])=>`<div class="md" style="--c:${m.c}">${gem(k,38)}<b>${ar(p[k])}</b><small>${m.n}</small></div>`).join('')+`<p class="note" style="grid-column:1/-1;margin:0;text-align:center">كل ٢٠ نقطة زرقاء تتحوّل لياقوتة وحدة</p>`;
 const chip=t=>{const m=normM(t.medal);return `<span class="chip" style="--c:${MED[m].c}">${gem(m,16)}${ar(t.pts)} ${MED[m].n}</span>`};
@@ -1467,7 +1506,7 @@ $('#myTasks').addEventListener('click',async e=>{const g=e.target.closest('[data
 function renderBoard(){
   const ids=Object.keys(S.members),d=today();
   const rows=ids.map(id=>({id,p:pts(id),a:S.members[id]?.adhkar?.[d]||{}})).sort((x,y)=>y.p.total-x.p.total);
-  $('#board').innerHTML=rows.length?rows.map((r,i)=>`<div class="row${S.admin?' tap':''}" data-uid="${esc(r.id)}"${S.admin?' role="button" tabindex="0"':''}><span class="rk">${ar(i+1)}</span>${avatar(r.id,38)}<span class="nm">${esc(nm(r.id))} ${lvChip(r.id)}<small>${[r.a.m?'الصباح ✓':'',r.a.e?'المساء ✓':'',r.a.n?'النوم ✓':''].filter(Boolean).join(' · ')||'—'}</small></span>
+  $('#board').innerHTML=rows.length?rows.map((r,i)=>`<div class="row${S.admin?' tap':''}" data-uid="${esc(r.id)}"${S.admin?' role="button" tabindex="0"':''}><span class="rk">${ar(i+1)}</span><span class="avw">${avatar(r.id,38)}${S.admin&&window.__presOf&&__presOf(r.id).on?'<i class="odot" title="داخل التطبيق"></i>':''}</span><span class="nm">${esc(nm(r.id))} ${lvChip(r.id)}<small>${[r.a.m?'الصباح ✓':'',r.a.e?'المساء ✓':'',r.a.n?'النوم ✓':''].filter(Boolean).join(' · ')||'—'}</small></span>
     <span class="ms">${Object.entries(MED).map(([k,m])=>`<span title="${m.n}">${gem(k,16)}${ar(r.p[k])}</span>`).join('')}</span></div>`).join('')
     :'<div class="empty">ما فيه أعضاء بعد.</div>';
 }
@@ -1654,7 +1693,7 @@ function applyVis(){const h=boardHidden();$('#navBoard').hidden=h&&!S.admin;
     $('#chTxt').textContent=c.mode==='all'?'كل الأعضاء يقدرون يستخدمون الشات.':c.mode==='none'?'الشات مقفل عن كل الأعضاء (أنتِ بس تقدرين تفتحينه).':'اختاري تحت مين يقدر يستخدم الشات:';
     const box=$('#chPeople');box.hidden=c.mode!=='some';
     if(c.mode==='some')box.innerHTML=Object.keys(S.members).filter(id=>id!==S.me).map(id=>{const on=c.allow[id]===true;return `<button type="button" class="chp${on?' on':''}" data-u="${esc(id)}">${avatar(id,36)}<b>${esc(nm(id))}</b><i>${on?'✓ مسموح':'ممنوع'}</i></button>`}).join('')||'<p class="note">ما فيه أعضاء للحين.</p>'}}
-function render(){applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts()}
+function render(){$('#helpBtn').hidden=!S.me||S.admin;document.querySelector('header').classList.toggle('hashelp',!!S.me&&!S.admin);applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts();window.__friends&&window.__friends()}
 
 
 /* ===== سماء النجوم والشهب ===== */
@@ -1904,7 +1943,13 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
   $('#mdetB').innerHTML=`
    <div class="mhd">${avatar(uid,64)}<div><h3>${esc(nm(uid))} ${lvChip(uid)}</h3>${nickOf(uid)?`<p class="note" style="margin:0">اسمه المسجّل: ${esc(realNm(uid))}</p>`:''}
      <p class="note" style="margin:2px 0 0">${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
+   ${(()=>{const pr=presOf(uid),p=pr.p||{};return `<div class="minfo"><p class="mst${pr.on?' on':''}">${esc(pr.txt)}</p>
+     ${p.dev?`<p>📱 ${esc(p.dev)} · ${p.inst?'التطبيق المثبّت':'من المتصفح'}</p>`:''}${p.city?`<p>📍 مدينة الصلاة: ${esc(p.city)}</p>`:''}${p.email?`<p>✉️ ${esc(p.email)}</p>`:''}
+     ${m.joined?`<p>📅 انضم ${esc(new Date(m.joined).toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
+     <p>🏆 ترتيبه ${ar(boardRank(uid))} من ${ar(Object.keys(S.members).filter(x=>S.members[x]?.org!==true).length)} · 🔥 أيام متتالية ${ar(streakOf(uid))}</p>
+     <button type="button" class="btn sm" data-chatto="${esc(uid)}">💬 راسليه</button></div>`})()}
    <div class="mpts">${Object.entries(MED).map(([k,x])=>`<span>${gem(k,18)} ${ar(P[k])}</span>`).join('')}</div>
+   ${friendsOf(uid).length?`<h4>👭 أصحابه</h4><div class="mlist">${friendsOf(uid).map(f=>`<span class="mchip">${esc(nm(f))}</span>`).join('')}</div>`:''}
    <h4>📅 اليوم</h4>
    <p class="mrow"><b>الأذكار:</b> ${adToday.length?adToday.join(' · '):'ما سجّل شي للحين'}</p>
    <div class="mrow"><b>الصلوات:</b><div class="mchips">${prToday}</div></div>
@@ -1926,6 +1971,8 @@ $('#mdetX').onclick=()=>{$('#mdet').hidden=true};
 const pk=k=>{const [y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d)};
 function allDays(m){const ks=new Set([...Object.keys(m.adhkar||{}),...Object.keys(m.prayers||{}),...Object.keys(m.tday||{}),...Object.keys(m.jum||{}),...Object.keys(m.duaLog||{})].filter(k=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)));
   let first=m.joined?new Date(m.joined):null;for(const k of ks){const d=pk(k);if(!first||d<first)first=d}return {ks,first:first||new Date()}}
+const boardRank=uid=>{const ids=Object.keys(S.members).filter(x=>S.members[x]?.org!==true).sort((a,b)=>value(b)-value(a));return ids.indexOf(uid)+1};
+const streakOf=uid=>{const ad=S.members[uid]?.adhkar||{};let n=0;const d=new Date();if(!ad[dkey(d)]||!Object.keys(ad[dkey(d)]).length)d.setDate(d.getDate()-1);while(ad[dkey(d)]&&Object.keys(ad[dkey(d)]).length){n++;d.setDate(d.getDate()-1)}return n};
 const dw=n=>n>=3&&n<=10?'أيام':'يوم';
 function histSum(m){const {ks,first}=allDays(m),ad=m.adhkar||{},pr=m.prayers||{},cnt={};let act=0,prays=0,tb=0;
   for(const k of ks){const a=ad[k]||{},p=pr[k]||{},t=(m.tday||{})[k]||{};const n=Object.keys(ADN).filter(x=>a[x]).length,pp=Object.keys(PNM).filter(x=>p[x]).length;if(n||pp||Object.keys(t).length||Object.keys((m.jum||{})[k]||{}).length||(m.duaLog||{})[k])act++;prays+=pp;
@@ -1942,7 +1989,8 @@ function drawHist(){const el=$('#mHist');if(!el||!HU)return;const m=S.members[HU
     rows.push(`<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}${jn?` · ✨ سنن الجمعة ${ar(jn)}/${ar(JUM.length)}`:''}${dl[k]?` · 🤲 <em title="${esc(dl[k])}">دعاء</em>`:''}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)}/٥${tbn?`<br><i>📿${ar(tbn)}</i>`:''}</span></div>`)}
   el.innerHTML=`<div class="mnav"><button type="button" class="btn sm" data-hm="1" ${HM>=maxHM?'disabled':''}>‹ الشهر اللي قبل</button><b>${base.toLocaleDateString('ar-SA',{month:'long',year:'numeric'})}</b><button type="button" class="btn sm" data-hm="-1" ${HM<=0?'disabled':''}>اللي بعده ›</button></div>
    <div class="mtab"><div class="mth"><span>اليوم</span><span>الأذكار</span><span>الصلوات</span></div>${rows.join('')||'<div><span>—</span><span>ما فيه سجل هالشهر</span><span></span></div>'}</div>`}
-$('#mdetB').addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(b&&!b.disabled){HM+=+b.dataset.hm;drawHist()}
+$('#mdetB').addEventListener('click',e=>{const ct=e.target.closest('[data-chatto]');if(ct){$('#mdet').hidden=true;location.hash='msgs';setTimeout(()=>openChat(ct.dataset.chatto),250);return}
+  const b=e.target.closest('[data-hm]');if(b&&!b.disabled){HM+=+b.dataset.hm;drawHist()}
   const em=e.target.closest('.mtab em[title]');if(em)toast(em.title.slice(0,200))});
 $('#board').addEventListener('click',e=>{if(!S.admin)return;const r=e.target.closest('[data-uid]');if(r)openMember(r.dataset.uid)});
 /* ===== صفحة المنظم: كل قسم خانة تنفتح وتنقفل ===== */
@@ -2006,6 +2054,60 @@ $('#tourAgain').onclick=()=>{try{localStorage.removeItem('wird-reels-tip')}catch
 function reelsTip(){let s=false;try{s=localStorage.getItem('wird-reels-tip')==='1'}catch(_){}if(s)return;$('#rTip').hidden=false}
 $('#rTipOk').onclick=()=>{$('#rTip').hidden=true;try{localStorage.setItem('wird-reels-tip','1')}catch(_){}};
 window.__reelsTip=reelsTip;
+/* ===== الأصحاب: كل عضو له كود، يضيف فيه صاحبته ويشوفون تقدم بعض ويشجّعون بعض ===== */
+const CODE_AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const codeOf=uid=>{let h1=2166136261>>>0,h2=5381;for(const c of uid){h1=Math.imul(h1^c.charCodeAt(0),16777619)>>>0;h2=((h2*33)^c.charCodeAt(0))>>>0}
+  let o='';for(let i=0;i<6;i++){const v=((h1>>>(i*5))^(h2>>>(i*4+1))^Math.imul(i+7,h1^h2))>>>0;o+=CODE_AB[v&31]}return o};
+const addT=(a,b)=>+(S.members[a]?.friends||{})[b]||0,unT=(a,b)=>+(S.members[a]?.unf||{})[b]||0;
+const isFr=(a,b)=>a!==b&&Math.max(addT(a,b),addT(b,a))>Math.max(unT(a,b),unT(b,a));
+const friendsOf=u=>Object.keys(S.members).filter(x=>isFr(u,x));
+const NUDGES=['سبقتك! هيا حاولي تلحقيني 💪','ما استغفرتِ اليوم؟ قولي أستغفر الله 🤍','لا تنسين أذكار الصباح ☀️','لا تنسين أذكار المساء 🌙','صليتِ؟ لا تفوتك الصلاة 🕌','ما شاء الله عليك، كمّلي 👏','تعالي نسبّح سوا 📿','وينك؟ اشتقت لك في هِمتي 🥺'];
+function frProg(u){const m=S.members[u]||{},d=today(),a=(m.adhkar||{})[d]||{},p=(m.prayers||{})[d]||{},t=(m.tday||{})[d]||{};
+  return `<div class="mchips">${a.m?'<span class="mchip ok">☀️ الصباح</span>':'<span class="mchip">☀️ الصباح</span>'}${a.e?'<span class="mchip ok">🌙 المساء</span>':'<span class="mchip">🌙 المساء</span>'}
+   <span class="mchip${Object.values(p).filter(Boolean).length===5?' ok':''}">🕌 ${ar(Object.keys(p).filter(k=>p[k]).length)}/٥</span><span class="mchip">🤍 استغفار ${ar(+t.istighfar||0)}</span><span class="mchip">📿 ${ar(Object.values(t).reduce((x,y)=>x+(+y||0),0))}</span></div>`}
+function renderFriends(){const el=$('#friends');if(!el||!S.me)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  const F=friendsOf(S.me),mv=value(S.me);
+  el.innerHTML=`<h3>👭 أصحابي</h3><p class="note" style="margin:0 0 8px">أضيفي صاحبتك بكودها، وتشوفون تقدم بعض اليوم وتشجعون بعض.</p>
+   <div class="frcode">كودك: <b dir="ltr">${codeOf(S.me)}</b><button type="button" class="btn sm" id="frCopy">نسخ</button></div>
+   <div class="frad"><input id="frIn" dir="ltr" maxlength="6" placeholder="كود صاحبتك" autocomplete="off" autocapitalize="characters"><button type="button" class="btn p sm" id="frAdd">إضافة</button></div>
+   ${F.length?F.map(u=>{const dv=value(u)-mv;return `<div class="frc"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b> ${lvChip(u)}<small>${dv>0?'متقدمة عليك بـ '+ar(dv)+' نقطة':dv<0?'أنتِ متقدمة بـ '+ar(-dv)+' نقطة 💪':'متعادلين'}</small></div></div>${frProg(u)}
+     <div class="frb"><button type="button" class="btn sm p" data-nud="${esc(u)}">📣 شجّعيها</button><button type="button" class="btn sm x" data-unf="${esc(u)}">إزالة</button></div></div>`}).join('')
+     :'<p class="note" style="margin:8px 0 0">ما عندك أصحاب للحين — أرسلي كودك لصاحبتك أو اطلبي كودها.</p>'}`}
+$('#friends').addEventListener('click',async e=>{if(!S.db||!S.me)return;
+  if(e.target.closest('#frCopy')){const c=codeOf(S.me);try{await navigator.clipboard.writeText(c);toast('انسخ الكود: '+c)}catch(_){toast('كودك: '+c)}return}
+  if(e.target.closest('#frAdd')){const v=($('#frIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==6){toast('الكود ٦ حروف وأرقام');return}
+    if(v===codeOf(S.me)){toast('هذا كودك أنتِ 😄');return}const hit=Object.keys(S.members).filter(u=>codeOf(u)===v);
+    if(hit.length!==1){toast('ما لقيت أحد بهذا الكود — تأكدي منه');return}const u=hit[0];if(isFr(S.me,u)){toast('هي من أصحابك من قبل 🤍');return}
+    const m=S.members[S.me]=S.members[S.me]||{};m.friends={...(m.friends||{}),[u]:Date.now()};
+    if(await wr(S.db.doc('members/'+S.me).update({friends:{[u]:Date.now()}}))){$('#frIn').value='';document.activeElement?.blur?.();toast('صارت '+nm(u)+' من أصحابك 👭');renderFriends()}return}
+  const un=e.target.closest('[data-unf]');if(un){if(un.dataset.sure!=='1'){un.dataset.sure='1';un.textContent='متأكدة؟';setTimeout(()=>{if(un.isConnected){un.dataset.sure='';un.textContent='إزالة'}},3000);return}
+    const u=un.dataset.unf,m=S.members[S.me];m.unf={...(m.unf||{}),[u]:Date.now()};if(await wr(S.db.doc('members/'+S.me).update({unf:{[u]:Date.now()}}))){toast('انشالت من أصحابك');renderFriends()}return}
+  const nb=e.target.closest('[data-nud]');if(nb)openNudge(nb.dataset.nud)});
+let NTO=null;
+function openNudge(u){NTO=u;$('#nudT').textContent='📣 شجّعي '+nm(u);$('#nudL').innerHTML=NUDGES.map((t,i)=>`<button type="button" class="nudb" data-ni="${i}">${t}</button>`).join('');$('#nud').hidden=false}
+$('#nudX').onclick=()=>{$('#nud').hidden=true};
+$('#nudL').addEventListener('click',async e=>{const b=e.target.closest('[data-ni]');if(!b||!NTO||!S.db)return;const mine=S.members[S.me]?.nudges||{};
+  const last=Math.max(0,...Object.values(mine).filter(n=>n.to===NTO).map(n=>+n.at||0));if(Date.now()-last<5*6e4){toast('أرسلتي لها قبل شوي، انتظري ٥ دقايق');return}
+  const id='n'+Date.now().toString(36),n={to:NTO,t:NUDGES[+b.dataset.ni],at:Date.now()};
+  if(await wr(S.db.doc('members/'+S.me).update({nudges:{[id]:n}}))){const m=S.members[S.me];m.nudges={...(m.nudges||{}),[id]:n};$('#nud').hidden=true;toast('وصلها التشجيع 📣')}});
+/* استقبال التشجيع: يطلع للعضو لما يفتح التطبيق، أو على طول لو كان فاتح */
+let NQ=[],NSH=false;
+function checkNudges(){if(!S.me)return;let seen=0;try{seen=+localStorage.getItem('wird-nud-'+S.me)||0}catch(_){}
+  const now=Date.now(),inc=[];for(const [u,m] of Object.entries(S.members)){if(u===S.me||!isFr(S.me,u))continue;for(const n of Object.values(m.nudges||{}))if(n&&n.to===S.me&&+n.at>seen&&now-n.at<7*864e5)inc.push({...n,from:u})}
+  inc.sort((a,b)=>a.at-b.at);for(const n of inc)if(!NQ.some(x=>x.at===n.at&&x.from===n.from))NQ.push(n);showNudge()}
+function showNudge(){if(NSH||!NQ.length)return;const n=NQ.shift();NSH=n;$('#ninF').innerHTML=avatar(n.from,54)+`<b>${esc(nm(n.from))}</b>`;$('#ninT').textContent=n.t;$('#nin').hidden=false;try{chime()}catch(_){}vib([60,40,60]);
+  try{if(document.visibilityState==='hidden'&&Notification.permission==='granted')new Notification('هِمتي — '+nm(n.from),{body:n.t,icon:'icon-192.png',tag:'nud'})}catch(_){}}
+$('#ninOk').onclick=()=>{if(NSH){try{const k='wird-nud-'+S.me;localStorage.setItem(k,Math.max(+localStorage.getItem(k)||0,NSH.at))}catch(_){}}$('#nin').hidden=true;NSH=false;setTimeout(showNudge,400)};
+$('#ninBack').onclick=()=>{const f=NSH&&NSH.from;$('#ninOk').click();if(f)setTimeout(()=>openNudge(f),450)};
+/* للمنظم: مين صاحب مين */
+function renderPairs(){const el=$('#aPairs');if(!el||!S.admin)return;const ids=Object.keys(S.members),P=[];
+  for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(isFr(ids[i],ids[j])){const a=ids[i],b=ids[j],na=Object.values(S.members[a]?.nudges||{}).filter(n=>n.to===b).length,nb=Object.values(S.members[b]?.nudges||{}).filter(n=>n.to===a).length;P.push({a,b,n:na+nb})}
+  el.innerHTML=P.length?P.map(p=>`<div class="task"><div class="tx"><h3>${esc(nm(p.a))} 👭 ${esc(nm(p.b))}</h3><p>تشجيعات بينهم: ${ar(p.n)}</p></div></div>`).join(''):'<div class="empty">ما فيه أحد ضاف أحد للحين.</div>'}
+window.__friends=()=>{renderFriends();renderPairs();checkNudges()};
+/* ===== منع قائمة النسخ/التحديد بالضغط المطوّل (إلا في خانات الكتابة) ===== */
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
+document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,svg,video,a'))e.preventDefault()});
 /* ===== المنشورات ===== */
 S.posts=[];let PF=[];
 const IMG_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/,YT_RE=/^[A-Za-z0-9_-]{11}$/;
@@ -2115,7 +2217,7 @@ function threads(){const th={};for(const m of S.msgs){if(!Array.isArray(m.member
   for(const k in th)th[k].list.sort((a,b)=>(a.at||0)-(b.at||0));return Object.values(th).sort((a,b)=>b.list.at(-1).at-a.list.at(-1).at)}
 const other=t=>t.members.find(x=>x!==S.me)||t.members[0];
 const lastIn=t=>Math.max(0,...t.list.filter(m=>m.from!==S.me).map(m=>m.at||0));
-function renderMsgs(){if(!S.msgReady||!$('#v-msgs'))return;const on=$('#v-msgs').classList.contains('on'),C=S.chat,T=threads();
+function renderMsgs(){window.__renderHelp&&window.__renderHelp();if(!S.msgReady||!$('#v-msgs'))return;const on=$('#v-msgs').classList.contains('on'),C=S.chat,T=threads();
   const mine=T.filter(t=>t.members.includes(S.me));let unread=0;
   for(const t of mine){if(lastIn(t)>seenGet(t.k)&&!(on&&C.view==='thread'&&C.key===t.k))unread++}
   $('#navAdhkar').classList.toggle('hint',!!unread);
@@ -2142,6 +2244,36 @@ function renderMsgs(){if(!S.msgReady||!$('#v-msgs'))return;const on=$('#v-msgs')
     c.scrollTop=c.scrollHeight}}
 async function sendTo(to,text){if(!S.db||!S.me||!to||to===S.me)return false;text=text.trim().slice(0,1000);if(!text)return false;
   const members=[S.me,to].sort();return wr(S.db.collection('msgs').add({members,key:members.join('_'),from:S.me,text,at:Date.now()}))}
+/* ===== حضور الأعضاء: مين داخل التطبيق الحين (يشوفه المنظم بس) ===== */
+const PGN={adhkar:'الأذكار',tasbeeh:'المسبحة',tasks:'مهامي',board:'الترتيب',profile:'حسابي',msgs:'الشات',posts:'الريلز',admin:'صفحة المنظم'};
+const devName=()=>{const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)?'آيفون':/Android/.test(u)?'أندرويد':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':'جهاز آخر'};
+const isInst=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
+let PRES_T=0;
+function beat(off){if(!S.db||!S.me||!S.canWrite)return;const now=Date.now();if(!off&&now-PRES_T<50000)return;PRES_T=now;
+  let city='';try{city=(JSON.parse(localStorage.getItem('wird-loc')||'{}').n)||''}catch(_){}
+  const pg=($('#reels')&&!$('#reels').hidden)?'posts':location.hash.slice(1)||'adhkar';
+  S.db.doc('members/'+S.me).update({presence:{at:now,off:!!off,page:pg,dev:devName(),inst:isInst(),city,email:S.email||''}}).catch(()=>{})}
+setInterval(()=>{if(document.visibilityState==='visible')beat()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beat(true);else{PRES_T=0;beat()}});
+addEventListener('pagehide',()=>beat(true));
+addEventListener('hashchange',()=>{PRES_T=0;setTimeout(beat,300)});
+const presOf=uid=>{const p=S.members[uid]?.presence;if(!p||!p.at)return{on:false,txt:'ما فتح التطبيق من بعد التحديث'};
+  const on=!p.off&&Date.now()-p.at<150000;return{on,p,txt:on?'🟢 داخل التطبيق الحين'+(p.page&&PGN[p.page]?' — في '+PGN[p.page]:''):'آخر ظهور '+rel(p.at)}};
+window.__presOf=presOf;
+/* ===== اطلب المساعدة: محادثة مباشرة مع المنظمة ===== */
+const orgId=()=>Object.keys(S.members).find(id=>S.members[id]?.org===true&&id!==S.me);
+function helpThread(){const o=orgId();if(!o)return[];const k=[S.me,o].sort().join('_');return (S.msgs||[]).filter(m=>(m.key||'')===k||(Array.isArray(m.members)&&m.members.includes(S.me)&&m.members.includes(o))).sort((a,b)=>(a.at||0)-(b.at||0))}
+function renderHelp(){if($('#help').hidden)return;const L=helpThread(),o=orgId();
+  $('#hlpL').innerHTML=(L.length?L.map(m=>`<div class="bb ${m.from===S.me?'me':'them'}"><p>${esc(m.text)}</p><small>${tm(m.at||0)}</small></div>`).join('')
+    :`<div class="hlpw"><div style="font-size:44px">🙋‍♀️</div><p>عندك مشكلة في التطبيق أو سؤال؟<br>اكتبي هنا وتوصل للمنظمة${o?' ('+esc(nm(o))+')':''} على طول.</p></div>`);
+  const c=$('#hlpL');c.scrollTop=c.scrollHeight}
+$('#helpBtn').onclick=()=>{if(!S.me){toast('سجّلي دخول أول');return}if(!orgId()){toast('ما فيه منظمة للحين');return}$('#help').hidden=false;renderHelp();setTimeout(()=>$('#hlpT').focus(),150)};
+$('#hlpX').onclick=()=>{$('#help').hidden=true};
+$('#hlpF').onsubmit=async e=>{e.preventDefault();const t=$('#hlpT').value.trim();if(!t)return;const o=orgId();if(!o)return;
+  const first=!helpThread().length;$('#hlpS').disabled=true;
+  if(await sendTo(o,(first?'🆘 طلب مساعدة: ':'')+t+(first?'\n— '+devName()+(isInst()?' · التطبيق المثبّت':' · المتصفح'):''))){$('#hlpT').value='';toast('وصلت رسالتك 🤍')}
+  $('#hlpS').disabled=false;renderHelp()};
+window.__renderHelp=renderHelp;
 function openChat(withId,key){S.chat.view='thread';S.chat.with=withId;S.chat.key=key||tk(S.me,withId);$('#cPick').hidden=true;renderMsgs();setTimeout(()=>$('#cText').focus(),100)}
 $('#cNew').onclick=()=>{$('#cPick').hidden=!$('#cPick').hidden;if(!$('#cPick').hidden){$('#cSearch').value='';renderMsgs();$('#cSearch').focus()}};
 $('#cSearch').oninput=()=>renderMsgs();
@@ -2409,7 +2541,7 @@ function hideLogin(){document.body.classList.remove('locked');$('#login').hidden
   auth.onAuthStateChanged(u=>{if(!u){UNSUB.forEach(f=>{try{f()}catch(_){}});UNSUB=[];S.started=null;showLogin(false);return}hideLogin();start(u,fs)});
 })();
 function start(u,fs){if(S.started===u.uid)return;S.started=u.uid;
-  const db=mkDb(fs);S.db=db;S.me=u.uid;S.canWrite=true;
+  const db=mkDb(fs);S.db=db;S.me=u.uid;S.canWrite=true;S.email=(u.email||'').toLowerCase();setTimeout(()=>{PRES_T=0;beat()},2500);
   const em=(u.email||'').toLowerCase(),verified=u.emailVerified||u.providerData.some(p=>p&&p.providerId==='google.com');
   S.admin=verified&&(CFG.adminEmails||[]).map(x=>String(x).toLowerCase().trim()).includes(em);
   if(u.displayName)S.names[u.uid]=u.displayName;
