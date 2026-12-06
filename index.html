@@ -382,6 +382,7 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .prow2 .tap:not(.now){outline:2px dashed rgba(255,179,200,.65);outline-offset:-2px}.prow2{padding-top:9px}.prow2 .tap:not(.ok):not(.qd)::after{content:'سجّلي';display:block;font-size:10px;color:#ffb3c8}
 .prwrap{perspective:700px}.prow2.fo{animation:pfo .18s ease-in forwards}.prow2.fi{animation:pfi .22s ease-out}
 @keyframes pfo{to{transform:rotateY(90deg);opacity:.3}}@keyframes pfi{from{transform:rotateY(-90deg);opacity:.3}to{transform:none;opacity:1}}
+.linkb{border:0;background:none;color:#ffb3c8;font:inherit;font-size:12px;text-decoration:underline;padding:0;cursor:pointer}.onb .seg{display:flex}.onb .seg button{flex:1}
 .onb{display:grid;gap:10px;text-align:center}.onb label{text-align:start}.onb .prqi,.prq .prqi{font-size:42px}
 .agpick,.agf{display:flex;flex-wrap:wrap;gap:6px}.agf{margin-bottom:10px}
 .agb{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.1);cursor:pointer}
@@ -884,7 +885,7 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
       <label>اسمك اللي يظهر للكل<input id="pName" required maxlength="30" placeholder="مثال: دعاء"></label>
       <p class="note" id="pNameNote" style="margin:-4px 0 0"></p>
       <label>عمرك<input id="pAge" type="number" inputmode="numeric" min="3" max="99" placeholder="عمرك"></label>
-      <div><label style="margin-bottom:6px">الجنس (عشان نخاطبك صح)</label><div class="seg" id="pGen" style="margin:0"><button type="button" data-g="f">أنثى</button><button type="button" data-g="m">ذكر</button></div></div>
+      <div id="pGenW"><label style="margin-bottom:6px">الجنس (عشان نخاطبك صح)</label><div class="seg" id="pGen" style="margin:0"><button type="button" data-g="f">أنثى</button><button type="button" data-g="m">ذكر</button></div></div>
       <p class="note" style="margin:0">اللي عليها قفل تشترينها بنقاطك. اضغطي عليها عشان تشوفين سعرها.</p>
       <div><label style="margin-bottom:6px">اختاري شخصيتك</label><div class="avs" id="pAv"></div></div>
       <div class="pv" id="pPrev"></div>
@@ -1119,9 +1120,10 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
   <div class="arow" style="margin-top:12px"><button type="button" class="btn p" id="raudOk">حفظ</button><button type="button" class="btn" id="raudAll">خليه للكل</button><button type="button" class="btn" id="raudX">إلغاء</button></div></div></div>
 <div id="gift" class="gift" hidden role="dialog" aria-labelledby="gT"><div class="gbox"><div class="gico">🎁</div><h3 id="gT">جائزة لك!</h3><p id="gMsg"></p><button type="button" class="btn p" id="gOk" style="width:100%">شكرًا 🤍</button></div></div>
 <div id="gfx" class="gfx" aria-hidden="true"></div>
-<div id="onb" class="alarm" hidden role="dialog" aria-labelledby="onbT"><form class="abox onb" id="fOnb" onsubmit="return false"><div class="prqi">🌙</div><h3 id="onbT">أهلًا فيك في هِمتي</h3><p class="note" style="margin:0">سجّلي اسمك وعمرك عشان نجهّز لك التطبيق</p>
+<div id="onb" class="alarm" hidden role="dialog" aria-labelledby="onbT"><form class="abox onb" id="fOnb" onsubmit="return false"><div class="prqi">🌙</div><h3 id="onbT">أهلًا فيك في هِمتي</h3><p class="note" style="margin:0" id="onbS">سجّلي اسمك وعمرك عشان نجهّز لك التطبيق</p>
   <label id="onbNL">اسمك<input id="onbN" maxlength="30" placeholder="مثال: دعاء" autocomplete="off"></label>
-  <label>عمرك<input id="onbA" type="number" inputmode="numeric" min="3" max="99" placeholder="مثال: ١٥"></label>
+  <div id="onbGL"><label style="margin-bottom:6px">أنتِ / أنت</label><div class="seg" id="onbG" style="margin:0"><button type="button" data-g="f">👩 أنثى</button><button type="button" data-g="m">👨 ذكر</button></div><p class="note" style="margin:6px 0 0">اختاري بعناية — ما ينغيّر بعدين</p></div>
+  <label id="onbAL">عمرك<input id="onbA" type="number" inputmode="numeric" min="3" max="99" placeholder="مثال: ١٥"></label>
   <button type="submit" class="btn p" id="onbOk">ابدئي ✨</button></form></div>
 <div id="kreq" class="alarm" hidden role="dialog" aria-labelledby="kreqT"><div class="abox prq"><div id="kreqA"></div><b id="kreqT"></b><p class="note">إذا وافقتِ تقدر تشوف تقدمك (الأذكار والصلوات والتسبيح) وترسل لك تشجيع. تقدرين توقفينها بعدين من «صفحتي».</p><button type="button" class="btn p" id="kreqY">موافقة 🤍</button><button type="button" class="btn" id="kreqN">رفض</button></div></div>
 <div id="prQ" class="alarm" hidden role="dialog" aria-label="تسجيل الصلاة"><div class="abox prq"><div class="prqi">🕌</div><b id="prQt"></b><p id="prQp" class="note"></p><button type="button" class="btn p" id="prQy"></button><button type="button" class="btn" id="prQn"></button><button type="button" class="btn sm" id="prQx">إلغاء</button></div></div>
@@ -1769,18 +1771,23 @@ const agOk=r=>{const a=Array.isArray(r.ages)?r.ages:[];if(!a.length)return true;
 async function saveAge(v){const a=Math.round(+v);if(!(a>=3&&a<=99)){toast('اكتبي عمرك صح (من ٣ إلى ٩٩)');return false}
   const t=Date.now();if(!await wr(S.db.doc('members/'+S.me).update({age:a,ageAt:t})))return false;const m=S.members[S.me]=S.members[S.me]||{};m.age=a;m.ageAt=t;return true}
 function checkOnb(){const el=$('#onb');if(!el)return;const m=S.members[S.me];
-  const need=!!(S.me&&S.db&&S.canWrite&&!S.admin&&m&&m.org!==true&&(!m.age||!m.profile?.name));
+  const need=!!(S.me&&S.db&&S.canWrite&&!S.admin&&m&&m.org!==true&&(!m.age||!m.profile?.name||!m.sex));
   if(!need){el.hidden=true;return}if(!el.hidden)return;
-  $('#onbNL').hidden=!!m.profile?.name;$('#onbN').value=m.profile?.name||S.names?.[S.me]||'';$('#onbA').value=m.age||'';el.hidden=false}
+  $('#onbNL').hidden=!!m.profile?.name;$('#onbAL').hidden=!!m.age;$('#onbGL').hidden=!!m.sex;OG='';$('#onbG').querySelectorAll('[data-g]').forEach(b=>b.classList.remove('on'));
+  $('#onbS').textContent=m.profile?.name&&m.age?'كمّلي بياناتك عشان نجهّز لك التطبيق':'سجّلي بياناتك عشان نجهّز لك التطبيق';$('#onbN').value=m.profile?.name||S.names?.[S.me]||'';$('#onbA').value=m.age||'';el.hidden=false}
+let OG='';$('#onbG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;OG=b.dataset.g;$('#onbG').querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
 $('#fOnb').onsubmit=async e=>{e.preventDefault();if(!S.db||!S.me)return;const m=S.members[S.me]||{},b=$('#onbOk');
   const name=$('#onbN').value.trim().slice(0,30),a=+$('#onbA').value;
   if(!m.profile?.name&&!name){toast('اكتبي اسمك');$('#onbN').focus();return}
-  if(!(a>=3&&a<=99)){toast('اكتبي عمرك صح (من ٣ إلى ٩٩)');$('#onbA').focus();return}
-  b.disabled=true;let ok=await saveAge(a);
+  if(!m.sex&&!OG){toast('اختاري: أنثى أو ذكر');return}
+  if(!m.age&&!(a>=3&&a<=99)){toast('اكتبي عمرك صح (من ٣ إلى ٩٩)');$('#onbA').focus();return}
+  b.disabled=true;let ok=true;
+  if(!m.sex){P.gen=OG;setGen(OG);const upd={sex:OG};if(m.profile)upd['profile.gender']=OG;ok=await wr(S.db.doc('members/'+S.me).update(upd));if(ok){m.sex=OG;if(m.profile)m.profile.gender=OG}}
+  if(ok&&!m.age)ok=await saveAge(a);
   if(ok&&!m.profile?.name){renderProfile();ok=await saveProf(name,{});if(ok)$('#pName').value=name}
   b.disabled=false;if(ok){$('#onb').hidden=true;document.activeElement?.blur?.();toast('أهلًا '+(name||nm(S.me))+' 🤍');render()}};
 $('#pAge').addEventListener('change',async e=>{if(!S.db||!S.me)return;if(await saveAge(e.target.value)){toast('انحفظ عمرك');render()}});
-function render(){$('#helpBtn').hidden=!S.me||S.admin;document.querySelector('header').classList.toggle('hashelp',!!S.me&&!S.admin);applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts();window.__friends&&window.__friends();checkOnb();const pa=$('#pAge');if(pa&&document.activeElement!==pa){const a=ageNow(S.me);pa.value=a||''}}
+function render(){$('#helpBtn').hidden=!S.me||S.admin;document.querySelector('header').classList.toggle('hashelp',!!S.me&&!S.admin);applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts();window.__friends&&window.__friends();checkOnb();{const sx=S.members[S.me]?.sex;const w=$('#pGenW');if(w)w.hidden=!!sx;if(sx&&P.gen!==sx){P.gen=sx;setGen(sx);pickers()}}const pa=$('#pAge');if(pa&&document.activeElement!==pa){const a=ageNow(S.me);pa.value=a||''}}
 
 
 /* ===== سماء النجوم والشهب ===== */
@@ -2029,7 +2036,7 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
   const prToday=Object.keys(PNM).map(k=>pr[D]?.[k]?`<span class="mchip ok">${PNM[k]} <i>${hm(pr[D][k])}${m.prc?.[D]?.[k]?' · أكّدت إنها في وقتها':''}</i></span>`:m.prq?.[D]?.[k]?`<span class="mchip qd">${PNM[k]} <i>قضاء</i></span>`:`<span class="mchip">${PNM[k]}</span>`).join('');
   $('#mdetB').innerHTML=`
    <div class="mhd">${avatar(uid,64)}<div><h3>${esc(nm(uid))} ${lvChip(uid)}</h3>${nickOf(uid)?`<p class="note" style="margin:0">اسمه المسجّل: ${esc(realNm(uid))}</p>`:''}
-     <p class="note" style="margin:2px 0 0">${ageNow(uid)?'🎂 العمر '+ar(ageNow(uid))+' · ':''}${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
+     <p class="note" style="margin:2px 0 0">${m.sex?(m.sex==='m'?'👨 ذكر':'👩 أنثى')+' <button type="button" class="linkb" data-sexr="'+esc(uid)+'">تعديل</button> · ':''}${ageNow(uid)?'🎂 العمر '+ar(ageNow(uid))+' · ':''}${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
    ${(()=>{const pr=presOf(uid),p=pr.p||{};return `<div class="minfo"><p class="mst${pr.on?' on':''}">${esc(pr.txt)}</p>
      ${p.dev?`<p>📱 ${esc(p.dev)} · ${p.inst?'التطبيق المثبّت':'من المتصفح'}</p>`:''}${p.city?`<p>📍 مدينة الصلاة: ${esc(p.city)}</p>`:''}${p.email?`<p>✉️ ${esc(p.email)}</p>`:''}
      ${m.joined?`<p>📅 انضم ${esc(new Date(m.joined).toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
@@ -2076,7 +2083,8 @@ function drawHist(){const el=$('#mHist');if(!el||!HU)return;const m=S.members[HU
     rows.push(`<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}${jn?` · ✨ سنن الجمعة ${ar(jn)}/${ar(JUM.length)}`:''}${dl[k]?` · 🤲 <em title="${esc(dl[k])}">دعاء</em>`:''}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)}/٥${(()=>{const q=Object.keys(PNM).filter(x=>!p[x]&&(m.prq||{})[k]?.[x]).length;return q?`<br><i>↺ قضاء ${ar(q)}</i>`:''})()}${tbn?`<br><i>📿${ar(tbn)}</i>`:''}</span></div>`)}
   el.innerHTML=`<div class="mnav"><button type="button" class="btn sm" data-hm="1" ${HM>=maxHM?'disabled':''}>‹ الشهر اللي قبل</button><b>${base.toLocaleDateString('ar-SA',{month:'long',year:'numeric'})}</b><button type="button" class="btn sm" data-hm="-1" ${HM<=0?'disabled':''}>اللي بعده ›</button></div>
    <div class="mtab"><div class="mth"><span>اليوم</span><span>الأذكار</span><span>الصلوات</span></div>${rows.join('')||'<div><span>—</span><span>ما فيه سجل هالشهر</span><span></span></div>'}</div>`}
-$('#mdetB').addEventListener('click',e=>{const ct=e.target.closest('[data-chatto]');if(ct){$('#mdet').hidden=true;location.hash='msgs';setTimeout(()=>openChat(ct.dataset.chatto),250);return}
+$('#mdetB').addEventListener('click',async e=>{const sr=e.target.closest('[data-sexr]');if(sr){if(sr.dataset.sure!=='1'){sr.dataset.sure='1';sr.textContent='يختار من جديد؟ اضغطي مرة ثانية';return}
+  const u=sr.dataset.sexr;if(await wr(S.db.doc('members/'+u).update({sex:window.firebase?firebase.firestore.FieldValue.delete():null}))){if(S.members[u])delete S.members[u].sex;toast('بيطلع له اختيار الجنس من جديد لما يفتح التطبيق');openMember(u)}return}const ct=e.target.closest('[data-chatto]');if(ct){$('#mdet').hidden=true;location.hash='msgs';setTimeout(()=>openChat(ct.dataset.chatto),250);return}
   const b=e.target.closest('[data-hm]');if(b&&!b.disabled){HM+=+b.dataset.hm;drawHist()}
   const em=e.target.closest('.mtab em[title]');if(em)toast(em.title.slice(0,200))});
 $('#board').addEventListener('click',e=>{if(!S.admin)return;const r=e.target.closest('[data-uid]');if(r)openMember(r.dataset.uid)});
@@ -2325,7 +2333,7 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
  const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
  let YV=false;
  const HK=()=>'wird-hyd-'+(S.me||''),HYD=()=>{try{return +localStorage.getItem(HK())||0}catch(_){return 0}};
- const fem=()=>!!S.me&&S.members?.[S.me]?.profile?.gender!=='m',hyOn=()=>fem()&&HYD()>0;
+ const fem=()=>!!S.me&&S.members?.[S.me]?.sex==='f',hyOn=()=>fem()&&HYD()>0;
  function drawRow(p,keys,now,nk){const me=S.members?.[S.me]||{},hy=hyOn(),can=!!(S.me&&S.canWrite&&S.db)&&!hy,D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{};
    const Y=yKey(),yd=new Date(now);yd.setDate(yd.getDate()-1);const yp=PT(yd,LOC.lat,LOC.lng,LOC.m),yDone=me.prayers?.[Y]||{},yQ=me.prq?.[Y]||{},j=+me.joined||0;
    const ymiss=keys.filter(k=>!yDone[k]&&!yQ[k]&&(!j||j<winEnd(yp,k)));
