@@ -392,7 +392,9 @@ html.friday .agb{background:rgba(212,160,23,.14)}html.friday .agb.on{background:
 .kwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}.kwk div{text-align:center;padding:5px 0;border-radius:10px;background:rgba(255,255,255,.06);font-size:11px;line-height:1.5}.kwk div.t{outline:1px solid var(--pink1)}.kwk b{display:block;font-size:12px}
 .kpend{opacity:.75}
 .pyt{margin:0 0 8px;font-size:13px;color:#ffb3c8;text-align:center}
-.pyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.pyrow small{color:var(--mut);font-size:12px}
+.pyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.pyrow small{color:var(--mut);font-size:12px}.pybs{display:flex;gap:6px;flex-shrink:0}
+.pyb.hyb{background:rgba(255,182,206,.16)}.pyb.hyb.on{background:linear-gradient(150deg,#ffc2d6,#f472b6);color:#fff}
+.prow2.hy>*:not(.sr){opacity:.45}.pyrow small.hyt{color:#ffc2d6}
 .pyb{position:relative;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.12);white-space:nowrap;cursor:pointer}
 .pyb.dot::after{content:'';position:absolute;top:2px;left:4px;width:8px;height:8px;border-radius:50%;background:#ff6b9a}
 html.friday .pyb{background:rgba(212,160,23,.15)}
@@ -820,7 +822,7 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
       <div class="ph1"><div><b id="prNext">مواقيت الصلاة</b><small id="prLeft"></small></div>
         <button type="button" class="prloc" id="prCityBtn">📍 <span id="prCity">مدينتي</span></button></div>
       <div class="prwrap"><p class="pyt" id="prYT" hidden>🕰️ صلوات أمس — تنسجل بدون نقاط</p><div class="prow2" id="prRow"></div></div>
-      <div class="pyrow"><small id="prHint">بعد ما تصلّين اضغطي على الصلاة ✓</small><button type="button" class="pyb" id="prYB" hidden>➜ صلاة أمس</button></div>
+      <div class="pyrow"><small id="prHint">بعد الصلاة اضغطي عليها ✓</small><span class="pybs"><button type="button" class="pyb hyb" id="prHB" hidden>🌸 عذر</button><button type="button" class="pyb" id="prYB" hidden>➜ صلاة أمس</button></span></div>
       <p class="prd" id="prDate"></p>
     </div>
     <div class="seg adseg"><button data-mode="w">الاستيقاظ</button><button data-mode="m">الصباح</button><button data-mode="a">بعد الصلاة</button><button data-mode="e">المساء</button><button data-mode="n">النوم</button></div>
@@ -2308,7 +2310,7 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
    drawRow(p,keys,now,nk);
    let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(_){}
    $('#prDate').textContent=hij;
-   if(ALM)for(const k of keys){const d=now-p[k],key=k+p[k].toDateString();if(d>=0&&d<9e4&&fired!==key){fired=key;chime();vib([300,150,300]);toast('حان الآن وقت صلاة '+NAMES[k]+' 🕌 لا تنسين تسجّلين صلاتك');
+   if(ALM)for(const k of keys){const d=now-p[k],key=k+p[k].toDateString();if(d>=0&&d<9e4&&fired!==key){fired=key;chime();vib([300,150,300]);toast('حان الآن وقت صلاة '+NAMES[k]+' 🕌'+(hyOn()?'':' لا تنسين تسجّلين صلاتك'));
      try{if(Notification.permission==='granted')navigator.serviceWorker?.getRegistration().then(r=>r&&r.showNotification('حان وقت صلاة '+NAMES[k],{body:'هِمتي — '+LOC.n,icon:'icon-192.png',tag:'adhan'}))}catch(_){}}}}
  $('#prCities').innerHTML=Object.entries(CTRY).map(([c,t])=>`<p class="ctry">${t}</p>`+CITIES.map((x,i)=>x[5]===c?`<button type="button" class="chipb" data-ci="${i}">${x[0]}</button>`:'').join('')).join('');
  $('#prCityBtn').onclick=()=>{location.hash='profile';setTimeout(()=>{$('#prPick').hidden=false;$('#prChg').textContent='إخفاء ▴';$('#fLoc').scrollIntoView({behavior:'smooth',block:'start'})},250)};
@@ -2322,21 +2324,27 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
  function winEnd(p,k){const o=['fajr','dhuhr','asr','maghrib','isha'],i=o.indexOf(k);if(k==='fajr')return p.sunrise;if(k==='isha'){const e=new Date(p.isha);e.setHours(23,59,59,999);return e}return p[o[i+1]]}
  const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
  let YV=false;
- function drawRow(p,keys,now,nk){const me=S.members?.[S.me]||{},can=!!(S.me&&S.canWrite&&S.db),D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{};
+ const HK=()=>'wird-hyd-'+(S.me||''),HYD=()=>{try{return +localStorage.getItem(HK())||0}catch(_){return 0}};
+ const fem=()=>!!S.me&&S.members?.[S.me]?.profile?.gender!=='m',hyOn=()=>fem()&&HYD()>0;
+ function drawRow(p,keys,now,nk){const me=S.members?.[S.me]||{},hy=hyOn(),can=!!(S.me&&S.canWrite&&S.db)&&!hy,D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{};
    const Y=yKey(),yd=new Date(now);yd.setDate(yd.getDate()-1);const yp=PT(yd,LOC.lat,LOC.lng,LOC.m),yDone=me.prayers?.[Y]||{},yQ=me.prq?.[Y]||{},j=+me.joined||0;
    const ymiss=keys.filter(k=>!yDone[k]&&!yQ[k]&&(!j||j<winEnd(yp,k)));
    if(!can)YV=false;
+   const hb=$('#prHB');hb.hidden=!fem();hb.classList.toggle('on',hy);hb.textContent=hy?'✓ انتهى العذر':'🌸 عذر';$('#prRow').classList.toggle('hy',hy);
    const yb=$('#prYB');yb.hidden=!can;yb.textContent=YV?'رجوع لليوم ⬅':'➜ صلاة أمس';yb.classList.toggle('dot',!YV&&ymiss.length>0);
-   $('#prYT').hidden=!YV;$('#prHint').textContent=YV?'':'بعد ما تصلّين اضغطي على الصلاة ✓';
+   $('#prYT').hidden=!YV;const hd=hy?Math.floor((Date.now()-HYD())/864e5)+1:0;$('#prHint').classList.toggle('hyt',hy);
+   $('#prHint').textContent=hy?'🌸 الصلاة مرفوعة عنك — اليوم '+ar(hd)+(hd>10?' · إذا انتهى العذر اضغطي «انتهى العذر»':''):YV?'':'بعد الصلاة اضغطي عليها ✓';
    const tile=(k,P,st,tap,on,dk)=>`<button type="button" class="${on?'on ':''}${k==='sunrise'?'sr ':''}${st}${tap?' tap':''}" ${dk&&tap?`data-${dk}="${k}"`:'disabled'}>${st==='ok'?'<i class="ck">✓</i>':st==='qd'?'<i class="ck">↺</i>':''}<small>${NAMES[k]}</small><b>${hm(P[k])}</b></button>`;
    $('#prRow').innerHTML=Object.keys(NAMES).map(k=>{
      if(k==='sunrise')return tile(k,YV?yp:p,'',false,false);
      if(YV){const st=yDone[k]?'ok':yQ[k]?'qd':ymiss.includes(k)?'':'na';return tile(k,yp,st,!st,false,'py')}
-     const st=done[k]?'ok':qd[k]?'qd':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
+     const st=done[k]?'ok':qd[k]?'qd':hy?'':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
      return tile(k,p,st,can&&(st==='now'||st==='miss'),k===nk,'pk')}).join('')}
  function flipTo(v){const el=$('#prRow');if(YV===v)return;el.classList.remove('fi');el.classList.add('fo');
    setTimeout(()=>{YV=v;draw();el.classList.remove('fo');void el.offsetWidth;el.classList.add('fi');setTimeout(()=>el.classList.remove('fi'),260)},180)}
  $('#prYB').onclick=()=>flipTo(!YV);
+ $('#prHB').onclick=()=>{if(!S.me)return;const on=hyOn();try{on?localStorage.removeItem(HK()):localStorage.setItem(HK(),String(Date.now()))}catch(_){}
+   YV=false;draw();toast(on?'الحمد لله على السلامة 🤍 رجعت خانة تسجيل الصلاة':'🌸 الصلاة مرفوعة عنك الحين — كملي أذكارك ويكتب الله أجرك')};
  let PQ=null;
  function askPr(o){PQ=o;$('#prQt').textContent=o.t;$('#prQp').textContent=o.p;$('#prQy').textContent=o.y;$('#prQn').hidden=!o.n;$('#prQn').textContent=o.n||'';$('#prQ').hidden=false}
  async function logPr(day,k,kind){if(!S.db||!S.me||!S.canWrite)return;const t=Date.now(),m=S.members[S.me]||{};
