@@ -368,24 +368,31 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .pray{background:var(--card);border:1px solid rgba(214,204,255,.14);border-radius:28px;box-shadow:var(--sh-out),var(--sh-in);padding:14px 14px 10px;margin-bottom:16px}
 .ph1{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.ph1 b{display:block;font-size:17px}.ph1 small{color:var(--gold1);font-size:13px}.ph1 .btn{margin:0;flex:none}
 .prow2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.prow2 div{text-align:center;padding:8px 2px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 1px 1px 0 rgba(255,255,255,.08)}
+.prow2>*{position:relative;border:0;font:inherit;color:var(--ink);text-align:center;padding:8px 2px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 1px 1px 0 rgba(255,255,255,.08)}
 .prow2 small{display:block;font-size:11px;color:var(--mut)}.prow2 b{font-size:13px;white-space:nowrap}
 .prow2 .on{background:linear-gradient(150deg,var(--pink1),var(--pink2));box-shadow:3px 4px 10px color-mix(in srgb,var(--pink2) 40%,transparent)}.prow2 .on small{color:#fff}
 .prow2 .sr{opacity:.7}
+.prow2 button:not(:disabled){cursor:pointer}.prow2 button:disabled{opacity:1}
+.prow2 .ck{position:absolute;top:-10px;right:-7px;width:19px;height:19px;font-style:normal;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1;z-index:1}
+.prow2 .ok .ck{background:linear-gradient(150deg,#86efac,#22c55e);color:#063;box-shadow:0 2px 6px rgba(34,197,94,.5)}
+.prow2 .qd .ck{background:linear-gradient(150deg,#e9d5ff,#a78bfa);color:#3b0764}
+.prow2 .ok{box-shadow:inset 0 0 0 2px rgba(134,239,172,.7)}.prow2 .qd{box-shadow:inset 0 0 0 2px rgba(167,139,250,.7)}
+.prow2 .now:not(.ok){outline:2px solid var(--pink1);outline-offset:1px;animation:glowP 1.6s ease-in-out infinite alternate}
+.prow2 .miss small::after{content:' ؟';color:#ffb3c8}.prow2 .wait{opacity:.75}.prow2 .na{opacity:.45}
+.prow2 .tap:not(.now){outline:2px dashed rgba(255,179,200,.65);outline-offset:-2px}.prow2{padding-top:9px}.prow2 .tap:not(.ok):not(.qd)::after{content:'سجّلي';display:block;font-size:10px;color:#ffb3c8}
+.prwrap{perspective:700px}.prow2.fo{animation:pfo .18s ease-in forwards}.prow2.fi{animation:pfi .22s ease-out}
+@keyframes pfo{to{transform:rotateY(90deg);opacity:.3}}@keyframes pfi{from{transform:rotateY(-90deg);opacity:.3}to{transform:none;opacity:1}}
+.pyt{margin:0 0 8px;font-size:13px;color:#ffb3c8;text-align:center}
+.pyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.pyrow small{color:var(--mut);font-size:12px}
+.pyb{position:relative;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.12);white-space:nowrap;cursor:pointer}
+.pyb.dot::after{content:'';position:absolute;top:2px;left:4px;width:8px;height:8px;border-radius:50%;background:#ff6b9a}
+html.friday .pyb{background:rgba(212,160,23,.15)}
 @media(max-width:380px){.prow2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prd{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mut)}
 .prpick{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(214,204,255,.15)}.prpick .btn{margin:0;justify-self:start}
 .prcities{display:flex;flex-wrap:wrap;gap:6px}.chipb{border:0;border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.1)}
 .prchk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}.prchk input{width:20px;min-height:20px;accent-color:var(--pink2)}
 .pchk{display:grid;gap:8px;margin-top:12px}.pchk>span{font-size:14px}.pchk small{color:var(--mut);font-size:12px}
-#prChk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.pk{min-height:52px;border-radius:18px;border:2px dashed rgba(214,204,255,.3);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;font-weight:700;display:grid;place-items:center;align-content:center;gap:0;padding:4px}
-.pk small{font-size:11px;font-weight:400;color:var(--mut)}
-.pk.now{border:2px solid var(--pink1);background:color-mix(in srgb,var(--pink2) 25%,transparent);animation:glowP 1.6s ease-in-out infinite alternate}.pk.now::before{content:'سجّلي';font-size:12px}
-.pk.ok{border:0;background:linear-gradient(150deg,#86efac,#22c55e);color:#063;box-shadow:3px 4px 10px rgba(34,197,94,.35)}.pk.ok small{color:#063}
-.pk.miss{opacity:.6}.pk.miss:not(:disabled){border-style:solid;border-color:rgba(255,179,200,.55)}.pk.miss:not(:disabled)::before{content:'فاتت؟';font-size:11px;color:#ffb3c8}.pk.wait{opacity:.6}
-.pk.qd{border:0;background:linear-gradient(150deg,#e9d5ff,#a78bfa);color:#3b0764}.pk.qd small{color:#3b0764}
-.pyest{margin-top:10px;padding:10px;border-radius:16px;border:1px dashed rgba(214,204,255,.3);background:rgba(255,255,255,.04)}.pyest>p{margin:0 0 8px;font-size:13px;color:var(--mut)}.pyest .yrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pyest .pk{min-height:46px}.pyest .pk.yd::before{content:'سجّلي';font-size:11px}
 .prq{text-align:center;display:grid;gap:10px}.prq .prqi{font-size:42px}.prq b{font-size:19px}.prq .note{margin:0}.prq .btn{width:100%;justify-content:center;text-align:center}
 .mchip.qd{background:rgba(167,139,250,.25)}
 .prloc{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:4px 2px;white-space:nowrap;cursor:pointer}
@@ -487,7 +494,6 @@ html.friday nav a{color:#8a6f3a}
 html.friday .dk.ok .ct{background:linear-gradient(150deg,#d9ccb0,#b9a882);color:#fff;text-shadow:none}
 html.friday .dk .fd{color:#a8740c}
 html.friday .prow2 div{background:rgba(212,160,23,.08);box-shadow:inset 1px 1px 0 #fff}
-html.friday .pk{border-color:rgba(212,160,23,.45);color:var(--ink);background:rgba(255,255,255,.6)}
 html.friday .chip,html.friday .chipb{background:rgba(212,160,23,.14);color:var(--ink)}
 html.friday .chat{background:#fbf0d8;box-shadow:inset 3px 3px 10px rgba(190,145,55,.2)}
 html.friday .row .rk{color:#a8740c}
@@ -804,8 +810,8 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
     <div class="pray" id="pray">
       <div class="ph1"><div><b id="prNext">مواقيت الصلاة</b><small id="prLeft"></small></div>
         <button type="button" class="prloc" id="prCityBtn">📍 <span id="prCity">مدينتي</span></button></div>
-      <div class="prow2" id="prRow"></div>
-      <div class="pchk"><span>صلواتي اليوم <small>(كل صلاة في وقتها = ٢ نقاط زرقاء)</small></span><div id="prChk"></div><div id="prYest" class="pyest" hidden></div></div>
+      <div class="prwrap"><p class="pyt" id="prYT" hidden>🕰️ صلوات أمس — تنسجل بدون نقاط</p><div class="prow2" id="prRow"></div></div>
+      <div class="pyrow"><small id="prHint">بعد ما تصلّين اضغطي على الصلاة ✓</small><button type="button" class="pyb" id="prYB" hidden>➜ صلاة أمس</button></div>
       <p class="prd" id="prDate"></p>
     </div>
     <div class="seg adseg"><button data-mode="w">الاستيقاظ</button><button data-mode="m">الصباح</button><button data-mode="a">بعد الصلاة</button><button data-mode="e">المساء</button><button data-mode="n">النوم</button></div>
@@ -2218,8 +2224,7 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
    let nk=keys.find(k=>p[k]>now),nt;if(!nk){const tm=new Date(now);tm.setDate(tm.getDate()+1);nk='fajr';nt=PT(tm,LOC.lat,LOC.lng,LOC.m).fajr}else nt=p[nk];
    $('#prNext').textContent=`الصلاة القادمة: ${NAMES[nk]} ${hm(nt)}`;$('#prLeft').textContent='باقي '+left(nt-now);
    $('#prCity').textContent=LOC.n;$('#prCur').textContent=LOC.n;
-   drawChk(p,keys,now);
-   $('#prRow').innerHTML=Object.keys(NAMES).map(k=>`<div class="${k===nk?'on':''}${k==='sunrise'?' sr':''}"><small>${NAMES[k]}</small><b>${hm(p[k])}</b></div>`).join('');
+   drawRow(p,keys,now,nk);
    let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(_){}
    $('#prDate').textContent=hij;
    if(ALM)for(const k of keys){const d=now-p[k],key=k+p[k].toDateString();if(d>=0&&d<9e4&&fired!==key){fired=key;chime();vib([300,150,300]);toast('حان الآن وقت صلاة '+NAMES[k]+' 🕌 لا تنسين تسجّلين صلاتك');
@@ -2235,30 +2240,40 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
    if(ALM&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});toast(ALM?'بيجيك تنبيه وقت الأذان':'تم إيقاف تنبيه الأذان')};
  function winEnd(p,k){const o=['fajr','dhuhr','asr','maghrib','isha'],i=o.indexOf(k);if(k==='fajr')return p.sunrise;if(k==='isha'){const e=new Date(p.isha);e.setHours(23,59,59,999);return e}return p[o[i+1]]}
  const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
- function drawChk(p,keys,now){const me=S.members?.[S.me]||{},D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{},can=!!(S.me&&S.canWrite);
-   $('#prChk').innerHTML=keys.map(k=>{const st=done[k]?'ok':qd[k]?'qd':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
-     return `<button type="button" class="pk ${st}" data-pk="${k}" ${(st==='now'||st==='miss')&&can?'':'disabled'}>${st==='ok'?'✓':st==='qd'?'↺':st==='miss'&&!can?'–':''}<small>${NAMES[k]}${st==='qd'?' (قضاء)':''}</small></button>`}).join('');
+ let YV=false;
+ function drawRow(p,keys,now,nk){const me=S.members?.[S.me]||{},can=!!(S.me&&S.canWrite&&S.db),D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{};
    const Y=yKey(),yd=new Date(now);yd.setDate(yd.getDate()-1);const yp=PT(yd,LOC.lat,LOC.lng,LOC.m),yDone=me.prayers?.[Y]||{},yQ=me.prq?.[Y]||{},j=+me.joined||0;
-   const miss=can?keys.filter(k=>!yDone[k]&&!yQ[k]&&(!j||j<winEnd(yp,k))):[];
-   const el=$('#prYest');el.hidden=!miss.length;
-   el.innerHTML=miss.length?`<p>صلوات أمس اللي ما سجّلتيها (تقدرين تسجّلينها لين آخر اليوم، تنحسب صلاة بدون نقاط):</p><div class="yrow">${keys.map(k=>miss.includes(k)?`<button type="button" class="pk yd" data-py="${k}"><small>${NAMES[k]}</small></button>`:`<button type="button" class="pk ${yDone[k]?'ok':'qd'}" disabled>${yDone[k]?'✓':'↺'}<small>${NAMES[k]}</small></button>`).join('')}</div>`:''}
+   const ymiss=keys.filter(k=>!yDone[k]&&!yQ[k]&&(!j||j<winEnd(yp,k)));
+   if(!can)YV=false;
+   const yb=$('#prYB');yb.hidden=!can;yb.textContent=YV?'رجوع لليوم ⬅':'➜ صلاة أمس';yb.classList.toggle('dot',!YV&&ymiss.length>0);
+   $('#prYT').hidden=!YV;$('#prHint').textContent=YV?'':'بعد ما تصلّين اضغطي على الصلاة ✓';
+   const tile=(k,P,st,tap,on,dk)=>`<button type="button" class="${on?'on ':''}${k==='sunrise'?'sr ':''}${st}${tap?' tap':''}" ${dk&&tap?`data-${dk}="${k}"`:'disabled'}>${st==='ok'?'<i class="ck">✓</i>':st==='qd'?'<i class="ck">↺</i>':''}<small>${NAMES[k]}</small><b>${hm(P[k])}</b></button>`;
+   $('#prRow').innerHTML=Object.keys(NAMES).map(k=>{
+     if(k==='sunrise')return tile(k,YV?yp:p,'',false,false);
+     if(YV){const st=yDone[k]?'ok':yQ[k]?'qd':ymiss.includes(k)?'':'na';return tile(k,yp,st,!st,false,'py')}
+     const st=done[k]?'ok':qd[k]?'qd':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
+     return tile(k,p,st,can&&(st==='now'||st==='miss'),k===nk,'pk')}).join('')}
+ function flipTo(v){const el=$('#prRow');if(YV===v)return;el.classList.remove('fi');el.classList.add('fo');
+   setTimeout(()=>{YV=v;draw();el.classList.remove('fo');void el.offsetWidth;el.classList.add('fi');setTimeout(()=>el.classList.remove('fi'),260)},180)}
+ $('#prYB').onclick=()=>flipTo(!YV);
  let PQ=null;
  function askPr(o){PQ=o;$('#prQt').textContent=o.t;$('#prQp').textContent=o.p;$('#prQy').textContent=o.y;$('#prQn').hidden=!o.n;$('#prQn').textContent=o.n||'';$('#prQ').hidden=false}
  async function logPr(day,k,kind){if(!S.db||!S.me||!S.canWrite)return;const t=Date.now(),m=S.members[S.me]||{};
    const upd=kind==='q'?{prq:{[day]:{[k]:t}}}:kind==='c'?{prayers:{[day]:{[k]:t}},prc:{[day]:{[k]:1}}}:{prayers:{[day]:{[k]:t}}};
    if(!await wr(S.db.doc('members/'+S.me).update(upd)))return;
    for(const f in upd){m[f]=m[f]||{};m[f][day]={...(m[f][day]||{}),...upd[f][day]}}
+   if(day!==today())setTimeout(()=>flipTo(false),350);
    chime();toast(kind==='q'?'تقبّل الله — انسجلت صلاة '+NAMES[k]+' (بدون نقاط)':'تقبّل الله — صلاة '+NAMES[k]+' +٢ نقاط زرقاء');render();draw()}
  $('#prQy').onclick=()=>{const o=PQ;$('#prQ').hidden=true;PQ=null;if(o)logPr(o.day,o.k,o.yes)};
  $('#prQn').onclick=()=>{const o=PQ;$('#prQ').hidden=true;PQ=null;if(o&&o.no)logPr(o.day,o.k,o.no)};
  $('#prQx').onclick=()=>{$('#prQ').hidden=true;PQ=null};
  $('#prQ').addEventListener('click',e=>{if(e.target.id==='prQ'){$('#prQ').hidden=true;PQ=null}});
- $('#prChk').addEventListener('click',async e=>{const b=e.target.closest('[data-pk]');if(!b||b.disabled||!S.db||!S.me)return;const k=b.dataset.pk,D=today();
+ $('#prRow').addEventListener('click',async e=>{const yb=e.target.closest('[data-py]');if(yb){const k=yb.dataset.py;
+   askPr({day:yKey(),k,t:'هل صلّيتي صلاة '+NAMES[k]+' أمس؟',p:'صلوات أمس تنسجل إنك صلّيتيها، بس بدون نقاط.',y:'إيه، صلّيتها ✓',yes:'q'});return}
+   const b=e.target.closest('[data-pk]');if(!b||b.disabled||!S.db||!S.me)return;const k=b.dataset.pk,D=today();
    const now=new Date(),p=PT(now,LOC.lat,LOC.lng,LOC.m);if(now<p[k]){draw();return}
    if(now<winEnd(p,k)){b.disabled=true;await logPr(D,k,'ok');return}
    askPr({day:D,k,t:'هل صلّيتي صلاة '+NAMES[k]+' قبل خروج وقتها؟',p:'إذا صلّيتيها في وقتها وبس نسيتي تسجّلين، تنحسب لك في وقتها مع النقاط. وإذا صلّيتيها بعد ما طلع الوقت تنسجل قضاء بدون نقاط.',y:'إيه، صلّيتها في وقتها ✓ (+٢)',yes:'c',n:'صلّيتها بعد خروج الوقت (قضاء)',no:'q'})});
- $('#prYest').addEventListener('click',e=>{const b=e.target.closest('[data-py]');if(!b)return;const k=b.dataset.py;
-   askPr({day:yKey(),k,t:'تسجيل صلاة '+NAMES[k]+' لأمس',p:'صلوات أمس تنسجل إنك صلّيتيها، بس بدون نقاط.',y:'سجّليها ✓',yes:'q'})});
  $('#prIcs').onclick=()=>{const z=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//himmati//ar','X-WR-CALNAME:مواقيت الصلاة - هِمتي'];
    const d0=new Date();for(let i=0;i<30;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const p=PT(d,LOC.lat,LOC.lng,LOC.m);
      for(const k of ['fajr','dhuhr','asr','maghrib','isha']){const t=p[k].getTime();L.push('BEGIN:VEVENT','UID:'+k+'-'+t+'@himmati','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(t),'DTEND:'+z(t+15*6e4),'SUMMARY:🕌 صلاة '+NAMES[k],'DESCRIPTION:هِمتي — سجّلي صلاتك في التطبيق','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:حان وقت صلاة '+NAMES[k],'END:VALARM','END:VEVENT')}}
@@ -2336,7 +2351,7 @@ const KB=[
  {k:['ريلز','فيديو','الفيديو','تسريع','اسرع','اوقف','ايقاف','اقدم','ارجع','اطلع من'],a:'تحكم الريلز:\n• ضغطة بالنص: تشغيل / إيقاف.\n• ضغطتين يمين: قدّام ١٠ ثواني.\n• ضغطتين يسار: رجوع ١٠ ثواني.\n• ضغط مطوّل يمين: تسريع ×٢.\n• الخط تحت: اسحبيه للتقديم والترجيع.\n• السهم فوق يمين: للخروج.\nواللي تشوفينه ينتقل لخانة «ما تمت مشاهدته» في آخر الريلز.'},
  {k:['نقاط','نقطه','ياقوت','ياقوته','رصيد','رصيدي','مستوى','مستواي','اجمع','تجميع','زرقاء'],a:'تجمعين النقاط من:\n• أذكار الصباح أو المساء في وقتها: ٧ نقاط زرقاء.\n• أذكار النوم: ٧، والاستيقاظ: ٣، وبعد كل صلاة: ١ (لين ٥ باليوم).\n• تسجيل الصلاة في وقتها: ٢.\n• المهام: حسب اللي تحطه المنظمة.\nكل ٢٠ زرقاء = ياقوتة 💎، ومستواك يرتفع مع النقاط.',b:[['📊 الترتيب',GO('board')]]},
  {k:['اذكار','الاذكار','الصباح','المساء','النوم','الاستيقاظ','عداد','ذكر'],a:'في صفحة «الأذكار» اختاري القسم من فوق (الاستيقاظ، الصباح، بعد الصلاة، المساء، النوم)، واضغطي على الذكر كل مرة تقولينه. لما يخلص ينتقل للي بعده لحاله.\nفي الصباح والمساء: الأذكار اللي عددها ١٠٠ اختيارية.',b:[['📖 الأذكار',GO('adhkar')]]},
- {k:['صلاه','الصلاه','مواقيت','الفجر','الظهر','العصر','المغرب','العشاء','مدينه','مدينتي','اذان'],a:'مواقيت الصلاة فوق في صفحة الأذكار. ومدينتك تغيّرينها من «صفحتي» ← «📍 مدينتي»، أو اختاري «موقعي الحالي».\nبعد ما تصلين اضغطي على الصلاة في «صلواتي اليوم» عشان تنسجل وتاخذين نقطتين إذا كانت في وقتها 🕌',b:[['🕌 المواقيت',()=>{$('#help').hidden=true;location.hash='adhkar';setTimeout(()=>$('#pray').scrollIntoView({block:'center'}),300)}]]},
+ {k:['صلاه','الصلاه','مواقيت','الفجر','الظهر','العصر','المغرب','العشاء','مدينه','مدينتي','اذان'],a:'مواقيت الصلاة فوق في صفحة الأذكار. ومدينتك تغيّرينها من «صفحتي» ← «📍 مدينتي»، أو اختاري «موقعي الحالي».\nبعد ما تصلين اضغطي على الصلاة نفسها في المواقيت عشان تنسجل وتاخذين نقطتين إذا كانت في وقتها 🕌',b:[['🕌 المواقيت',()=>{$('#help').hidden=true;location.hash='adhkar';setTimeout(()=>$('#pray').scrollIntoView({block:'center'}),300)}]]},
  {k:['مسبحه','المسبحه','تسبيح','اسبح','هدف'],a:'المسبحة: اضغطي على الدائرة مع كل تسبيحة، وغيّري الذكر من الأزرار فوقها. وتقدرين تحطين هدف للجلسة من «حسابي».',b:[['📿 المسبحة',GO('tasbeeh')]]},
  {k:['مهمه','مهام','مهامي','اتممتها','تمت'],a:'المهام في «مهامي». بعد ما تخلصين المهمة اضغطي «أتممتها».\nإذا عليها 🔒 فهي مربوطة بالمسبحة: اضغطي «كمّليها من المسبحة» وكمّلي العدد، وبعدها ينفتح الزر.',b:[['✅ مهامي',GO('tasks')]]},
  {k:['اسم','اسمي','الاسم'],a:'تغيير الاسم من «حسابي» في خانة الاسم ثم «حفظ». أول مرة مجاني، وبعدها بـ ١٠ ياقوت.',b:[['👤 صفحتي',GO('profile')]]},
