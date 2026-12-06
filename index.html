@@ -737,6 +737,17 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 img,svg,video{-webkit-user-drag:none;user-drag:none}
 ::selection{background:transparent}input::selection,textarea::selection{background:rgba(120,160,255,.35)}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible),#bead:focus,svg:focus{outline:none;box-shadow:none}
+.htabs{margin:10px 0 4px}.bb.bot{background:rgba(255,255,255,.1)}.bba{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bba .btn{margin:0;min-height:34px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sugg button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:13px}
+html.friday .bb.bot,html.friday .sugg button{background:rgba(212,160,23,.1)}
+
+/* ===== الريلز مع شريط التنقل ظاهر ===== */
+body.ron nav{z-index:41}
+body.ron .rlist{height:calc(100% - var(--navh,96px))}
+body.ron .reel{height:calc(100dvh - var(--navh,96px))}
+body.ron .rtip .btn{margin-bottom:16px}
+body.ron nav a.on:not(#navPosts){color:inherit;background:none;box-shadow:none;font-weight:inherit}
+body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,var(--pink1),var(--pink2));box-shadow:3px 5px 12px color-mix(in srgb,var(--pink2) 45%,transparent),inset 1px 2px 0 rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -912,8 +923,13 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:no
   </section>
 
   <section class="view" id="v-admin">
-    <h2>الأصحاب 👭</h2>
-    <p class="note">مين ضاف مين بالكود، وكم تشجيع بينهم.</p>
+    <h2>الأصحاب</h2>
+    <form class="box" id="fFr" onsubmit="return false">
+      <div class="seg" id="frMode" style="margin:0"><button type="button" data-f="all">مفتوحة للكل</button><button type="button" data-f="some">لأشخاص معيّنين</button><button type="button" data-f="none">مقفلة للكل</button></div>
+      <p class="note" id="frTxt" style="margin:0"></p>
+      <div id="frPeople" class="chpeople" hidden></div>
+    </form>
+    <p class="note">مين ضاف مين بالكود، وكم تشجيع بينهم:</p>
     <div id="aPairs"></div>
     <h2>إظهار الأعضاء</h2>
     <form class="box vis" onsubmit="return false">
@@ -1075,6 +1091,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:no
   <div class="ttip mid" id="tTip"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p>
     <div class="trow"><button type="button" class="btn p" id="tNext">التالي</button><button type="button" class="btn" id="tPrev">السابق</button><button type="button" class="tskip" id="tSkip">تخطي الشرح</button></div></div></div>
 <div id="help" class="alarm help" hidden role="dialog" aria-labelledby="hlpH"><div class="abox"><div class="hlph"><h3 id="hlpH">🙋‍♀️ اطلب المساعدة</h3><button type="button" class="btn sm" id="hlpX">✕</button></div>
+  <div class="seg htabs"><button type="button" data-ht="bot" class="on">🤖 المساعد</button><button type="button" data-ht="org">💬 المنظمة</button></div>
   <div class="hlpl" id="hlpL"></div><form class="hlpf" id="hlpF"><textarea id="hlpT" rows="2" maxlength="900" placeholder="اكتبي مشكلتك أو سؤالك…"></textarea><button type="submit" class="btn p" id="hlpS">إرسال</button></form></div></div>
 <div id="nud" class="alarm" hidden role="dialog" aria-labelledby="nudT"><div class="abox"><h3 id="nudT"></h3><p class="note">اختاري رسالة التشجيع:</p><div class="nudl" id="nudL"></div><button type="button" class="btn" id="nudX" style="width:100%;margin-top:10px">إلغاء</button></div></div>
 <div id="nin" class="alarm nin" hidden role="alertdialog" aria-labelledby="ninT"><div class="abox"><div class="ninf" id="ninF"></div><p class="nint" id="ninT"></p><div class="arow"><button type="button" class="btn p" id="ninOk">يلا 💪</button><button type="button" class="btn" id="ninBack">ردّي عليها 📣</button></div></div></div>
@@ -1549,6 +1566,10 @@ $('#chMode').addEventListener('click',async e=>{const b=e.target.closest('[data-
   if(await shopWrite({chat:{mode:m}})){S.shop.chat={...(S.shop.chat||{}),mode:m};render();toast(m==='all'?'الشات مفتوح للكل':m==='none'?'انقفل الشات عن الكل':'اختاري مين يقدر يستخدم الشات')}});
 $('#chPeople').addEventListener('click',async e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u,on=!(chatCfg().allow[u]===true);
   if(await shopWrite({chat:{allow:{[u]:on}}})){S.shop.chat={...(S.shop.chat||{}),allow:{...((S.shop.chat||{}).allow||{}),[u]:on}};render();toast(on?'صار يقدر يستخدم الشات':'انمنع من الشات')}});
+$('#frMode').addEventListener('click',async e=>{const b=e.target.closest('[data-f]');if(!b)return;const m=b.dataset.f;
+  if(await shopWrite({fr:{mode:m}})){S.shop.fr={...(S.shop.fr||{}),mode:m};render();toast(m==='all'?'خانة أصحابي مفتوحة للكل':m==='none'?'انقفلت خانة أصحابي عن الكل':'اختاري مين تنفتح له خانة أصحابي')}});
+$('#frPeople').addEventListener('click',async e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u,on=!(frCfg().allow[u]===true);
+  if(await shopWrite({fr:{allow:{[u]:on}}})){S.shop.fr={...(S.shop.fr||{}),allow:{...((S.shop.fr||{}).allow||{}),[u]:on}};render();toast(on?'انفتحت له خانة أصحابي':'انقفلت عنه خانة أصحابي')}});
 $('#visBtn').onclick=async()=>{const h=!boardHidden();if(await shopWrite({hideBoard:h})){S.shop.hideBoard=h;render();toast(h?'انخفت لوحة الترتيب عن الأعضاء':'صارت لوحة الترتيب ظاهرة للكل')}};
 function renderNicks(){const el=$('#aNick');if(!el||!S.admin)return;if(el.contains(document.activeElement))return;
   const ids=Object.keys(S.members).filter(id=>S.members[id]?.org!==true);
@@ -1673,6 +1694,8 @@ $('#fProf').onsubmit=async e=>{e.preventDefault();if(!S.db||!S.me)return;const n
 
 const VIEWS=['adhkar','tasbeeh','tasks','posts','msgs','board','admin','profile'];
 const boardHidden=()=>!!(S.shop&&S.shop.hideBoard);
+const frCfg=()=>{const c=(S.shop&&S.shop.fr)||{};return{mode:['all','some','none'].includes(c.mode)?c.mode:'all',allow:c.allow||{}}};
+const frAllowed=uid=>{if(S.members[uid]?.org===true)return true;const c=frCfg();return c.mode==='all'||(c.mode==='some'&&c.allow[uid]===true)};
 const chatCfg=()=>{const c=(S.shop&&S.shop.chat)||{};return{mode:['all','some','none'].includes(c.mode)?c.mode:'all',allow:c.allow||{}}};
 const chatAllowed=uid=>{const c=chatCfg();if(uid===S.me&&S.admin)return true;if(isAdminUid(uid))return true;return c.mode==='all'||(c.mode==='some'&&c.allow[uid]===true)};
 const isAdminUid=uid=>!!(S.members[uid]&&S.members[uid].org===true);
@@ -1689,6 +1712,10 @@ function applyVis(){const h=boardHidden();$('#navBoard').hidden=h&&!S.admin;
   if($('#visBtn')){$('#visTxt').textContent=h?'مخفية الحين — الأعضاء ما يشوفونها':'ظاهرة الحين للكل';$('#visBtn').textContent=h?'👁 إظهار':'🙈 إخفاء';$('#visBtn').classList.toggle('p',h)}
   const bn=$('#boardHid');if(bn)bn.hidden=!(h&&S.admin);
   if(!S.admin&&location.hash==='#msgs'&&!chatAllowed(S.me))location.hash='adhkar';
+  if(S.admin&&$('#frMode')){const c=frCfg();document.querySelectorAll('#frMode [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===c.mode));
+    $('#frTxt').textContent=c.mode==='all'?'كل الأعضاء يشوفون خانة «أصحابي».':c.mode==='none'?'خانة «أصحابي» مقفلة عن كل الأعضاء.':'اختاري تحت مين تنفتح له خانة «أصحابي»:';
+    const box=$('#frPeople');box.hidden=c.mode!=='some';
+    if(c.mode==='some')box.innerHTML=Object.keys(S.members).filter(id=>S.members[id]?.org!==true).map(id=>{const on=c.allow[id]===true;return `<button type="button" class="chp${on?' on':''}" data-u="${esc(id)}">${avatar(id,36)}<b>${esc(nm(id))}</b><i>${on?'✓ مفتوحة':'مقفلة'}</i></button>`}).join('')||'<p class="note">ما فيه أعضاء للحين.</p>'}
   if(S.admin&&$('#chMode')){const c=chatCfg();document.querySelectorAll('#chMode [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===c.mode));
     $('#chTxt').textContent=c.mode==='all'?'كل الأعضاء يقدرون يستخدمون الشات.':c.mode==='none'?'الشات مقفل عن كل الأعضاء (أنتِ بس تقدرين تفتحينه).':'اختاري تحت مين يقدر يستخدم الشات:';
     const box=$('#chPeople');box.hidden=c.mode!=='some';
@@ -1949,7 +1976,7 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
      <p>🏆 ترتيبه ${ar(boardRank(uid))} من ${ar(Object.keys(S.members).filter(x=>S.members[x]?.org!==true).length)} · 🔥 أيام متتالية ${ar(streakOf(uid))}</p>
      <button type="button" class="btn sm" data-chatto="${esc(uid)}">💬 راسليه</button></div>`})()}
    <div class="mpts">${Object.entries(MED).map(([k,x])=>`<span>${gem(k,18)} ${ar(P[k])}</span>`).join('')}</div>
-   ${friendsOf(uid).length?`<h4>👭 أصحابه</h4><div class="mlist">${friendsOf(uid).map(f=>`<span class="mchip">${esc(nm(f))}</span>`).join('')}</div>`:''}
+   ${friendsOf(uid).length?`<h4>أصحابه</h4><div class="mlist">${friendsOf(uid).map(f=>`<span class="mchip">${esc(nm(f))}</span>`).join('')}</div>`:''}
    <h4>📅 اليوم</h4>
    <p class="mrow"><b>الأذكار:</b> ${adToday.length?adToday.join(' · '):'ما سجّل شي للحين'}</p>
    <div class="mrow"><b>الصلوات:</b><div class="mchips">${prToday}</div></div>
@@ -2060,14 +2087,14 @@ const codeOf=uid=>{let h1=2166136261>>>0,h2=5381;for(const c of uid){h1=Math.imu
   let o='';for(let i=0;i<6;i++){const v=((h1>>>(i*5))^(h2>>>(i*4+1))^Math.imul(i+7,h1^h2))>>>0;o+=CODE_AB[v&31]}return o};
 const addT=(a,b)=>+(S.members[a]?.friends||{})[b]||0,unT=(a,b)=>+(S.members[a]?.unf||{})[b]||0;
 const isFr=(a,b)=>a!==b&&Math.max(addT(a,b),addT(b,a))>Math.max(unT(a,b),unT(b,a));
-const friendsOf=u=>Object.keys(S.members).filter(x=>isFr(u,x));
+const friendsOf=u=>Object.keys(S.members).filter(x=>isFr(u,x)&&frAllowed(x));
 const NUDGES=['سبقتك! هيا حاولي تلحقيني 💪','ما استغفرتِ اليوم؟ قولي أستغفر الله 🤍','لا تنسين أذكار الصباح ☀️','لا تنسين أذكار المساء 🌙','صليتِ؟ لا تفوتك الصلاة 🕌','ما شاء الله عليك، كمّلي 👏','تعالي نسبّح سوا 📿','وينك؟ اشتقت لك في هِمتي 🥺'];
 function frProg(u){const m=S.members[u]||{},d=today(),a=(m.adhkar||{})[d]||{},p=(m.prayers||{})[d]||{},t=(m.tday||{})[d]||{};
   return `<div class="mchips">${a.m?'<span class="mchip ok">☀️ الصباح</span>':'<span class="mchip">☀️ الصباح</span>'}${a.e?'<span class="mchip ok">🌙 المساء</span>':'<span class="mchip">🌙 المساء</span>'}
    <span class="mchip${Object.values(p).filter(Boolean).length===5?' ok':''}">🕌 ${ar(Object.keys(p).filter(k=>p[k]).length)}/٥</span><span class="mchip">🤍 استغفار ${ar(+t.istighfar||0)}</span><span class="mchip">📿 ${ar(Object.values(t).reduce((x,y)=>x+(+y||0),0))}</span></div>`}
-function renderFriends(){const el=$('#friends');if(!el||!S.me)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+function renderFriends(){const el=$('#friends');if(!el||!S.me)return;el.hidden=!frAllowed(S.me);if(el.hidden)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const F=friendsOf(S.me),mv=value(S.me);
-  el.innerHTML=`<h3>👭 أصحابي</h3><p class="note" style="margin:0 0 8px">أضيفي صاحبتك بكودها، وتشوفون تقدم بعض اليوم وتشجعون بعض.</p>
+  el.innerHTML=`<h3>أصحابي</h3><p class="note" style="margin:0 0 8px">أضيفي صاحبتك بكودها، وتشوفون تقدم بعض اليوم وتشجعون بعض.</p>
    <div class="frcode">كودك: <b dir="ltr">${codeOf(S.me)}</b><button type="button" class="btn sm" id="frCopy">نسخ</button></div>
    <div class="frad"><input id="frIn" dir="ltr" maxlength="6" placeholder="كود صاحبتك" autocomplete="off" autocapitalize="characters"><button type="button" class="btn p sm" id="frAdd">إضافة</button></div>
    ${F.length?F.map(u=>{const dv=value(u)-mv;return `<div class="frc"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b> ${lvChip(u)}<small>${dv>0?'متقدمة عليك بـ '+ar(dv)+' نقطة':dv<0?'أنتِ متقدمة بـ '+ar(-dv)+' نقطة 💪':'متعادلين'}</small></div></div>${frProg(u)}
@@ -2079,7 +2106,7 @@ $('#friends').addEventListener('click',async e=>{if(!S.db||!S.me)return;
     if(v===codeOf(S.me)){toast('هذا كودك أنتِ 😄');return}const hit=Object.keys(S.members).filter(u=>codeOf(u)===v);
     if(hit.length!==1){toast('ما لقيت أحد بهذا الكود — تأكدي منه');return}const u=hit[0];if(isFr(S.me,u)){toast('هي من أصحابك من قبل 🤍');return}
     const m=S.members[S.me]=S.members[S.me]||{};m.friends={...(m.friends||{}),[u]:Date.now()};
-    if(await wr(S.db.doc('members/'+S.me).update({friends:{[u]:Date.now()}}))){$('#frIn').value='';document.activeElement?.blur?.();toast('صارت '+nm(u)+' من أصحابك 👭');renderFriends()}return}
+    if(await wr(S.db.doc('members/'+S.me).update({friends:{[u]:Date.now()}}))){$('#frIn').value='';document.activeElement?.blur?.();toast('صارت '+nm(u)+' من أصحابك 🤍');renderFriends()}return}
   const un=e.target.closest('[data-unf]');if(un){if(un.dataset.sure!=='1'){un.dataset.sure='1';un.textContent='متأكدة؟';setTimeout(()=>{if(un.isConnected){un.dataset.sure='';un.textContent='إزالة'}},3000);return}
     const u=un.dataset.unf,m=S.members[S.me];m.unf={...(m.unf||{}),[u]:Date.now()};if(await wr(S.db.doc('members/'+S.me).update({unf:{[u]:Date.now()}}))){toast('انشالت من أصحابك');renderFriends()}return}
   const nb=e.target.closest('[data-nud]');if(nb)openNudge(nb.dataset.nud)});
@@ -2092,8 +2119,8 @@ $('#nudL').addEventListener('click',async e=>{const b=e.target.closest('[data-ni
   if(await wr(S.db.doc('members/'+S.me).update({nudges:{[id]:n}}))){const m=S.members[S.me];m.nudges={...(m.nudges||{}),[id]:n};$('#nud').hidden=true;toast('وصلها التشجيع 📣')}});
 /* استقبال التشجيع: يطلع للعضو لما يفتح التطبيق، أو على طول لو كان فاتح */
 let NQ=[],NSH=false;
-function checkNudges(){if(!S.me)return;let seen=0;try{seen=+localStorage.getItem('wird-nud-'+S.me)||0}catch(_){}
-  const now=Date.now(),inc=[];for(const [u,m] of Object.entries(S.members)){if(u===S.me||!isFr(S.me,u))continue;for(const n of Object.values(m.nudges||{}))if(n&&n.to===S.me&&+n.at>seen&&now-n.at<7*864e5)inc.push({...n,from:u})}
+function checkNudges(){if(!S.me||!frAllowed(S.me))return;let seen=0;try{seen=+localStorage.getItem('wird-nud-'+S.me)||0}catch(_){}
+  const now=Date.now(),inc=[];for(const [u,m] of Object.entries(S.members)){if(u===S.me||!isFr(S.me,u)||!frAllowed(u))continue;for(const n of Object.values(m.nudges||{}))if(n&&n.to===S.me&&+n.at>seen&&now-n.at<7*864e5)inc.push({...n,from:u})}
   inc.sort((a,b)=>a.at-b.at);for(const n of inc)if(!NQ.some(x=>x.at===n.at&&x.from===n.from))NQ.push(n);showNudge()}
 function showNudge(){if(NSH||!NQ.length)return;const n=NQ.shift();NSH=n;$('#ninF').innerHTML=avatar(n.from,54)+`<b>${esc(nm(n.from))}</b>`;$('#ninT').textContent=n.t;$('#nin').hidden=false;try{chime()}catch(_){}vib([60,40,60]);
   try{if(document.visibilityState==='hidden'&&Notification.permission==='granted')new Notification('هِمتي — '+nm(n.from),{body:n.t,icon:'icon-192.png',tag:'nud'})}catch(_){}}
@@ -2102,7 +2129,7 @@ $('#ninBack').onclick=()=>{const f=NSH&&NSH.from;$('#ninOk').click();if(f)setTim
 /* للمنظم: مين صاحب مين */
 function renderPairs(){const el=$('#aPairs');if(!el||!S.admin)return;const ids=Object.keys(S.members),P=[];
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(isFr(ids[i],ids[j])){const a=ids[i],b=ids[j],na=Object.values(S.members[a]?.nudges||{}).filter(n=>n.to===b).length,nb=Object.values(S.members[b]?.nudges||{}).filter(n=>n.to===a).length;P.push({a,b,n:na+nb})}
-  el.innerHTML=P.length?P.map(p=>`<div class="task"><div class="tx"><h3>${esc(nm(p.a))} 👭 ${esc(nm(p.b))}</h3><p>تشجيعات بينهم: ${ar(p.n)}</p></div></div>`).join(''):'<div class="empty">ما فيه أحد ضاف أحد للحين.</div>'}
+  el.innerHTML=P.length?P.map(p=>`<div class="task"><div class="tx"><h3>${esc(nm(p.a))} ↔ ${esc(nm(p.b))}</h3><p>تشجيعات بينهم: ${ar(p.n)}</p></div></div>`).join(''):'<div class="empty">ما فيه أحد ضاف أحد للحين.</div>'}
 window.__friends=()=>{renderFriends();renderPairs();checkNudges()};
 /* ===== منع قائمة النسخ/التحديد بالضغط المطوّل (إلا في خانات الكتابة) ===== */
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
@@ -2263,13 +2290,56 @@ window.__presOf=presOf;
 /* ===== اطلب المساعدة: محادثة مباشرة مع المنظمة ===== */
 const orgId=()=>Object.keys(S.members).find(id=>S.members[id]?.org===true&&id!==S.me);
 function helpThread(){const o=orgId();if(!o)return[];const k=[S.me,o].sort().join('_');return (S.msgs||[]).filter(m=>(m.key||'')===k||(Array.isArray(m.members)&&m.members.includes(S.me)&&m.members.includes(o))).sort((a,b)=>(a.at||0)-(b.at||0))}
-function renderHelp(){if($('#help').hidden)return;const L=helpThread(),o=orgId();
+/* ===== المساعد التلقائي داخل «اطلب المساعدة» (يشتغل بدون نت وبدون مفاتيح) ===== */
+const nz=t=>(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
+const GO=v=>()=>{$('#help').hidden=true;location.hash=v};
+const KB=[
+ {k:['السلام','مرحبا','هلا','اهلا','هاي','صباح الخير','مساء الخير'],a:'وعليكم السلام ورحمة الله 🤍 أنا مساعد هِمتي. اسأليني عن أي شي في التطبيق: الشخصيات، الألوان، الأصحاب، النقاط، الريلز، الصلاة… أو اختاري من الأسئلة تحت.'},
+ {k:['شكرا','يعطيك','الله يجزاك','جزاك','مشكور'],a:'العفو 🤍 الله يوفقك ويتقبّل منك. إذا احتجتي شي ثاني أنا هنا.'},
+ {k:['شخصيه','شخصيتي','ايقونه','ايقونات','صوره','افتار','شكلي','الرمز','الشكل'],a:'عشان تغيّرين شخصيتك:\n١. اضغطي على صورتك فوق (زر «حسابي»).\n٢. في «اختاري شخصيتك» اضغطي على الشخصية اللي تبينها.\n٣. اضغطي «حفظ».\nاللي عليها 🔒 مقفلة وتفتحينها بنقاطك.',b:[['👤 وديني لصفحتي',GO('profile')],['🎨 اشرح لي الصفحة',()=>{$('#help').hidden=true;location.hash='profile';setTimeout(()=>TOURX(PTOUR()),300)}]]},
+ {k:['مقفل','مقفله','قفل','🔒','افتح','افتحها','اشتري','شراء','اشتريها','سعر'],a:'الأشياء اللي عليها 🔒 (شخصيات وألوان):\n١. اضغطي عليها، يطلع لك سعرها ورصيدك.\n٢. لو نقاطك تكفي اضغطي «شراء» وتنفتح على طول.\nواللي مكتوب عليها «مقفل» بدون سعر، المنظمة قافلتها الحين.\nوفي المهام: المهمة اللي عليها 🔒 لازم تكمّلين عددها من المسبحة أول.',b:[['👤 صفحتي',GO('profile')],['✅ مهامي',GO('tasks')]]},
+ {k:['لون','الوان','الالوان','خلفيه','تلوين'],a:'الألوان كلها في «حسابي»:\n• لون الخلفية ولون الصورة ولون التفاصيل: لشخصيتك.\n• لون المسبحة: يتلوّن فيه التطبيق كله.\n(ويوم الجمعة يصير التطبيق ذهبي لحاله ✨)',b:[['🎨 وديني للألوان',GO('profile')]]},
+ {k:['اضيف','اضافه','صاحب','صاحبتي','صديق','صديقتي','اصحاب','اصحابي','كود','الكود','بعض'],a:'عشان تضيفين صاحبتك:\n١. روحي «حسابي» ← «أصحابي».\n٢. انسخي كودك وأرسليه لها، أو اطلبي كودها.\n٣. اكتبي كودها في الخانة واضغطي «إضافة».\nبعدها تشوفون تقدم بعض، وتقدرين تشجّعينها 📣',b:[['أصحابي',()=>{$('#help').hidden=true;location.hash='profile';setTimeout(()=>$('#friends').scrollIntoView({block:'center'}),300)}]]},
+ {k:['شجع','تشجيع','اشجع','ارسل لها','نبهها','اذكرها'],a:'من «أصحابي» اضغطي «📣 شجّعيها» عند صاحبتك واختاري رسالة، مثل «سبقتك! هيا حاولي» أو «ما استغفرتِ اليوم؟». توصلها لما تفتح التطبيق.'},
+ {k:['ريلز','فيديو','الفيديو','تسريع','اسرع','اوقف','ايقاف','اقدم','ارجع','اطلع من'],a:'تحكم الريلز:\n• ضغطة بالنص: تشغيل / إيقاف.\n• ضغطتين يمين: قدّام ١٠ ثواني.\n• ضغطتين يسار: رجوع ١٠ ثواني.\n• ضغط مطوّل يمين: تسريع ×٢.\n• الخط تحت: اسحبيه للتقديم والترجيع.\n• السهم فوق يمين: للخروج.\nواللي تشوفينه ينتقل لخانة «ما تمت مشاهدته» في آخر الريلز.'},
+ {k:['نقاط','نقطه','ياقوت','ياقوته','رصيد','رصيدي','مستوى','مستواي','اجمع','تجميع','زرقاء'],a:'تجمعين النقاط من:\n• أذكار الصباح أو المساء في وقتها: ٧ نقاط زرقاء.\n• أذكار النوم: ٧، والاستيقاظ: ٣، وبعد كل صلاة: ١ (لين ٥ باليوم).\n• تسجيل الصلاة في وقتها: ٢.\n• المهام: حسب اللي تحطه المنظمة.\nكل ٢٠ زرقاء = ياقوتة 💎، ومستواك يرتفع مع النقاط.',b:[['📊 الترتيب',GO('board')]]},
+ {k:['اذكار','الاذكار','الصباح','المساء','النوم','الاستيقاظ','عداد','ذكر'],a:'في صفحة «الأذكار» اختاري القسم من فوق (الاستيقاظ، الصباح، بعد الصلاة، المساء، النوم)، واضغطي على الذكر كل مرة تقولينه. لما يخلص ينتقل للي بعده لحاله.\nفي الصباح والمساء: الأذكار اللي عددها ١٠٠ اختيارية.',b:[['📖 الأذكار',GO('adhkar')]]},
+ {k:['صلاه','الصلاه','مواقيت','الفجر','الظهر','العصر','المغرب','العشاء','مدينه','مدينتي','اذان'],a:'مواقيت الصلاة فوق في صفحة الأذكار. غيّري مدينتك من زر المدينة، أو «موقعي الحالي».\nبعد ما تصلين اضغطي على الصلاة في «صلواتي اليوم» عشان تنسجل وتاخذين نقطتين إذا كانت في وقتها 🕌',b:[['🕌 المواقيت',()=>{$('#help').hidden=true;location.hash='adhkar';setTimeout(()=>$('#pray').scrollIntoView({block:'center'}),300)}]]},
+ {k:['مسبحه','المسبحه','تسبيح','اسبح','هدف'],a:'المسبحة: اضغطي على الدائرة مع كل تسبيحة، وغيّري الذكر من الأزرار فوقها. وتقدرين تحطين هدف للجلسة من «حسابي».',b:[['📿 المسبحة',GO('tasbeeh')]]},
+ {k:['مهمه','مهام','مهامي','اتممتها','تمت'],a:'المهام في «مهامي». بعد ما تخلصين المهمة اضغطي «أتممتها».\nإذا عليها 🔒 فهي مربوطة بالمسبحة: اضغطي «كمّليها من المسبحة» وكمّلي العدد، وبعدها ينفتح الزر.',b:[['✅ مهامي',GO('tasks')]]},
+ {k:['اسم','اسمي','الاسم'],a:'تغيير الاسم من «حسابي» في خانة الاسم ثم «حفظ». أول مرة مجاني، وبعدها بـ ١٠ ياقوت.',b:[['👤 صفحتي',GO('profile')]]},
+ {k:['خط','الخط','تشكيل','التشكيل','حجم','كبر','صغر'],a:'من «حسابي»: «حجم خط الأذكار» تكبّرين أو تصغّرين فيه، و«تشكيل الأذكار» تظهرينه أو تخفينه.',b:[['👤 صفحتي',GO('profile')]]},
+ {k:['ثبت','تثبيت','انزل التطبيق','تحميل','الشاشه الرئيسيه','ايقونه التطبيق'],a:'عشان تثبّتين هِمتي على جوالك:\n• أندرويد: من «حسابي» اضغطي زر التثبيت لو طلع، أو من قائمة المتصفح ⋮ ← «إضافة إلى الشاشة الرئيسية».\n• آيفون: من Safari اضغطي زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».'},
+ {k:['صوت','اهتزاز','تنبيه','تنبيهات','اشعار','اشعارات','ازعاج'],a:'الأصوات والاهتزاز تطفينها أو تشغلينها من «حسابي». وتنبيهات الصلاة والمهام تقدرين تضيفينها لتقويم جوالك من الزر اللي جنبها 📅',b:[['👤 صفحتي',GO('profile')]]},
+ {k:['جمعه','الكهف','دعاء','الدعاء','ساعه الاستجابه','سنن'],a:'يوم الجمعة تطلع خانة «سنن يوم الجمعة» أول صفحة الأذكار: الغسل والسواك والصلاة والكهف والصلاة على النبي ١٠٠، وفيها سورة الكهف كاملة بالصوت، وخانة لدعواتك ويجيك تذكير قبل المغرب بساعة 🤲'},
+ {k:['كلمه المرور','الباسورد','نسيت','دخول','تسجيل','ايميل','الايميل','خروج'],a:'إذا نسيتي كلمة المرور: في شاشة الدخول اضغطي «نسيت كلمة المرور» ويوصلك رابط على الإيميل.\nوتسجيل الخروج من آخر صفحة «حسابي».'},
+ {k:['شات','محادثه','رساله','اراسل','الرسائل'],a:'الشات من زره في التطبيق إذا كانت المنظمة فاتحته لك. وتقدرين دايم تكلّمين المنظمة من تبويب «💬 المنظمة» هنا.'},
+ {k:['ترتيب','الترتيب','الاول','لوحه'],a:'«الترتيب» يرتب الأعضاء حسب النقاط، وتشوفين مستواك.',b:[['📊 الترتيب',GO('board')]]},
+ {k:['مشكله','خطا','غلط','ما يشتغل','مايشتغل','ما تشتغل','علق','يعلق','بطيء','ما يفتح','اصلاح','خربان','ما حفظ','ما انحفظ'],a:'آسفين على المشكلة 🙏 جربي هذي الخطوات:\n١. تأكدي من الإنترنت.\n٢. سكّري التطبيق كامل وافتحيه مرة ثانية.\n٣. لو ما زبط، اسحبي الصفحة لتحت عشان تتحدّث.\nوإذا ظلّت المشكلة، اكتبيها للمنظمة وبتساعدك 👇',b:[['💬 أكتبها للمنظمة',()=>helpTab('org',true)]]},
+ {k:['شرح','كيف استخدم','ما فهمت','علمني','جوله'],a:'أقدر أشغّل لك شرح سريع يوريك مكان كل شي 🧭',b:[['🧭 شرح التطبيق',()=>{$('#help').hidden=true;tourStart()}],['🎨 شرح صفحتي',()=>{$('#help').hidden=true;location.hash='profile';setTimeout(()=>TOURX(PTOUR()),300)}]]}];
+const SUGG=['كيف أغيّر شخصيتي؟','كيف أضيف صاحبتي؟','كيف أفتح الأشياء المقفلة؟','كيف أجمع نقاط؟','كيف أتحكم بالريلز؟','عندي مشكلة'];
+function botAnswer(q){const t=nz(q);let best=null,sc=0;for(const it of KB){let s=0;for(const k of it.k)if(t.includes(nz(k)))s+=nz(k).length>3?2:1;if(s>sc){sc=s;best=it}}
+  return best||{a:'ما فهمت عليك تمامًا 🙏 جربي تسألين بكلمات ثانية، مثل «كيف أغيّر لوني» أو «كيف أضيف صاحبتي». وإذا تبين، اكتبي سؤالك للمنظمة.',b:[['💬 أرسليه للمنظمة',()=>helpTab('org',true,q)]]}}
+let BOT=[],BACT=[],HTAB='bot',BLASTQ='';
+function botSay(it){const id=BACT.length;BACT.push(...(it.b||[]).map(x=>x[1]));let i=id;BOT.push({me:false,t:it.a,b:(it.b||[]).map(x=>[x[0],i++])});drawBot()}
+function drawBot(){const c=$('#hlpL');
+  c.innerHTML=BOT.map(m=>`<div class="bb ${m.me?'me':'them bot'}"><p>${esc(m.t)}</p>${m.b&&m.b.length?`<div class="bba">${m.b.map(([l,i])=>`<button type="button" class="btn sm" data-ba="${i}">${esc(l)}</button>`).join('')}</div>`:''}</div>`).join('')+
+    `<div class="sugg">${SUGG.map(s=>`<button type="button" data-sg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;c.scrollTop=c.scrollHeight}
+function helpTab(t,focus,prefill){HTAB=t;$('#help').querySelectorAll('[data-ht]').forEach(b=>b.classList.toggle('on',b.dataset.ht===t));
+  $('#hlpT').placeholder=t==='bot'?'اسألي المساعد… مثل: كيف أغيّر شخصيتي؟':'اكتبي مشكلتك للمنظمة…';$('#hlpS').textContent=t==='bot'?'اسألي':'إرسال';
+  if(prefill)$('#hlpT').value=prefill;if(t==='bot'){if(!BOT.length)botSay(KB[0]);else drawBot()}else renderHelp(true);if(focus)setTimeout(()=>$('#hlpT').focus(),100)}
+function renderHelp(force){if($('#help').hidden||(HTAB!=='org'&&!force))return;const L=helpThread(),o=orgId();
   $('#hlpL').innerHTML=(L.length?L.map(m=>`<div class="bb ${m.from===S.me?'me':'them'}"><p>${esc(m.text)}</p><small>${tm(m.at||0)}</small></div>`).join('')
     :`<div class="hlpw"><div style="font-size:44px">🙋‍♀️</div><p>عندك مشكلة في التطبيق أو سؤال؟<br>اكتبي هنا وتوصل للمنظمة${o?' ('+esc(nm(o))+')':''} على طول.</p></div>`);
   const c=$('#hlpL');c.scrollTop=c.scrollHeight}
-$('#helpBtn').onclick=()=>{if(!S.me){toast('سجّلي دخول أول');return}if(!orgId()){toast('ما فيه منظمة للحين');return}$('#help').hidden=false;renderHelp();setTimeout(()=>$('#hlpT').focus(),150)};
+$('#helpBtn').onclick=()=>{if(!S.me){toast('سجّلي دخول أول');return}$('#help').hidden=false;helpTab('bot');setTimeout(()=>$('#hlpT').focus(),150)};
 $('#hlpX').onclick=()=>{$('#help').hidden=true};
-$('#hlpF').onsubmit=async e=>{e.preventDefault();const t=$('#hlpT').value.trim();if(!t)return;const o=orgId();if(!o)return;
+$('#help').addEventListener('click',e=>{const tb=e.target.closest('[data-ht]');if(tb){helpTab(tb.dataset.ht,true);return}
+  const ba=e.target.closest('[data-ba]');if(ba){const f=BACT[+ba.dataset.ba];if(f)f();return}
+  const sg=e.target.closest('[data-sg]');if(sg){BOT.push({me:true,t:sg.dataset.sg});botSay(botAnswer(sg.dataset.sg))}});
+$('#hlpF').onsubmit=async e=>{e.preventDefault();const t=$('#hlpT').value.trim();if(!t)return;
+  if(HTAB==='bot'){$('#hlpT').value='';BOT.push({me:true,t});drawBot();setTimeout(()=>botSay(botAnswer(t)),350);return}
+  const o=orgId();if(!o){toast('ما فيه منظمة للحين');return}
   const first=!helpThread().length;$('#hlpS').disabled=true;
   if(await sendTo(o,(first?'🆘 طلب مساعدة: ':'')+t+(first?'\n— '+devName()+(isInst()?' · التطبيق المثبّت':' · المتصفح'):''))){$('#hlpT').value='';toast('وصلت رسالتك 🤍')}
   $('#hlpS').disabled=false;renderHelp()};
@@ -2426,8 +2496,11 @@ S.msgReady=true;renderMsgs();
  function markSeen(){const n=newestAll();if(n>seenAll()){try{localStorage.setItem('wird-seen',n)}catch(_){}}dotUpd()}
  function dotUpd(){const d=document.querySelector('#navPosts .dot');if(d)d.hidden=$('#reels').hidden?!(newestAll()>seenAll()):true}
  window.__dotUpd=dotUpd;
- function openR(){RSEEN=watchedSet();RORD={};RMODE=reelItems().some(r=>!RSEEN.has(rk(r)))?'new':(RSEEN.size?'seen':'new');$('#reels').hidden=false;document.body.style.overflow='hidden';draw();window.__reelsTip&&window.__reelsTip()}
- function closeR(){$('#reels').hidden=true;document.body.style.overflow='';IO&&IO.disconnect();$('#rList').querySelectorAll('video').forEach(v=>v.pause());dotUpd()}
+ /* شريط التنقل يبقى ظاهر تحت الريلز */
+ const navH=()=>{const n=document.querySelector('nav');if(!n||n.hidden)return 0;const r=n.getBoundingClientRect();return Math.max(0,Math.round(innerHeight-r.top+6))};
+ const fitR=()=>{document.documentElement.style.setProperty('--navh',navH()+'px')};addEventListener('resize',()=>{if(!$('#reels').hidden)fitR()});
+ function openR(){document.body.classList.add('ron');fitR();RSEEN=watchedSet();RORD={};RMODE=reelItems().some(r=>!RSEEN.has(rk(r)))?'new':(RSEEN.size?'seen':'new');$('#reels').hidden=false;document.body.style.overflow='hidden';draw();window.__reelsTip&&window.__reelsTip()}
+ function closeR(){document.body.classList.remove('ron');$('#reels').hidden=true;document.body.style.overflow='';IO&&IO.disconnect();$('#rList').querySelectorAll('video').forEach(v=>v.pause());dotUpd()}
  addEventListener('hashchange',()=>{if(location.hash==='#posts')openR();else if(!$('#reels').hidden)closeR()});
  if(location.hash==='#posts')setTimeout(openR,0);
  $('#rClose').onclick=()=>{location.hash='adhkar'};
