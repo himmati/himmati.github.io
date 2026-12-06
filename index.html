@@ -745,7 +745,7 @@ html.friday .bb.bot,html.friday .sugg button{background:rgba(212,160,23,.1)}
 body.ron nav{z-index:41}
 body.ron .rlist{height:calc(100% - var(--navh,96px))}
 body.ron .reel{height:calc(100dvh - var(--navh,96px))}
-body.ron .rtip .btn{margin-bottom:16px}
+body.ron .rtip{bottom:var(--navh,96px)}body.ron .rtip .btn{margin-bottom:14px}.rtip{cursor:pointer}
 body.ron nav a.on:not(#navPosts){color:inherit;background:none;box-shadow:none;font-weight:inherit}
 body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,var(--pink1),var(--pink2));box-shadow:3px 5px 12px color-mix(in srgb,var(--pink2) 45%,transparent),inset 1px 2px 0 rgba(255,255,255,.4)}
 </style>
@@ -2079,7 +2079,8 @@ $('#tourAgain').onclick=()=>{try{localStorage.removeItem('wird-reels-tip')}catch
   if(S.me&&!document.body.classList.contains('locked')&&$('#login').hidden&&$('#welcome').hidden)setTimeout(()=>{if(TI<0&&$('#welcome').hidden)tourStart()},800);else setTimeout(waitTour,1500)})();
 /* شرح لمسات الريلز أول مرة */
 function reelsTip(){let s=false;try{s=localStorage.getItem('wird-reels-tip')==='1'}catch(_){}if(s)return;$('#rTip').hidden=false}
-$('#rTipOk').onclick=()=>{$('#rTip').hidden=true;try{localStorage.setItem('wird-reels-tip','1')}catch(_){}};
+const rTipClose=()=>{$('#rTip').hidden=true;try{localStorage.setItem('wird-reels-tip','1')}catch(_){}};
+$('#rTipOk').onclick=rTipClose;$('#rTip').addEventListener('click',rTipClose);
 window.__reelsTip=reelsTip;
 /* ===== الأصحاب: كل عضو له كود، يضيف فيه صاحبته ويشوفون تقدم بعض ويشجّعون بعض ===== */
 const CODE_AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
