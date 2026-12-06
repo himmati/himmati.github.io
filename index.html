@@ -382,6 +382,15 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .prow2 .tap:not(.now){outline:2px dashed rgba(255,179,200,.65);outline-offset:-2px}.prow2{padding-top:9px}.prow2 .tap:not(.ok):not(.qd)::after{content:'سجّلي';display:block;font-size:10px;color:#ffb3c8}
 .prwrap{perspective:700px}.prow2.fo{animation:pfo .18s ease-in forwards}.prow2.fi{animation:pfi .22s ease-out}
 @keyframes pfo{to{transform:rotateY(90deg);opacity:.3}}@keyframes pfi{from{transform:rotateY(-90deg);opacity:.3}to{transform:none;opacity:1}}
+.onb{display:grid;gap:10px;text-align:center}.onb label{text-align:start}.onb .prqi,.prq .prqi{font-size:42px}
+.agpick,.agf{display:flex;flex-wrap:wrap;gap:6px}.agf{margin-bottom:10px}
+.agb{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.1);cursor:pointer}
+.agb.on{background:linear-gradient(150deg,var(--pink1),var(--pink2));color:#fff;font-weight:700}
+.radmi .agpick{margin-top:8px}.radmi .agb{padding:4px 9px;font-size:12px}
+html.friday .agb{background:rgba(212,160,23,.14)}html.friday .agb.on{background:linear-gradient(150deg,#f3cf6b,#d4a017);color:#fff}
+.kids{margin-top:14px;padding-top:12px;border-top:1px solid rgba(214,204,255,.18)}.kids h3{margin:0 0 4px}
+.kwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}.kwk div{text-align:center;padding:5px 0;border-radius:10px;background:rgba(255,255,255,.06);font-size:11px;line-height:1.5}.kwk div.t{outline:1px solid var(--pink1)}.kwk b{display:block;font-size:12px}
+.kpend{opacity:.75}
 .pyt{margin:0 0 8px;font-size:13px;color:#ffb3c8;text-align:center}
 .pyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.pyrow small{color:var(--mut);font-size:12px}
 .pyb{position:relative;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.12);white-space:nowrap;cursor:pointer}
@@ -868,9 +877,11 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
     <div class="hero" id="pHero"></div>
     <div id="pLv"></div>
     <div class="box frbox" id="friends"></div>
+    <div class="box frbox" id="myPar" hidden></div>
     <form class="box" id="fProf">
       <label>اسمك اللي يظهر للكل<input id="pName" required maxlength="30" placeholder="مثال: دعاء"></label>
       <p class="note" id="pNameNote" style="margin:-4px 0 0"></p>
+      <label>عمرك<input id="pAge" type="number" inputmode="numeric" min="3" max="99" placeholder="عمرك"></label>
       <div><label style="margin-bottom:6px">الجنس (عشان نخاطبك صح)</label><div class="seg" id="pGen" style="margin:0"><button type="button" data-g="f">أنثى</button><button type="button" data-g="m">ذكر</button></div></div>
       <p class="note" style="margin:0">اللي عليها قفل تشترينها بنقاطك. اضغطي عليها عشان تشوفين سعرها.</p>
       <div><label style="margin-bottom:6px">اختاري شخصيتك</label><div class="avs" id="pAv"></div></div>
@@ -945,7 +956,7 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
       <p class="note" id="frTxt" style="margin:0"></p>
       <div id="frPeople" class="chpeople" hidden></div>
     </form>
-    <p class="note">مين ضاف مين بالكود، وكم تشجيع بينهم:</p>
+    <p class="note">مين ضاف مين بالكود، وكم تشجيع بينهم، والأمهات وأطفالهم:</p>
     <div id="aPairs"></div>
     <h2>إظهار الأعضاء</h2>
     <form class="box vis" onsubmit="return false">
@@ -982,6 +993,9 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
 
     <h2>إدارة الريلز 🎬</h2>
     <p class="note">الريلز تطلع للأعضاء بترتيب عشوائي، واللي يشوفه العضو ينتقل عنده لخانة «ما تمت مشاهدته». من هنا تخفينها، وتحددين مين يشوفها، وتشوفين مين شافها. شاشة الريلز نفسها نظيفة: فيديو وخط بس.</p>
+    <button type="button" class="btn p" id="rOpen" style="width:100%;margin-bottom:12px">▶ افتحي الريلز</button>
+    <p class="note" style="margin:0 0 6px">اعرضي ريلز فئة عمرية:</p>
+    <div class="agf" id="rAgeF"></div>
     <div id="rDup"></div>
     <div id="rAdm"></div>
     <h2>إضافة ريلز 🎬</h2>
@@ -991,6 +1005,7 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
       <label>وصف (اختياري)<input id="rCap" maxlength="150" placeholder="مثال: فضل الاستغفار"></label>
       <div class="bar" id="rBar" hidden><i style="width:0%"></i></div>
       <p class="note" id="rSetup" style="margin:0" hidden>لازم تحطين إعدادات Cloudinary في ملف config.js أول.</p>
+      <div class="upaud"><label>لأي عمر؟</label><div class="agpick" id="rAge"></div><p class="note" style="margin:0">إذا ما اخترتي شي يطلع للجميع.</p></div>
       <div class="upaud" id="rAud"><label>مين يشوفه؟</label><div class="seg"><button type="button" data-m="all" class="on">الكل</button><button type="button" data-m="some">أشخاص معيّنين</button></div><div class="chpeople" hidden></div><p class="note" style="margin:0">تقدرين تغيّرين هذا بعدين من «إدارة الريلز» ← «👥 مين يشوفه».</p></div>
       <button class="btn p" id="rBtn">رفع ونشر</button>
     </form>
@@ -1102,6 +1117,11 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
   <div class="arow" style="margin-top:12px"><button type="button" class="btn p" id="raudOk">حفظ</button><button type="button" class="btn" id="raudAll">خليه للكل</button><button type="button" class="btn" id="raudX">إلغاء</button></div></div></div>
 <div id="gift" class="gift" hidden role="dialog" aria-labelledby="gT"><div class="gbox"><div class="gico">🎁</div><h3 id="gT">جائزة لك!</h3><p id="gMsg"></p><button type="button" class="btn p" id="gOk" style="width:100%">شكرًا 🤍</button></div></div>
 <div id="gfx" class="gfx" aria-hidden="true"></div>
+<div id="onb" class="alarm" hidden role="dialog" aria-labelledby="onbT"><form class="abox onb" id="fOnb" onsubmit="return false"><div class="prqi">🌙</div><h3 id="onbT">أهلًا فيك في هِمتي</h3><p class="note" style="margin:0">سجّلي اسمك وعمرك عشان نجهّز لك التطبيق</p>
+  <label id="onbNL">اسمك<input id="onbN" maxlength="30" placeholder="مثال: دعاء" autocomplete="off"></label>
+  <label>عمرك<input id="onbA" type="number" inputmode="numeric" min="3" max="99" placeholder="مثال: ١٥"></label>
+  <button type="submit" class="btn p" id="onbOk">ابدئي ✨</button></form></div>
+<div id="kreq" class="alarm" hidden role="dialog" aria-labelledby="kreqT"><div class="abox prq"><div id="kreqA"></div><b id="kreqT"></b><p class="note">إذا وافقتِ تقدر تشوف تقدمك (الأذكار والصلوات والتسبيح) وترسل لك تشجيع. تقدرين توقفينها بعدين من «صفحتي».</p><button type="button" class="btn p" id="kreqY">موافقة 🤍</button><button type="button" class="btn" id="kreqN">رفض</button></div></div>
 <div id="prQ" class="alarm" hidden role="dialog" aria-label="تسجيل الصلاة"><div class="abox prq"><div class="prqi">🕌</div><b id="prQt"></b><p id="prQp" class="note"></p><button type="button" class="btn p" id="prQy"></button><button type="button" class="btn" id="prQn"></button><button type="button" class="btn sm" id="prQx">إلغاء</button></div></div>
 <div id="mdet" class="alarm mdet" hidden role="dialog" aria-label="ملف العضو"><div class="abox"><div class="mdb" id="mdetB"></div><button type="button" class="btn" id="mdetX" style="width:100%;margin-top:12px">إغلاق</button></div></div>
 <div id="tour" class="tour" hidden role="dialog" aria-labelledby="tT"><div class="thole" id="tHole"></div>
@@ -1737,7 +1757,28 @@ function applyVis(){const h=boardHidden();$('#navBoard').hidden=h&&!S.admin;
     $('#chTxt').textContent=c.mode==='all'?'كل الأعضاء يقدرون يستخدمون الشات.':c.mode==='none'?'الشات مقفل عن كل الأعضاء (أنتِ بس تقدرين تفتحينه).':'اختاري تحت مين يقدر يستخدم الشات:';
     const box=$('#chPeople');box.hidden=c.mode!=='some';
     if(c.mode==='some')box.innerHTML=Object.keys(S.members).filter(id=>id!==S.me).map(id=>{const on=c.allow[id]===true;return `<button type="button" class="chp${on?' on':''}" data-u="${esc(id)}">${avatar(id,36)}<b>${esc(nm(id))}</b><i>${on?'✓ مسموح':'ممنوع'}</i></button>`}).join('')||'<p class="note">ما فيه أعضاء للحين.</p>'}}
-function render(){$('#helpBtn').hidden=!S.me||S.admin;document.querySelector('header').classList.toggle('hashelp',!!S.me&&!S.admin);applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts();window.__friends&&window.__friends()}
+/* ===== العمر والفئات العمرية ===== */
+const AGES=[['u10','أقل من ١٠'],['10','١٠–١٢'],['13','١٣–١٥'],['16','١٦–٢٠'],['21','٢١–٣٠'],['31','فوق ٣٠']];
+function ageNow(uid){const m=S.members[uid]||{},a=+m.age;if(!a)return null;return a+Math.max(0,Math.floor((Date.now()-(+m.ageAt||Date.now()))/31557600000))}
+function ageGrp(a){return a==null?null:a<10?'u10':a<13?'10':a<16?'13':a<21?'16':a<31?'21':'31'}
+const agName=g=>(AGES.find(x=>x[0]===g)||[,''])[1];
+const agesTxt=a=>Array.isArray(a)&&a.length?a.map(agName).join('، '):'للجميع';
+const agOk=r=>{const a=Array.isArray(r.ages)?r.ages:[];if(!a.length)return true;const g=ageGrp(ageNow(S.me));return !!g&&a.includes(g)};
+async function saveAge(v){const a=Math.round(+v);if(!(a>=3&&a<=99)){toast('اكتبي عمرك صح (من ٣ إلى ٩٩)');return false}
+  const t=Date.now();if(!await wr(S.db.doc('members/'+S.me).update({age:a,ageAt:t})))return false;const m=S.members[S.me]=S.members[S.me]||{};m.age=a;m.ageAt=t;return true}
+function checkOnb(){const el=$('#onb');if(!el)return;const m=S.members[S.me];
+  const need=!!(S.me&&S.db&&S.canWrite&&!S.admin&&m&&m.org!==true&&(!m.age||!m.profile?.name));
+  if(!need){el.hidden=true;return}if(!el.hidden)return;
+  $('#onbNL').hidden=!!m.profile?.name;$('#onbN').value=m.profile?.name||S.names?.[S.me]||'';$('#onbA').value=m.age||'';el.hidden=false}
+$('#fOnb').onsubmit=async e=>{e.preventDefault();if(!S.db||!S.me)return;const m=S.members[S.me]||{},b=$('#onbOk');
+  const name=$('#onbN').value.trim().slice(0,30),a=+$('#onbA').value;
+  if(!m.profile?.name&&!name){toast('اكتبي اسمك');$('#onbN').focus();return}
+  if(!(a>=3&&a<=99)){toast('اكتبي عمرك صح (من ٣ إلى ٩٩)');$('#onbA').focus();return}
+  b.disabled=true;let ok=await saveAge(a);
+  if(ok&&!m.profile?.name){renderProfile();ok=await saveProf(name,{});if(ok)$('#pName').value=name}
+  b.disabled=false;if(ok){$('#onb').hidden=true;document.activeElement?.blur?.();toast('أهلًا '+(name||nm(S.me))+' 🤍');render()}};
+$('#pAge').addEventListener('change',async e=>{if(!S.db||!S.me)return;if(await saveAge(e.target.value)){toast('انحفظ عمرك');render()}});
+function render(){$('#helpBtn').hidden=!S.me||S.admin;document.querySelector('header').classList.toggle('hashelp',!!S.me&&!S.admin);applyVis();renderAdhkar();renderTb();renderTasks();renderBoard();renderAdmin();renderProfile();renderFeed();renderMsgs();window.__rAdm&&window.__rAdm();window.__upa&&window.__upa();window.__gifts&&window.__gifts();window.__friends&&window.__friends();checkOnb();const pa=$('#pAge');if(pa&&document.activeElement!==pa){const a=ageNow(S.me);pa.value=a||''}}
 
 
 /* ===== سماء النجوم والشهب ===== */
@@ -1986,7 +2027,7 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
   const prToday=Object.keys(PNM).map(k=>pr[D]?.[k]?`<span class="mchip ok">${PNM[k]} <i>${hm(pr[D][k])}${m.prc?.[D]?.[k]?' · أكّدت إنها في وقتها':''}</i></span>`:m.prq?.[D]?.[k]?`<span class="mchip qd">${PNM[k]} <i>قضاء</i></span>`:`<span class="mchip">${PNM[k]}</span>`).join('');
   $('#mdetB').innerHTML=`
    <div class="mhd">${avatar(uid,64)}<div><h3>${esc(nm(uid))} ${lvChip(uid)}</h3>${nickOf(uid)?`<p class="note" style="margin:0">اسمه المسجّل: ${esc(realNm(uid))}</p>`:''}
-     <p class="note" style="margin:2px 0 0">${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
+     <p class="note" style="margin:2px 0 0">${ageNow(uid)?'🎂 العمر '+ar(ageNow(uid))+' · ':''}${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
    ${(()=>{const pr=presOf(uid),p=pr.p||{};return `<div class="minfo"><p class="mst${pr.on?' on':''}">${esc(pr.txt)}</p>
      ${p.dev?`<p>📱 ${esc(p.dev)} · ${p.inst?'التطبيق المثبّت':'من المتصفح'}</p>`:''}${p.city?`<p>📍 مدينة الصلاة: ${esc(p.city)}</p>`:''}${p.email?`<p>✉️ ${esc(p.email)}</p>`:''}
      ${m.joined?`<p>📅 انضم ${esc(new Date(m.joined).toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}))}</p>`:''}
@@ -2094,7 +2135,7 @@ $('#tourMe').onclick=()=>{TOURX(PTOUR())};
 $('#tourAgain').onclick=()=>{try{localStorage.removeItem('wird-reels-tip')}catch(_){}tourStart()};
 /* أول مرة بعد تسجيل الدخول */
 (function waitTour(){let seen=false;try{seen=localStorage.getItem('wird-tour-v1')==='1'}catch(_){}if(seen)return;
-  if(S.me&&!document.body.classList.contains('locked')&&$('#login').hidden&&$('#welcome').hidden)setTimeout(()=>{if(TI<0&&$('#welcome').hidden)tourStart()},800);else setTimeout(waitTour,1500)})();
+  if(S.me&&!document.body.classList.contains('locked')&&$('#login').hidden&&$('#welcome').hidden&&$('#onb').hidden&&$('#kreq').hidden)setTimeout(()=>{if(TI<0&&$('#welcome').hidden&&$('#onb').hidden&&$('#kreq').hidden)tourStart()},800);else setTimeout(waitTour,1500)})();
 /* شرح لمسات الريلز أول مرة */
 function reelsTip(){let s=false;try{s=localStorage.getItem('wird-reels-tip')==='1'}catch(_){}if(s)return;$('#rTip').hidden=false}
 const rTipClose=()=>{$('#rTip').hidden=true;try{localStorage.setItem('wird-reels-tip','1')}catch(_){}};
@@ -2118,7 +2159,7 @@ function renderFriends(){const el=$('#friends');if(!el||!S.me)return;el.hidden=!
    <div class="frad"><input id="frIn" dir="ltr" maxlength="6" placeholder="كود صاحبتك" autocomplete="off" autocapitalize="characters"><button type="button" class="btn p sm" id="frAdd">إضافة</button></div>
    ${F.length?F.map(u=>{const dv=value(u)-mv;return `<div class="frc"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b> ${lvChip(u)}<small>${dv>0?'متقدمة عليك بـ '+ar(dv)+' نقطة':dv<0?'أنتِ متقدمة بـ '+ar(-dv)+' نقطة 💪':'متعادلين'}</small></div></div>${frProg(u)}
      <div class="frb"><button type="button" class="btn sm p" data-nud="${esc(u)}">📣 شجّعيها</button><button type="button" class="btn sm x" data-unf="${esc(u)}">إزالة</button></div></div>`}).join('')
-     :'<p class="note" style="margin:8px 0 0">ما عندك أصحاب للحين — أرسلي كودك لصاحبتك أو اطلبي كودها.</p>'}`}
+     :'<p class="note" style="margin:8px 0 0">ما عندك أصحاب للحين — أرسلي كودك لصاحبتك أو اطلبي كودها.</p>'}`+kidsHtml()}
 $('#friends').addEventListener('click',async e=>{if(!S.db||!S.me)return;
   if(e.target.closest('#frCopy')){const c=codeOf(S.me);try{await navigator.clipboard.writeText(c);toast('انسخ الكود: '+c)}catch(_){toast('كودك: '+c)}return}
   if(e.target.closest('#frAdd')){const v=($('#frIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==6){toast('الكود ٦ حروف وأرقام');return}
@@ -2138,8 +2179,8 @@ $('#nudL').addEventListener('click',async e=>{const b=e.target.closest('[data-ni
   if(await wr(S.db.doc('members/'+S.me).update({nudges:{[id]:n}}))){const m=S.members[S.me];m.nudges={...(m.nudges||{}),[id]:n};$('#nud').hidden=true;toast('وصلها التشجيع 📣')}});
 /* استقبال التشجيع: يطلع للعضو لما يفتح التطبيق، أو على طول لو كان فاتح */
 let NQ=[],NSH=false;
-function checkNudges(){if(!S.me||!frAllowed(S.me))return;let seen=0;try{seen=+localStorage.getItem('wird-nud-'+S.me)||0}catch(_){}
-  const now=Date.now(),inc=[];for(const [u,m] of Object.entries(S.members)){if(u===S.me||!isFr(S.me,u)||!frAllowed(u))continue;for(const n of Object.values(m.nudges||{}))if(n&&n.to===S.me&&+n.at>seen&&now-n.at<7*864e5)inc.push({...n,from:u})}
+function checkNudges(){if(!S.me)return;let seen=0;try{seen=+localStorage.getItem('wird-nud-'+S.me)||0}catch(_){}
+  const now=Date.now(),inc=[];for(const [u,m] of Object.entries(S.members)){if(u===S.me||!((isFr(S.me,u)&&frAllowed(u)&&frAllowed(S.me))||isKid(u,S.me)||isKid(S.me,u)))continue;for(const n of Object.values(m.nudges||{}))if(n&&n.to===S.me&&+n.at>seen&&now-n.at<7*864e5)inc.push({...n,from:u})}
   inc.sort((a,b)=>a.at-b.at);for(const n of inc)if(!NQ.some(x=>x.at===n.at&&x.from===n.from))NQ.push(n);showNudge()}
 function showNudge(){if(NSH||!NQ.length)return;const n=NQ.shift();NSH=n;$('#ninF').innerHTML=avatar(n.from,54)+`<b>${esc(nm(n.from))}</b>`;$('#ninT').textContent=n.t;$('#nin').hidden=false;try{chime()}catch(_){}vib([60,40,60]);
   try{if(document.visibilityState==='hidden'&&Notification.permission==='granted')new Notification('هِمتي — '+nm(n.from),{body:n.t,icon:'icon-192.png',tag:'nud'})}catch(_){}}
@@ -2148,8 +2189,48 @@ $('#ninBack').onclick=()=>{const f=NSH&&NSH.from;$('#ninOk').click();if(f)setTim
 /* للمنظم: مين صاحب مين */
 function renderPairs(){const el=$('#aPairs');if(!el||!S.admin)return;const ids=Object.keys(S.members),P=[];
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(isFr(ids[i],ids[j])){const a=ids[i],b=ids[j],na=Object.values(S.members[a]?.nudges||{}).filter(n=>n.to===b).length,nb=Object.values(S.members[b]?.nudges||{}).filter(n=>n.to===a).length;P.push({a,b,n:na+nb})}
-  el.innerHTML=P.length?P.map(p=>`<div class="task"><div class="tx"><h3>${esc(nm(p.a))} ↔ ${esc(nm(p.b))}</h3><p>تشجيعات بينهم: ${ar(p.n)}</p></div></div>`).join(''):'<div class="empty">ما فيه أحد ضاف أحد للحين.</div>'}
-window.__friends=()=>{renderFriends();renderPairs();checkNudges()};
+  const K=[];for(const a of ids)for(const b of ids)if(a!==b&&momWants(a,b))K.push({a,b,ok:kidSays(b,a)});
+  el.innerHTML=(P.length||K.length)?P.map(p=>`<div class="task"><div class="tx"><h3>${esc(nm(p.a))} ↔ ${esc(nm(p.b))}</h3><p>تشجيعات بينهم: ${ar(p.n)}</p></div></div>`).join('')
+   +K.map(k=>`<div class="task"><div class="tx"><h3>👩‍👧 ${esc(nm(k.a))} ← ${esc(nm(k.b))}${ageNow(k.b)?' ('+ar(ageNow(k.b))+' سنة)':''}</h3><p>${k.ok?'أم تتابع طفلها':'⏳ بانتظار موافقة الطفل'}</p></div></div>`).join(''):'<div class="empty">ما فيه أحد ضاف أحد للحين.</div>'}
+/* ===== الأم وأطفالها ===== */
+const kTs=(m,f,u)=>+((m?.[f]||{})[u])||0;
+const momWants=(mom,kid)=>kTs(S.members[mom],'kids',kid)>kTs(S.members[mom],'kunl',kid);
+const kidSays=(kid,mom)=>kTs(S.members[kid],'parents',mom)>kTs(S.members[kid],'pno',mom);
+const isKid=(mom,kid)=>mom!==kid&&momWants(mom,kid)&&kidSays(kid,mom);
+const kidsOf=mom=>Object.keys(S.members).filter(k=>momWants(mom,k));
+const momsOf=kid=>Object.keys(S.members).filter(m=>isKid(m,kid));
+const kidPending=kid=>Object.keys(S.members).filter(m=>m!==kid&&momWants(m,kid)&&!kidSays(kid,m)&&kTs(S.members[kid],'pno',m)<kTs(S.members[m],'kids',kid));
+function kidWeek(u){const m=S.members[u]||{},T=today();return `<div class="kwk">${[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dkey(d),a=(m.adhkar||{})[k]||{},p=(m.prayers||{})[k]||{},q=(m.prq||{})[k]||{};
+  const pn=Object.keys(PNM).filter(x=>p[x]||q[x]).length,an=Object.keys(ADN).filter(x=>a[x]).length;
+  return `<div class="${k===T?'t':''}">${d.toLocaleDateString('ar-SA',{weekday:'narrow'})}<b>🕌${ar(pn)}</b>📖${ar(an)}</div>`}).join('')}</div>`}
+function kidsHtml(){const K=kidsOf(S.me);
+  return `<div class="kids"><h3>👩‍👧 أطفالي</h3><p class="note" style="margin:0 0 8px">لو أنتِ أم: أضيفي طفلك بكوده (يلقاه في «صفحتي»)، وبعد ما يوافق تتابعين تقدمه كل يوم.</p>
+   <div class="frad"><input id="kIn" dir="ltr" maxlength="6" placeholder="كود طفلك" autocomplete="off" autocapitalize="characters"><button type="button" class="btn p sm" id="kAdd">إضافة طفل</button></div>
+   ${K.map(u=>{const ok=kidSays(u,S.me),a=ageNow(u),M=S.members[u]?.profile?.gender==='m',h=M?'ه':'ها';return ok?`<div class="frc"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b> ${lvChip(u)}<small>${a?'عمر'+h+' '+ar(a)+' · ':''}نقاط${h} ${ar(value(u))}</small></div></div>${frProg(u)}${kidWeek(u)}
+     <div class="frb"><button type="button" class="btn sm p" data-nud="${esc(u)}">📣 شجّعي${h}</button><button type="button" class="btn sm x" data-kun="${esc(u)}">إزالة</button></div></div>`
+     :`<div class="frc kpend"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b><small>⏳ بانتظار موافقت${M?'ه':'ها'} — يطلع ل${h} طلب لما يفتح التطبيق</small></div></div><div class="frb"><button type="button" class="btn sm x" data-kun="${esc(u)}">إلغاء الطلب</button></div></div>`}).join('')}</div>`}
+function renderMyPar(){const el=$('#myPar');if(!el||!S.me)return;const M=momsOf(S.me);el.hidden=!M.length&&!!S.members[S.me]?.org;
+  el.innerHTML=`<h3>👩‍👧 كودي للعائلة</h3><div class="frcode">كودك: <b dir="ltr">${codeOf(S.me)}</b><button type="button" class="btn sm" id="parCopy">نسخ</button></div><p class="note" style="margin:6px 0 0">أعطيه لأمك عشان تضيفك وتتابع تقدمك.</p>`+
+   (M.length?M.map(u=>`<div class="frc"><div class="frh">${avatar(u,40)}<div><b>${esc(nm(u))}</b><small>تتابع تقدمك 🤍</small></div></div><div class="frb"><button type="button" class="btn sm x" data-pno="${esc(u)}">إيقاف المتابعة</button></div></div>`).join(''):'')}
+let KQ=null;
+function checkKidReq(){if(!S.me||S.admin||!$('#kreq').hidden||!$('#onb').hidden||(typeof TI!=='undefined'&&TI>=0))return;const P=kidPending(S.me);if(!P.length)return;KQ=P[0];
+  $('#kreqA').innerHTML=avatar(KQ,64);$('#kreqT').textContent=nm(KQ)+' تبا تتابع تقدمك كأم 👩‍👧';$('#kreq').hidden=false}
+async function kidAns(yes){const u=KQ;if(!u||!S.db)return;const t=Date.now(),f=yes?'parents':'pno',m=S.members[S.me]=S.members[S.me]||{};
+  if(await wr(S.db.doc('members/'+S.me).update({[f]:{[u]:t}}))){m[f]={...(m[f]||{}),[u]:t};$('#kreq').hidden=true;KQ=null;toast(yes?'صارت '+nm(u)+' تتابع تقدمك 🤍':'رفضتي الطلب');render()}}
+$('#kreqY').onclick=()=>kidAns(true);$('#kreqN').onclick=()=>kidAns(false);
+$('#myPar').addEventListener('click',async e=>{if(!S.db||!S.me)return;
+  if(e.target.closest('#parCopy')){const c=codeOf(S.me);try{await navigator.clipboard.writeText(c);toast('انسخ الكود: '+c)}catch(_){toast('كودك: '+c)}return}
+  const b=e.target.closest('[data-pno]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='إيقاف المتابعة'}},3000);return}
+  const u=b.dataset.pno,t=Date.now(),m=S.members[S.me];if(await wr(S.db.doc('members/'+S.me).update({pno:{[u]:t}}))){m.pno={...(m.pno||{}),[u]:t};toast('وقفت المتابعة');render()}});
+$('#friends').addEventListener('click',async e=>{if(!S.db||!S.me)return;
+  if(e.target.closest('#kAdd')){const v=($('#kIn').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==6){toast('الكود ٦ حروف وأرقام');return}
+    if(v===codeOf(S.me)){toast('هذا كودك أنتِ 😄');return}const hit=Object.keys(S.members).filter(u=>codeOf(u)===v&&S.members[u]?.org!==true);
+    if(hit.length!==1){toast('ما لقيت أحد بهذا الكود — تأكدي منه');return}const u=hit[0];if(momWants(S.me,u)){toast(isKid(S.me,u)?'مضاف عندك من قبل 🤍':'أرسلتي له طلب من قبل ⏳');return}
+    const t=Date.now(),m=S.members[S.me];m.kids={...(m.kids||{}),[u]:t};
+    if(await wr(S.db.doc('members/'+S.me).update({kids:{[u]:t}}))){$('#kIn').value='';document.activeElement?.blur?.();toast('انرسل الطلب لـ '+nm(u)+' — يطلع له لما يفتح التطبيق');renderFriends()}return}
+  const k=e.target.closest('[data-kun]');if(k){if(k.dataset.sure!=='1'){k.dataset.sure='1';k.textContent='متأكدة؟';setTimeout(()=>{if(k.isConnected){k.dataset.sure='';k.textContent='إزالة'}},3000);return}
+    const u=k.dataset.kun,t=Date.now(),m=S.members[S.me];if(await wr(S.db.doc('members/'+S.me).update({kunl:{[u]:t}}))){m.kunl={...(m.kunl||{}),[u]:t};toast('انشال');renderFriends()}}});
+window.__friends=()=>{renderFriends();renderPairs();checkNudges();renderMyPar();checkKidReq()};
 /* ===== منع قائمة النسخ/التحديد بالضغط المطوّل (إلا في خانات الكتابة) ===== */
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
 document.addEventListener('selectstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
@@ -2436,7 +2517,7 @@ S.msgReady=true;renderMsgs();
  const rkey=r=>typeof r.ord==='number'?r.ord:(r.at||0);
  const allItems=()=>[...S.reels.filter(r=>okUrl(r.url)).map(r=>({t:'v',c:'reels',...r})),...(S.posts||[]).map(p=>({t:'p',c:'posts',...p}))];
  /* only: قائمة أعضاء محددين يشوفون الريلز (فاضية = للكل) */
- const forMe=r=>!r.hidden&&(!Array.isArray(r.only)||!r.only.length||r.only.includes(S.me));
+ const forMe=r=>!r.hidden&&(Array.isArray(r.only)&&r.only.length?r.only.includes(S.me):agOk(r));
  const reelItems=()=>allItems().filter(r=>S.admin||forMe(r)).sort((a,b)=>rkey(b)-rkey(a));
  window.__reelItems=reelItems;
  /* مين شاف: كل عضو يسجّل في ملفه (seen) الريلز اللي شافه ٢.٥ ثانية أو أكثر */
@@ -2514,12 +2595,21 @@ S.msgReady=true;renderMsgs();
    toast('انحذف '+ar(n)+' مكرر 🧹');renderDup()}
  $('#rDup').addEventListener('click',e=>{const s=e.target.closest('#dupScan'),d=e.target.closest('#dupDel');if(s)scanDup(s);else if(d)delDup(d)});
  window.__dup={scanDup,dupGroups};
- function renderRAdm(){const el=$('#rAdm');if(!el||!S.admin)return;renderDup();const it=reelItems();
+ let AGF='';const RAGE=new Set();
+ function drawRAge(){$('#rAge').innerHTML=`<button type="button" class="agb${RAGE.size?'':' on'}" data-ra="">للجميع</button>`+AGES.map(([g,n])=>`<button type="button" class="agb${RAGE.has(g)?' on':''}" data-ra="${g}">${n}</button>`).join('')}
+ drawRAge();$('#rAge').addEventListener('click',e=>{const b=e.target.closest('[data-ra]');if(!b)return;const g=b.dataset.ra;if(!g)RAGE.clear();else RAGE.has(g)?RAGE.delete(g):RAGE.add(g);if(RAGE.size===AGES.length)RAGE.clear();drawRAge()});
+ function renderRAdm(){const el=$('#rAdm');if(!el||!S.admin)return;renderDup();
+   const all=reelItems(),cnt=g=>all.filter(r=>!g||!(Array.isArray(r.ages)&&r.ages.length)||r.ages.includes(g)).length;
+   $('#rAgeF').innerHTML=[['','الكل'],...AGES].map(([g,n])=>`<button type="button" class="agb${AGF===g?' on':''}" data-agf="${g}">${n} (${ar(cnt(g))})</button>`).join('');
+   const it=AGF?all.filter(r=>!(Array.isArray(r.ages)&&r.ages.length)||r.ages.includes(AGF)):all;
    el.innerHTML=it.length?it.map((r,i)=>`<div class="task radmi${r.hidden?' hid':''}"><span class="rnum">${ar(i+1)}</span>${r.t==='v'?`<img class="rth" src="${poster(r.url)}" alt="" loading="lazy">`:`<span class="rth rtx">📝</span>`}
-     <div class="tx"><h3>${esc((r.t==='v'?(r.caption||'فيديو'):(r.text||'منشور')).slice(0,40))}</h3><p>${r.hidden?'🙈 مخفي عن الأعضاء':Array.isArray(r.only)&&r.only.length?'👤 يشوفه بس: '+esc(r.only.map(nm).join('، ')):'ظاهر للكل'}</p>
+     <div class="tx"><h3>${esc((r.t==='v'?(r.caption||'فيديو'):(r.text||'منشور')).slice(0,40))}</h3><p>${r.hidden?'🙈 مخفي عن الأعضاء':Array.isArray(r.only)&&r.only.length?'👤 يشوفه بس: '+esc(r.only.map(nm).join('، ')):'🎂 '+esc(agesTxt(r.ages))}</p>
+     <div class="agpick"><button type="button" class="agb${Array.isArray(r.ages)&&r.ages.length?'':' on'}" data-age="" data-k="${r.c}:${esc(r.id)}">للجميع</button>${AGES.map(([g,n])=>`<button type="button" class="agb${Array.isArray(r.ages)&&r.ages.includes(g)?' on':''}" data-age="${g}" data-k="${r.c}:${esc(r.id)}">${n}</button>`).join('')}</div>
      <div class="rab"><button type="button" class="btn sm" data-adm="hide" data-c="${r.c}" data-id="${esc(r.id)}">${r.hidden?'👁 إظهار':'🙈 إخفاء'}</button><button type="button" class="btn sm" data-aud="${r.c}:${esc(r.id)}">👥 مين يشوفه</button><button type="button" class="btn sm" data-vw="${r.c}:${esc(r.id)}">👀 ${ar(viewers(r.c+':'+r.id).length)}</button><button type="button" class="btn sm x" data-rm="${r.c}:${esc(r.id)}">🗑</button></div></div></div>`).join('')
-     :'<div class="empty">ما فيه ريلز أو منشورات للحين.</div>'}
+     :`<div class="empty">${AGF?'ما فيه ريلز لهالفئة العمرية.':'ما فيه ريلز أو منشورات للحين.'}</div>`}
  window.__rAdm=renderRAdm;
+ $('#rAgeF').addEventListener('click',e=>{const b=e.target.closest('[data-agf]');if(!b)return;AGF=b.dataset.agf;renderRAdm()});
+ $('#rOpen').onclick=()=>{location.hash='posts'};
  let AUD=null;
  function openAud(k){const [c,id]=k.split(':'),it=allItems().find(x=>x.c===c&&x.id===id);if(!it)return;AUD={c,id,sel:new Set(Array.isArray(it.only)?it.only:[])};drawAud();$('#raud').hidden=false}
  function drawAud(){const ids=Object.keys(S.members).filter(id=>!isOrg(id));
@@ -2533,6 +2623,9 @@ S.msgReady=true;renderMsgs();
  $('#rAdm').addEventListener('click',async e=>{if(!S.admin||!S.db)return;
    const vb=e.target.closest('[data-vw]');if(vb){openViewers(vb.dataset.vw);return}
    const au=e.target.closest('[data-aud]');if(au){openAud(au.dataset.aud);return}
+   const ag=e.target.closest('[data-age]');if(ag){const [c,id]=ag.dataset.k.split(':'),it=allItems().find(x=>x.c===c&&x.id===id);if(!it)return;const g=ag.dataset.age;
+     let a=Array.isArray(it.ages)?[...it.ages]:[];a=!g?[]:a.includes(g)?a.filter(x=>x!==g):[...a,g];if(a.length===AGES.length)a=[];
+     ag.disabled=true;if(await wr(S.db.doc(c+'/'+id).update({ages:a}))){it.ages=a;toast(a.length?'صار يطلع لـ: '+agesTxt(a):'صار يطلع للجميع');renderRAdm()}ag.disabled=false;return}
    const rm=e.target.closest('[data-rm]');if(rm){if(rm.dataset.sure!=='1'){rm.dataset.sure='1';rm.textContent='حذف؟';setTimeout(()=>{rm.dataset.sure='';rm.textContent='🗑'},3000);return}
      const [c,id]=rm.dataset.rm.split(':');if(await wr(S.db.doc(c+'/'+id).delete()))toast('انحذف');return}
    const ab=e.target.closest('[data-adm]');if(!ab)return;const op=ab.dataset.adm,c=ab.dataset.c,id=ab.dataset.id,all=allItems(),it=all.find(x=>x.c===c&&x.id===id);if(!it)return;
@@ -2607,14 +2700,14 @@ S.msgReady=true;renderMsgs();
    for(const f of fs){f.__dup=false;f.__h='';let h='';try{h=await fpFile(f)}catch(_){}if(h&&(have.has(h)||hs.includes(h))){dup.push(f.name);f.__dup=true;continue}if(h)hs.push(h);f.__h=h}
    fs=fs.filter(f=>!f.__dup);$('#rBtn').disabled=false;$('#rBtn').textContent='رفع ونشر';
    if(!fs.length){toast('هذا الفيديو مرفوع من قبل — ما رفعته مرة ثانية');return}
-   const only=upOnly('rAud'),cap=$('#rCap').value.trim().slice(0,150),bar=$('#rBar'),bi=bar.querySelector('i'),btn=$('#rBtn'),n=fs.length,base=Date.now();
+   const ages=[...RAGE],only=upOnly('rAud'),cap=$('#rCap').value.trim().slice(0,150),bar=$('#rBar'),bi=bar.querySelector('i'),btn=$('#rBtn'),n=fs.length,base=Date.now();
    bar.hidden=false;btn.disabled=true;let ok=0,bad=[];
    for(let i=0;i<n;i++){const lbl=n>1?'فيديو '+ar(i+1)+' من '+ar(n)+' — ':'';btn.textContent='جاري الرفع… '+lbl;
      const res=await upOne(fs[i],p=>{bi.style.width=Math.round((i+p)/n*100)+'%';btn.textContent='جاري الرفع… '+lbl+ar(Math.round(p*100))+'٪'});
-     if(res.ok&&await wr(S.db.collection('reels').add({url:res.r.secure_url,pid:res.r.public_id||'',caption:cap,at:base-i,only,...(fs[i].__h?{h:fs[i].__h}:{})})))ok++;else bad.push(fs[i].name)}
+     if(res.ok&&await wr(S.db.collection('reels').add({url:res.r.secure_url,pid:res.r.public_id||'',caption:cap,at:base-i,only,ages,...(fs[i].__h?{h:fs[i].__h}:{})})))ok++;else bad.push(fs[i].name)}
    bar.hidden=true;bi.style.width='0%';btn.disabled=false;btn.textContent='رفع ونشر';
    const who=only.length?' لـ '+(only.length===1?nm(only[0]):ar(only.length)+' أشخاص'):'';
-   if(ok){toast((n>1?'انتشر '+ar(ok)+' من '+ar(n)+' ريلز':'انتشر الريلز')+who+' 🎬'+(bad.length?' — ما انرفع: '+bad.slice(0,2).join('، '):'')+(skip?' — تخطّيت '+ar(skip)+' ملف':'')+(dup.length?' — تخطّيت '+ar(dup.length)+' مكرر':''));e.target.reset();$('#rName').textContent='';upReset('rAud')}
+   if(ok){toast((n>1?'انتشر '+ar(ok)+' من '+ar(n)+' ريلز':'انتشر الريلز')+who+' 🎬'+(bad.length?' — ما انرفع: '+bad.slice(0,2).join('، '):'')+(skip?' — تخطّيت '+ar(skip)+' ملف':'')+(dup.length?' — تخطّيت '+ar(dup.length)+' مكرر':''));e.target.reset();$('#rName').textContent='';upReset('rAud');RAGE.clear();drawRAge()}
    else toast('ما انرفع شي — تأكدي من الإنترنت وجربي مرة ثانية')};
 }
 
