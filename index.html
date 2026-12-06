@@ -383,8 +383,14 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .pk small{font-size:11px;font-weight:400;color:var(--mut)}
 .pk.now{border:2px solid var(--pink1);background:color-mix(in srgb,var(--pink2) 25%,transparent);animation:glowP 1.6s ease-in-out infinite alternate}.pk.now::before{content:'سجّلي';font-size:12px}
 .pk.ok{border:0;background:linear-gradient(150deg,#86efac,#22c55e);color:#063;box-shadow:3px 4px 10px rgba(34,197,94,.35)}.pk.ok small{color:#063}
-.pk.miss{opacity:.45}.pk.wait{opacity:.6}
-#prIcs{margin-top:10px;width:100%;white-space:normal;line-height:1.4;padding:8px 14px}
+.pk.miss{opacity:.6}.pk.miss:not(:disabled){border-style:solid;border-color:rgba(255,179,200,.55)}.pk.miss:not(:disabled)::before{content:'فاتت؟';font-size:11px;color:#ffb3c8}.pk.wait{opacity:.6}
+.pk.qd{border:0;background:linear-gradient(150deg,#e9d5ff,#a78bfa);color:#3b0764}.pk.qd small{color:#3b0764}
+.pyest{margin-top:10px;padding:10px;border-radius:16px;border:1px dashed rgba(214,204,255,.3);background:rgba(255,255,255,.04)}.pyest>p{margin:0 0 8px;font-size:13px;color:var(--mut)}.pyest .yrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pyest .pk{min-height:46px}.pyest .pk.yd::before{content:'سجّلي';font-size:11px}
+.prq{text-align:center;display:grid;gap:10px}.prq .prqi{font-size:42px}.prq b{font-size:19px}.prq .note{margin:0}.prq .btn{width:100%;justify-content:center;text-align:center}
+.mchip.qd{background:rgba(167,139,250,.25)}
+.prloc{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:4px 2px;white-space:nowrap;cursor:pointer}
+.locbox{display:grid;gap:12px}.locbox h3{margin:0}.lcur{display:flex;align-items:center;justify-content:space-between;gap:8px}.lcur .btn{margin:0}.locbox .prpick{margin-top:0}
+#prIcs{margin-top:0;width:100%;white-space:normal;line-height:1.4;padding:8px 14px}
 
 /* ===== الرسائل ===== */
 .chat{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow-y:auto;padding:12px;margin-bottom:12px;border-radius:26px;background:rgba(10,6,40,.25);box-shadow:inset 3px 3px 10px rgba(10,5,40,.35)}
@@ -797,16 +803,10 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
         <button type="button" class="btn sm" id="duaIcs">📅 أضيفي التذكير لتقويم جوالي كل جمعة</button></div></div>
     <div class="pray" id="pray">
       <div class="ph1"><div><b id="prNext">مواقيت الصلاة</b><small id="prLeft"></small></div>
-        <button type="button" class="btn sm" id="prCityBtn"><span id="prCity">اختاري المدينة</span> ▾</button></div>
+        <button type="button" class="prloc" id="prCityBtn">📍 <span id="prCity">مدينتي</span></button></div>
       <div class="prow2" id="prRow"></div>
-      <div class="pchk"><span>صلواتي اليوم <small>(كل صلاة تسجّلينها في وقتها = ٢ نقاط زرقاء)</small></span><div id="prChk"></div></div>
-      <button type="button" class="btn sm" id="prIcs">📅 أضيفي مواقيت الشهر لتقويم جوالي (تنبيه وقت الأذان)</button>
+      <div class="pchk"><span>صلواتي اليوم <small>(كل صلاة في وقتها = ٢ نقاط زرقاء)</small></span><div id="prChk"></div><div id="prYest" class="pyest" hidden></div></div>
       <p class="prd" id="prDate"></p>
-      <div id="prPick" class="prpick" hidden>
-        <button type="button" class="btn sm p" id="prGps">📍 موقعي الحالي</button>
-        <div class="prcities" id="prCities"></div>
-        <label class="prchk"><input type="checkbox" id="prAlarm"> نبّهيني وقت الأذان (والتطبيق مفتوح)</label>
-      </div>
     </div>
     <div class="seg adseg"><button data-mode="w">الاستيقاظ</button><button data-mode="m">الصباح</button><button data-mode="a">بعد الصلاة</button><button data-mode="e">المساء</button><button data-mode="n">النوم</button></div>
     <div class="stats" id="stats"></div>
@@ -879,6 +879,16 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
     <div class="nbar" id="installBox" hidden><span id="installTxt">ثبّتي «هِمتي» على جوالك عشان يفتح زي التطبيق</span><button class="btn sm p" id="installBtn" type="button">تثبيت</button></div>
     <button class="btn" id="logout" type="button" style="width:100%;margin-bottom:18px">تسجيل الخروج</button>
     <h2>تخصيص الموقع</h2>
+    <form class="box locbox" id="fLoc" onsubmit="return false">
+      <h3>📍 مدينتي (لمواقيت الصلاة)</h3>
+      <div class="lcur"><span>المدينة الحالية: <b id="prCur">—</b></span><button type="button" class="btn sm" id="prChg">تغيير ▾</button></div>
+      <div id="prPick" class="prpick" hidden>
+        <button type="button" class="btn sm p" id="prGps">📍 موقعي الحالي</button>
+        <div class="prcities" id="prCities"></div>
+      </div>
+      <label class="prchk"><input type="checkbox" id="prAlarm"> نبّهيني وقت الأذان (والتطبيق مفتوح)</label>
+      <button type="button" class="btn sm" id="prIcs">📅 أضيفي مواقيت الشهر لتقويم جوالي (تنبيه وقت الأذان)</button>
+    </form>
     <form class="box prefs" id="fPref" onsubmit="return false">
       <h3>لون المسبحة (ويتلوّن معه الموقع كله)</h3>
       <div class="prow"><span class="mini"></span><div class="cols" data-pref="bead" id="sBead"></div></div>
@@ -1086,6 +1096,7 @@ body.ron #navPosts{color:#fff;font-weight:700;background:linear-gradient(150deg,
   <div class="arow" style="margin-top:12px"><button type="button" class="btn p" id="raudOk">حفظ</button><button type="button" class="btn" id="raudAll">خليه للكل</button><button type="button" class="btn" id="raudX">إلغاء</button></div></div></div>
 <div id="gift" class="gift" hidden role="dialog" aria-labelledby="gT"><div class="gbox"><div class="gico">🎁</div><h3 id="gT">جائزة لك!</h3><p id="gMsg"></p><button type="button" class="btn p" id="gOk" style="width:100%">شكرًا 🤍</button></div></div>
 <div id="gfx" class="gfx" aria-hidden="true"></div>
+<div id="prQ" class="alarm" hidden role="dialog" aria-label="تسجيل الصلاة"><div class="abox prq"><div class="prqi">🕌</div><b id="prQt"></b><p id="prQp" class="note"></p><button type="button" class="btn p" id="prQy"></button><button type="button" class="btn" id="prQn"></button><button type="button" class="btn sm" id="prQx">إلغاء</button></div></div>
 <div id="mdet" class="alarm mdet" hidden role="dialog" aria-label="ملف العضو"><div class="abox"><div class="mdb" id="mdetB"></div><button type="button" class="btn" id="mdetX" style="width:100%;margin-top:12px">إغلاق</button></div></div>
 <div id="tour" class="tour" hidden role="dialog" aria-labelledby="tT"><div class="thole" id="tHole"></div>
   <div class="ttip mid" id="tTip"><div class="tn" id="tN"></div><h3 id="tT"></h3><p id="tD"></p>
@@ -1966,7 +1977,7 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
   const jToday=(m.jum||{})[D]||{},tally=Object.entries(m.tally||{}).filter(([,v])=>v>0);
   const seen=Object.keys(m.seen||{}).length,gifts=Object.keys(m.giftSeen||{}).length;
   const adToday=Object.keys(ADN).filter(k=>ad[D]?.[k]).map(k=>ADN[k]+(k==='a'?' ×'+ar(+(ad[D].a?.p||ad[D].a)||1):'')+' ✓');
-  const prToday=Object.keys(PNM).map(k=>pr[D]?.[k]?`<span class="mchip ok">${PNM[k]} <i>${hm(pr[D][k])}</i></span>`:`<span class="mchip">${PNM[k]}</span>`).join('');
+  const prToday=Object.keys(PNM).map(k=>pr[D]?.[k]?`<span class="mchip ok">${PNM[k]} <i>${hm(pr[D][k])}${m.prc?.[D]?.[k]?' · أكّدت إنها في وقتها':''}</i></span>`:m.prq?.[D]?.[k]?`<span class="mchip qd">${PNM[k]} <i>قضاء</i></span>`:`<span class="mchip">${PNM[k]}</span>`).join('');
   $('#mdetB').innerHTML=`
    <div class="mhd">${avatar(uid,64)}<div><h3>${esc(nm(uid))} ${lvChip(uid)}</h3>${nickOf(uid)?`<p class="note" style="margin:0">اسمه المسجّل: ${esc(realNm(uid))}</p>`:''}
      <p class="note" style="margin:2px 0 0">${m.joined?'انضم '+esc(rel(m.joined)):''}</p></div></div>
@@ -1996,7 +2007,7 @@ function openMember(uid){if(!S.admin)return;const m=S.members[uid]||{},P=pts(uid
 $('#mdetX').onclick=()=>{$('#mdet').hidden=true};
 /* السجل الكامل: كل الأيام من أول تسجيل، شهر شهر */
 const pk=k=>{const [y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d)};
-function allDays(m){const ks=new Set([...Object.keys(m.adhkar||{}),...Object.keys(m.prayers||{}),...Object.keys(m.tday||{}),...Object.keys(m.jum||{}),...Object.keys(m.duaLog||{})].filter(k=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)));
+function allDays(m){const ks=new Set([...Object.keys(m.adhkar||{}),...Object.keys(m.prayers||{}),...Object.keys(m.prq||{}),...Object.keys(m.tday||{}),...Object.keys(m.jum||{}),...Object.keys(m.duaLog||{})].filter(k=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)));
   let first=m.joined?new Date(m.joined):null;for(const k of ks){const d=pk(k);if(!first||d<first)first=d}return {ks,first:first||new Date()}}
 const boardRank=uid=>{const ids=Object.keys(S.members).filter(x=>S.members[x]?.org!==true).sort((a,b)=>value(b)-value(a));return ids.indexOf(uid)+1};
 const streakOf=uid=>{const ad=S.members[uid]?.adhkar||{};let n=0;const d=new Date();if(!ad[dkey(d)]||!Object.keys(ad[dkey(d)]).length)d.setDate(d.getDate()-1);while(ad[dkey(d)]&&Object.keys(ad[dkey(d)]).length){n++;d.setDate(d.getDate()-1)}return n};
@@ -2013,7 +2024,7 @@ function drawHist(){const el=$('#mHist');if(!el||!HU)return;const m=S.members[HU
   const firstM=new Date(first.getFullYear(),first.getMonth(),1),maxHM=(now.getFullYear()-firstM.getFullYear())*12+now.getMonth()-firstM.getMonth();
   const rows=[];for(let d=new Date(Math.min(last,now));d>=base&&d>=new Date(first.getFullYear(),first.getMonth(),first.getDate());d.setDate(d.getDate()-1)){const k=dkey(d),a=ad[k]||{},p=pr[k]||{},t=td[k]||{},j=jm[k]||{};
     const tbn=Object.values(t).reduce((x,y)=>x+(+y||0),0),jn=JUM.filter(x=>jDone(j,x)).length;
-    rows.push(`<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}${jn?` · ✨ سنن الجمعة ${ar(jn)}/${ar(JUM.length)}`:''}${dl[k]?` · 🤲 <em title="${esc(dl[k])}">دعاء</em>`:''}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)}/٥${tbn?`<br><i>📿${ar(tbn)}</i>`:''}</span></div>`)}
+    rows.push(`<div><span>${d.toLocaleDateString('ar-SA',{weekday:'short',day:'numeric'})}</span><span>${Object.keys(ADN).filter(x=>a[x]).map(x=>ADN[x]).join('، ')||'—'}${jn?` · ✨ سنن الجمعة ${ar(jn)}/${ar(JUM.length)}`:''}${dl[k]?` · 🤲 <em title="${esc(dl[k])}">دعاء</em>`:''}</span><span>${ar(Object.keys(PNM).filter(x=>p[x]).length)}/٥${(()=>{const q=Object.keys(PNM).filter(x=>!p[x]&&(m.prq||{})[k]?.[x]).length;return q?`<br><i>↺ قضاء ${ar(q)}</i>`:''})()}${tbn?`<br><i>📿${ar(tbn)}</i>`:''}</span></div>`)}
   el.innerHTML=`<div class="mnav"><button type="button" class="btn sm" data-hm="1" ${HM>=maxHM?'disabled':''}>‹ الشهر اللي قبل</button><b>${base.toLocaleDateString('ar-SA',{month:'long',year:'numeric'})}</b><button type="button" class="btn sm" data-hm="-1" ${HM<=0?'disabled':''}>اللي بعده ›</button></div>
    <div class="mtab"><div class="mth"><span>اليوم</span><span>الأذكار</span><span>الصلوات</span></div>${rows.join('')||'<div><span>—</span><span>ما فيه سجل هالشهر</span><span></span></div>'}</div>`}
 $('#mdetB').addEventListener('click',e=>{const ct=e.target.closest('[data-chatto]');if(ct){$('#mdet').hidden=true;location.hash='msgs';setTimeout(()=>openChat(ct.dataset.chatto),250);return}
@@ -2036,6 +2047,7 @@ function PTOUR(){return[
  {sel:'#cBg',v:'profile',t:'🎨 لون الخلفية',d:'لون الدائرة اللي ورا شخصيتك. الألوان المقفلة 🔒 نفس الشخصيات: اضغطي عليها وتشوفين سعرها.'},
  {sel:'#cFg',v:'profile',t:'🎨 لون الصورة',d:'لون الشخصية نفسها.'},
  {sel:'#cDt',v:'profile',t:'✨ لون التفاصيل',d:'لون التفاصيل الصغيرة في الشخصية، مثل العيون والزينة.'},
+ {sel:'#fLoc',v:'profile',t:'📍 مدينتي',d:'من هنا تختارين مدينتك عشان تطلع مواقيت الصلاة صح، أو «موقعي الحالي». وتقدرين تشغّلين تنبيه الأذان وتضيفين المواقيت لتقويم جوالك.'},
  {sel:'#sBead',v:'profile',t:'📿 لون المسبحة',d:'اللون اللي تختارينه هنا يتلوّن فيه التطبيق كله: الأزرار والعدّاد والمسبحة. ويوم الجمعة يصير التطبيق ذهبي لحاله.'},
  {sel:'#sFs',v:'profile',t:'🔠 حجم الخط',d:'كبّري أو صغّري خط الأذكار على راحتك، وتحتها تشكيل الأذكار: تقدرين تخفينه لو تحبين تقرين بدونه.'},
  {sel:'#sGoal',v:'profile',t:'🎯 الهدف والصوت والاهتزاز',d:'هدف المسبحة: لما توصلين له في الجلسة يجيك تنبيه. وتحته تقدرين تطفين أصوات الأزرار أو الاهتزاز. وكل شي ينحفظ لحاله.'},
@@ -2043,7 +2055,7 @@ function PTOUR(){return[
 const TOUR0=[
  {t:'أهلًا في هِمتي 🌙',d:'خليني أوريك وين كل شي في دقيقة. تقدرين تتخطين الشرح في أي وقت.'},
  {sel:'#navAdhkar',v:'adhkar',t:'📖 الأذكار',d:'الاستيقاظ، والصباح، وبعد الصلاة، والمساء، والنوم. اضغطي على الذكر كل مرة تقولينه، ولما تخلصين القسم تنجمع لك نقاط.'},
- {sel:'#pray',v:'adhkar',t:'🕌 مواقيت الصلاة',d:'تشوفين الصلاة القادمة وكم باقي عليها. سجّلي صلاتك في وقتها وتاخذين نقطتين. واختاري مدينتك من الزر اللي فوق.'},
+ {sel:'#pray',v:'adhkar',t:'🕌 مواقيت الصلاة',d:'تشوفين الصلاة القادمة وكم باقي عليها. سجّلي صلاتك في وقتها وتاخذين نقطتين. ومدينتك تغيّرينها من «صفحتي».'},
  {sel:'nav a[data-v=tasbeeh]',v:'tasbeeh',t:'📿 المسبحة',d:'اضغطي على الدائرة مع كل تسبيحة، وتقدرين تغيّرين الذكر من تحت.'},
  {sel:'nav a[data-v=tasks]',v:'tasks',t:'✅ مهامي',d:'المهام اللي ترسلها لك المنظمة. لو شفتي مهمة عليها 🔒 يعني لازم تكمّلين عددها من المسبحة أول، اضغطي «كمّليها من المسبحة» وبعدها ينفتح زر «أتممتها».'},
  {sel:'#navPosts',v:'adhkar',t:'🎬 ريلز',d:'فيديوهات ومنشورات بترتيب عشوائي. اللي تشوفينه ينتقل لخانة «ما تمت مشاهدته» وتلقينها في آخر الريلز. النقطة الذهبية على الزر تعني فيه شي جديد.'},
@@ -2205,7 +2217,7 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
  function draw(){const now=new Date(),p=PT(now,LOC.lat,LOC.lng,LOC.m),keys=Object.keys(NAMES).filter(k=>k!=='sunrise');
    let nk=keys.find(k=>p[k]>now),nt;if(!nk){const tm=new Date(now);tm.setDate(tm.getDate()+1);nk='fajr';nt=PT(tm,LOC.lat,LOC.lng,LOC.m).fajr}else nt=p[nk];
    $('#prNext').textContent=`الصلاة القادمة: ${NAMES[nk]} ${hm(nt)}`;$('#prLeft').textContent='باقي '+left(nt-now);
-   $('#prCity').textContent=LOC.n;
+   $('#prCity').textContent=LOC.n;$('#prCur').textContent=LOC.n;
    drawChk(p,keys,now);
    $('#prRow').innerHTML=Object.keys(NAMES).map(k=>`<div class="${k===nk?'on':''}${k==='sunrise'?' sr':''}"><small>${NAMES[k]}</small><b>${hm(p[k])}</b></div>`).join('');
    let hij='';try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}catch(_){}
@@ -2213,21 +2225,40 @@ $('#feed').addEventListener('click',async e=>{const b=e.target.closest('[data-dp
    if(ALM)for(const k of keys){const d=now-p[k],key=k+p[k].toDateString();if(d>=0&&d<9e4&&fired!==key){fired=key;chime();vib([300,150,300]);toast('حان الآن وقت صلاة '+NAMES[k]+' 🕌 لا تنسين تسجّلين صلاتك');
      try{if(Notification.permission==='granted')navigator.serviceWorker?.getRegistration().then(r=>r&&r.showNotification('حان وقت صلاة '+NAMES[k],{body:'هِمتي — '+LOC.n,icon:'icon-192.png',tag:'adhan'}))}catch(_){}}}}
  $('#prCities').innerHTML=Object.entries(CTRY).map(([c,t])=>`<p class="ctry">${t}</p>`+CITIES.map((x,i)=>x[5]===c?`<button type="button" class="chipb" data-ci="${i}">${x[0]}</button>`:'').join('')).join('');
- $('#prCityBtn').onclick=()=>{$('#prPick').hidden=!$('#prPick').hidden};
- const setLoc=l=>{LOC=l;try{localStorage.setItem('wird-loc',JSON.stringify(l))}catch(_){}$('#prPick').hidden=true;draw();applyPrefs();sky()};
+ $('#prCityBtn').onclick=()=>{location.hash='profile';setTimeout(()=>{$('#prPick').hidden=false;$('#prChg').textContent='إخفاء ▴';$('#fLoc').scrollIntoView({behavior:'smooth',block:'start'})},250)};
+ $('#prChg').onclick=()=>{const h=!$('#prPick').hidden;$('#prPick').hidden=h;$('#prChg').textContent=h?'تغيير ▾':'إخفاء ▴'};
+ const setLoc=l=>{LOC=l;try{localStorage.setItem('wird-loc',JSON.stringify(l))}catch(_){}$('#prPick').hidden=true;$('#prChg').textContent='تغيير ▾';draw();applyPrefs();sky();toast('صارت مدينتك: '+l.n+' 🕌')};
  $('#prCities').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;const [n,lat,lng,m,tz]=CITIES[+b.dataset.ci];setLoc({n,lat,lng,m,tz})});
  $('#prGps').onclick=()=>{if(!navigator.geolocation){toast('الجوال ما يدعم تحديد الموقع');return}toast('جاري تحديد موقعك…');
    navigator.geolocation.getCurrentPosition(p=>{const la=+p.coords.latitude.toFixed(3),lo=+p.coords.longitude.toFixed(3),m=(la>16&&la<32.5&&lo>34.5&&lo<56)?'uq':(la>30&&la<37.6&&lo>7.5&&lo<11.7)?'tn':'mwl';let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}setLoc({n:'موقعي',lat:la,lng:lo,m,tz});toast('تم تحديد موقعك')},()=>toast('ما قدرت أحدد موقعك، اختاري مدينتك من القائمة'),{timeout:15000,maximumAge:864e5})};
  $('#prAlarm').onchange=e=>{ALM=e.target.checked;try{localStorage.setItem('wird-adhan',ALM?'1':'0')}catch(_){}
    if(ALM&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});toast(ALM?'بيجيك تنبيه وقت الأذان':'تم إيقاف تنبيه الأذان')};
  function winEnd(p,k){const o=['fajr','dhuhr','asr','maghrib','isha'],i=o.indexOf(k);if(k==='fajr')return p.sunrise;if(k==='isha'){const e=new Date(p.isha);e.setHours(23,59,59,999);return e}return p[o[i+1]]}
- function drawChk(p,keys,now){const done=S.members?.[S.me]?.prayers?.[today()]||{};
-   $('#prChk').innerHTML=keys.map(k=>{const st=done[k]?'ok':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
-     return `<button type="button" class="pk ${st}" data-pk="${k}" ${st==='now'&&S.me&&S.canWrite?'':'disabled'}>${st==='ok'?'✓':st==='miss'?'–':''}<small>${NAMES[k]}</small></button>`}).join('')}
- $('#prChk').addEventListener('click',async e=>{const b=e.target.closest('[data-pk]');if(!b||b.disabled||!S.db||!S.me)return;const k=b.dataset.pk;b.disabled=true;
-   const p=PT(new Date(),LOC.lat,LOC.lng,LOC.m);if(!(new Date()>=p[k]&&new Date()<winEnd(p,k))){toast('انتهى وقت تسجيل هذي الصلاة');draw();return}
-   if(await wr(S.db.doc('members/'+S.me).update({prayers:{[today()]:{[k]:Date.now()}}}))){const m=S.members[S.me];if(m){m.prayers=m.prayers||{};m.prayers[today()]={...(m.prayers[today()]||{}),[k]:Date.now()}}
-     chime();toast('تقبّل الله — صلاة '+NAMES[k]+' +٢ نقاط زرقاء');render()}draw()});
+ const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+ function drawChk(p,keys,now){const me=S.members?.[S.me]||{},D=today(),done=me.prayers?.[D]||{},qd=me.prq?.[D]||{},can=!!(S.me&&S.canWrite);
+   $('#prChk').innerHTML=keys.map(k=>{const st=done[k]?'ok':qd[k]?'qd':now<p[k]?'wait':now<winEnd(p,k)?'now':'miss';
+     return `<button type="button" class="pk ${st}" data-pk="${k}" ${(st==='now'||st==='miss')&&can?'':'disabled'}>${st==='ok'?'✓':st==='qd'?'↺':st==='miss'&&!can?'–':''}<small>${NAMES[k]}${st==='qd'?' (قضاء)':''}</small></button>`}).join('');
+   const Y=yKey(),yd=new Date(now);yd.setDate(yd.getDate()-1);const yp=PT(yd,LOC.lat,LOC.lng,LOC.m),yDone=me.prayers?.[Y]||{},yQ=me.prq?.[Y]||{},j=+me.joined||0;
+   const miss=can?keys.filter(k=>!yDone[k]&&!yQ[k]&&(!j||j<winEnd(yp,k))):[];
+   const el=$('#prYest');el.hidden=!miss.length;
+   el.innerHTML=miss.length?`<p>صلوات أمس اللي ما سجّلتيها (تقدرين تسجّلينها لين آخر اليوم، تنحسب صلاة بدون نقاط):</p><div class="yrow">${keys.map(k=>miss.includes(k)?`<button type="button" class="pk yd" data-py="${k}"><small>${NAMES[k]}</small></button>`:`<button type="button" class="pk ${yDone[k]?'ok':'qd'}" disabled>${yDone[k]?'✓':'↺'}<small>${NAMES[k]}</small></button>`).join('')}</div>`:''}
+ let PQ=null;
+ function askPr(o){PQ=o;$('#prQt').textContent=o.t;$('#prQp').textContent=o.p;$('#prQy').textContent=o.y;$('#prQn').hidden=!o.n;$('#prQn').textContent=o.n||'';$('#prQ').hidden=false}
+ async function logPr(day,k,kind){if(!S.db||!S.me||!S.canWrite)return;const t=Date.now(),m=S.members[S.me]||{};
+   const upd=kind==='q'?{prq:{[day]:{[k]:t}}}:kind==='c'?{prayers:{[day]:{[k]:t}},prc:{[day]:{[k]:1}}}:{prayers:{[day]:{[k]:t}}};
+   if(!await wr(S.db.doc('members/'+S.me).update(upd)))return;
+   for(const f in upd){m[f]=m[f]||{};m[f][day]={...(m[f][day]||{}),...upd[f][day]}}
+   chime();toast(kind==='q'?'تقبّل الله — انسجلت صلاة '+NAMES[k]+' (بدون نقاط)':'تقبّل الله — صلاة '+NAMES[k]+' +٢ نقاط زرقاء');render();draw()}
+ $('#prQy').onclick=()=>{const o=PQ;$('#prQ').hidden=true;PQ=null;if(o)logPr(o.day,o.k,o.yes)};
+ $('#prQn').onclick=()=>{const o=PQ;$('#prQ').hidden=true;PQ=null;if(o&&o.no)logPr(o.day,o.k,o.no)};
+ $('#prQx').onclick=()=>{$('#prQ').hidden=true;PQ=null};
+ $('#prQ').addEventListener('click',e=>{if(e.target.id==='prQ'){$('#prQ').hidden=true;PQ=null}});
+ $('#prChk').addEventListener('click',async e=>{const b=e.target.closest('[data-pk]');if(!b||b.disabled||!S.db||!S.me)return;const k=b.dataset.pk,D=today();
+   const now=new Date(),p=PT(now,LOC.lat,LOC.lng,LOC.m);if(now<p[k]){draw();return}
+   if(now<winEnd(p,k)){b.disabled=true;await logPr(D,k,'ok');return}
+   askPr({day:D,k,t:'هل صلّيتي صلاة '+NAMES[k]+' قبل خروج وقتها؟',p:'إذا صلّيتيها في وقتها وبس نسيتي تسجّلين، تنحسب لك في وقتها مع النقاط. وإذا صلّيتيها بعد ما طلع الوقت تنسجل قضاء بدون نقاط.',y:'إيه، صلّيتها في وقتها ✓ (+٢)',yes:'c',n:'صلّيتها بعد خروج الوقت (قضاء)',no:'q'})});
+ $('#prYest').addEventListener('click',e=>{const b=e.target.closest('[data-py]');if(!b)return;const k=b.dataset.py;
+   askPr({day:yKey(),k,t:'تسجيل صلاة '+NAMES[k]+' لأمس',p:'صلوات أمس تنسجل إنك صلّيتيها، بس بدون نقاط.',y:'سجّليها ✓',yes:'q'})});
  $('#prIcs').onclick=()=>{const z=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//himmati//ar','X-WR-CALNAME:مواقيت الصلاة - هِمتي'];
    const d0=new Date();for(let i=0;i<30;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const p=PT(d,LOC.lat,LOC.lng,LOC.m);
      for(const k of ['fajr','dhuhr','asr','maghrib','isha']){const t=p[k].getTime();L.push('BEGIN:VEVENT','UID:'+k+'-'+t+'@himmati','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(t),'DTEND:'+z(t+15*6e4),'SUMMARY:🕌 صلاة '+NAMES[k],'DESCRIPTION:هِمتي — سجّلي صلاتك في التطبيق','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:حان وقت صلاة '+NAMES[k],'END:VALARM','END:VEVENT')}}
@@ -2305,7 +2336,7 @@ const KB=[
  {k:['ريلز','فيديو','الفيديو','تسريع','اسرع','اوقف','ايقاف','اقدم','ارجع','اطلع من'],a:'تحكم الريلز:\n• ضغطة بالنص: تشغيل / إيقاف.\n• ضغطتين يمين: قدّام ١٠ ثواني.\n• ضغطتين يسار: رجوع ١٠ ثواني.\n• ضغط مطوّل يمين: تسريع ×٢.\n• الخط تحت: اسحبيه للتقديم والترجيع.\n• السهم فوق يمين: للخروج.\nواللي تشوفينه ينتقل لخانة «ما تمت مشاهدته» في آخر الريلز.'},
  {k:['نقاط','نقطه','ياقوت','ياقوته','رصيد','رصيدي','مستوى','مستواي','اجمع','تجميع','زرقاء'],a:'تجمعين النقاط من:\n• أذكار الصباح أو المساء في وقتها: ٧ نقاط زرقاء.\n• أذكار النوم: ٧، والاستيقاظ: ٣، وبعد كل صلاة: ١ (لين ٥ باليوم).\n• تسجيل الصلاة في وقتها: ٢.\n• المهام: حسب اللي تحطه المنظمة.\nكل ٢٠ زرقاء = ياقوتة 💎، ومستواك يرتفع مع النقاط.',b:[['📊 الترتيب',GO('board')]]},
  {k:['اذكار','الاذكار','الصباح','المساء','النوم','الاستيقاظ','عداد','ذكر'],a:'في صفحة «الأذكار» اختاري القسم من فوق (الاستيقاظ، الصباح، بعد الصلاة، المساء، النوم)، واضغطي على الذكر كل مرة تقولينه. لما يخلص ينتقل للي بعده لحاله.\nفي الصباح والمساء: الأذكار اللي عددها ١٠٠ اختيارية.',b:[['📖 الأذكار',GO('adhkar')]]},
- {k:['صلاه','الصلاه','مواقيت','الفجر','الظهر','العصر','المغرب','العشاء','مدينه','مدينتي','اذان'],a:'مواقيت الصلاة فوق في صفحة الأذكار. غيّري مدينتك من زر المدينة، أو «موقعي الحالي».\nبعد ما تصلين اضغطي على الصلاة في «صلواتي اليوم» عشان تنسجل وتاخذين نقطتين إذا كانت في وقتها 🕌',b:[['🕌 المواقيت',()=>{$('#help').hidden=true;location.hash='adhkar';setTimeout(()=>$('#pray').scrollIntoView({block:'center'}),300)}]]},
+ {k:['صلاه','الصلاه','مواقيت','الفجر','الظهر','العصر','المغرب','العشاء','مدينه','مدينتي','اذان'],a:'مواقيت الصلاة فوق في صفحة الأذكار. ومدينتك تغيّرينها من «صفحتي» ← «📍 مدينتي»، أو اختاري «موقعي الحالي».\nبعد ما تصلين اضغطي على الصلاة في «صلواتي اليوم» عشان تنسجل وتاخذين نقطتين إذا كانت في وقتها 🕌',b:[['🕌 المواقيت',()=>{$('#help').hidden=true;location.hash='adhkar';setTimeout(()=>$('#pray').scrollIntoView({block:'center'}),300)}]]},
  {k:['مسبحه','المسبحه','تسبيح','اسبح','هدف'],a:'المسبحة: اضغطي على الدائرة مع كل تسبيحة، وغيّري الذكر من الأزرار فوقها. وتقدرين تحطين هدف للجلسة من «حسابي».',b:[['📿 المسبحة',GO('tasbeeh')]]},
  {k:['مهمه','مهام','مهامي','اتممتها','تمت'],a:'المهام في «مهامي». بعد ما تخلصين المهمة اضغطي «أتممتها».\nإذا عليها 🔒 فهي مربوطة بالمسبحة: اضغطي «كمّليها من المسبحة» وكمّلي العدد، وبعدها ينفتح الزر.',b:[['✅ مهامي',GO('tasks')]]},
  {k:['اسم','اسمي','الاسم'],a:'تغيير الاسم من «حسابي» في خانة الاسم ثم «حفظ». أول مرة مجاني، وبعدها بـ ١٠ ياقوت.',b:[['👤 صفحتي',GO('profile')]]},
