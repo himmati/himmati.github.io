@@ -383,9 +383,11 @@ body.locked main,body.locked nav,body.locked header{visibility:hidden}
 .prwrap{perspective:700px}.prow2.fo{animation:pfo .18s ease-in forwards}.prow2.fi{animation:pfi .22s ease-out}
 @keyframes pfo{to{transform:rotateY(90deg);opacity:.3}}@keyframes pfi{from{transform:rotateY(-90deg);opacity:.3}to{transform:none;opacity:1}}
 .row .nm small.seen{color:var(--mut);font-size:11.5px}.row .nm small.seen.on{color:#86efac}
+.tdone{margin-top:12px}.tdone summary{cursor:pointer;color:var(--mut);font-size:14px;padding:8px 4px}.tdone .task{opacity:.75}
 .penn{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:#ff6b9a;color:#fff;font-size:13px;line-height:22px;text-align:center;vertical-align:middle}.penn:empty{display:none}
 .penall{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.penall:empty{display:none}
-.penm{margin-top:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.05)}.penm>.frh{margin-bottom:6px}
+.penm{margin-top:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.05)}.penm>.frh{margin-bottom:6px}summary.frh{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}summary.frh::-webkit-details-marker{display:none}summary.frh>div{flex:1}.penar{transition:transform .2s;color:var(--mut)}details.penm[open] .penar{transform:rotate(180deg)}
+.penmb{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.penmb .btn{margin:0}
 .peni{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(214,204,255,.12)}
 .peni p{margin:0;font-size:13.5px}.peni p small{display:block;color:var(--mut);font-size:12px}
 .penc{display:flex;align-items:center;gap:6px}.penc input{width:52px;padding:6px;text-align:center;border-radius:10px}.penc .btn{margin:0;padding:6px 10px;font-size:12.5px}
@@ -1199,13 +1201,18 @@ function penWhy(c){const M=S.members[c.uid]?.sex==='m';
   if(c.t==='m'||c.t==='e')return (M?'ما قال ':'ما قالت ')+(c.t==='m'?'أذكار الصباح':'أذكار المساء')+' في وقتها';
   return (c.lateDone?(M?'خلّص مهمة بعد موعدها: ':'خلّصت مهمة بعد موعدها: '):(M?'ما خلّص مهمة لين انتهى موعدها: ':'ما خلّصت مهمة لين انتهى موعدها: '))+'«'+(c.task?.title||'مهمة')+'»'}
 const penWhen=c=>c.t==='t'?'الموعد '+fmt(c.at):dayLbl(c.day);
+const hOf=u=>S.members[u]?.sex==='m'?'ه':'ها';
 function renderPen(){const dot=$('#penDot');if(!S.admin){if(dot)dot.hidden=true;return}
   const L=penPending(),n=L.length;$('#penN').textContent=n?ar(n):'';if(dot)dot.hidden=!n;
   const by={};for(const c of L)(by[c.uid]=by[c.uid]||[]).push(c);
   $('#penAll').innerHTML=n>1?`<button type="button" class="btn sm p" data-penall="1">✓ اخصمي كل المقترح (${ar(n)})</button><button type="button" class="btn sm" data-penall="0">✗ لا تخصمين أي شي</button>`:'';
-  $('#penList').innerHTML=n?Object.entries(by).map(([u,cs])=>`<div class="penm"><div class="frh">${avatar(u,36)}<div><b>${esc(nm(u))}</b><small>${ar(cs.length)} ${cs.length>10||cs.length<3?'تنبيه':'تنبيهات'}</small></div></div>${cs.map(c=>`<div class="peni"><p>${esc(penWhy(c))}<small>${esc(penWhen(c))} · المفروض ينقص ${ar(PEN_SUG[c.t])} ${PEN_SUG[c.t]>2&&PEN_SUG[c.t]<11?'نقاط زرقاء':'نقطة زرقاء'}</small></p>
-     <div class="penc"><input type="number" inputmode="numeric" min="0" max="50" value="${PEN_SUG[c.t]}" aria-label="كم ينقص" data-pnum="${esc(c.key)}"><button type="button" class="btn sm p" data-pyes="${esc(c.key)}">انقصي</button><button type="button" class="btn sm" data-pno="${esc(c.key)}">لا</button></div></div>`).join('')}</div>`).join('')
+  const OP=new Set([...$('#penList').querySelectorAll('details.penm[open]')].map(d=>d.dataset.u));
+  $('#penList').innerHTML=n?Object.entries(by).map(([u,cs])=>{const sug=cs.reduce((a,c)=>a+PEN_SUG[c.t],0),ded=penSum(u);return `<details class="penm" data-u="${esc(u)}"${OP.has(u)?' open':''}><summary class="frh">${avatar(u,36)}<div><b>${esc(nm(u))}</b><small>${ar(cs.length)} ${cs.length>10||cs.length<3?'تنبيه':'تنبيهات'} · المقترح ${ar(sug)}${ded?' · انخصم من'+hOf(u)+' قبل '+ar(ded):''}</small></div><span class="penar">▾</span></summary>
+     <div class="penmb"><button type="button" class="btn sm p" data-pmyes="${esc(u)}">✓ اخصمي كل المقترح من${hOf(u)} (${ar(sug)})</button><button type="button" class="btn sm" data-pmclr="${esc(u)}">🤍 شيلي كل الخصومات عن${hOf(u)}</button></div>${cs.map(c=>`<div class="peni"><p>${esc(penWhy(c))}<small>${esc(penWhen(c))} · المفروض ينقص ${ar(PEN_SUG[c.t])} ${PEN_SUG[c.t]>2&&PEN_SUG[c.t]<11?'نقاط زرقاء':'نقطة زرقاء'}</small></p>
+     <div class="penc"><input type="number" inputmode="numeric" min="0" max="50" value="${PEN_SUG[c.t]}" aria-label="كم ينقص" data-pnum="${esc(c.key)}"><button type="button" class="btn sm p" data-pyes="${esc(c.key)}">انقصي</button><button type="button" class="btn sm" data-pno="${esc(c.key)}">لا</button></div></div>`).join('')}</details>`}).join('')
    :'<div class="empty">ما فيه شي ينتظر قرارك 🤍</div>';
+  const dedU=Object.keys(S.members).filter(u=>!by[u]&&penSum(u)>0);
+  $('#penList').insertAdjacentHTML('beforeend',dedU.length?`<p class="note" style="margin:14px 0 4px">انخصم منهم قبل:</p>`+dedU.map(u=>`<div class="penm"><div class="frh">${avatar(u,36)}<div><b>${esc(nm(u))}</b><small>انخصم من${hOf(u)} ${ar(penSum(u))}</small></div></div><div class="penmb"><button type="button" class="btn sm" data-pmclr="${esc(u)}">🤍 شيلي كل الخصومات عن${hOf(u)}</button></div></div>`).join(''):'');
   const P=penDec(),H=Object.entries(P).filter(([,v])=>v).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,60);
   $('#penHist').innerHTML=H.length?H.map(([k,v])=>{const [u,...r]=k.split('|'),ck=r.join('|'),[t,id]=[ck.slice(0,1),ck.slice(2)],task=t==='t'?S.tasks.find(x=>x.id===id):null;
     const why=t==='t'?'مهمة «'+(task?.title||'محذوفة')+'»':(t==='m'?'أذكار الصباح':'أذكار المساء')+' — '+dayLbl(id);
@@ -1217,6 +1224,11 @@ $('#penBox').addEventListener('click',async e=>{if(!S.admin||!S.db)return;const 
   if(b.dataset.pyes){const k=b.dataset.pyes,inp=$('#penBox').querySelector(`[data-pnum="${CSS.escape(k)}"]`),n=Math.max(0,Math.min(50,Math.round(+inp?.value||0)));b.disabled=true;
     if(await penSet({[k]:{n,at:t}}))toast(n?'انخصم '+ar(n)+' من '+nm(k.split('|')[0]):'ما انخصم شي');b.disabled=false;return}
   if(b.dataset.pno){const k=b.dataset.pno;b.disabled=true;if(await penSet({[k]:{n:0,at:t}}))toast('تمام، ما انخصم من '+nm(k.split('|')[0]));b.disabled=false;return}
+  if(b.dataset.pmyes||b.dataset.pmclr){const u=b.dataset.pmyes||b.dataset.pmclr,yes=!!b.dataset.pmyes;
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=yes?'متأكدة؟ اضغطي مرة ثانية للخصم':'متأكدة؟ كل خصومات'+hOf(u)+' بتنشال';setTimeout(()=>{if(b.isConnected)renderPen()},3500);return}
+    const o={},P=penDec();for(const c of penPending().filter(c=>c.uid===u)){const inp=$('#penBox').querySelector(`[data-pnum="${CSS.escape(c.key)}"]`);o[c.key]={n:yes?Math.max(0,Math.min(50,Math.round(+(inp?.value??PEN_SUG[c.t])||0))):0,at:t}}
+    if(!yes)for(const k in P)if(k.startsWith(u+'|')&&P[k]&&+P[k].n>0)o[k]={n:0,at:t};
+    if(!Object.keys(o).length){renderPen();return}b.disabled=true;if(await penSet(o))toast(yes?'انخصم المقترح من '+nm(u):'انشالت كل الخصومات عن '+nm(u)+' 🤍');return}
   if(b.dataset.penall){const yes=b.dataset.penall==='1',L=penPending();if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=yes?'متأكدة؟ اضغطي مرة ثانية للخصم':'متأكدة؟ اضغطي مرة ثانية';setTimeout(()=>{if(b.isConnected)renderPen()},3500);return}
     const o={};for(const c of L){const inp=$('#penBox').querySelector(`[data-pnum="${CSS.escape(c.key)}"]`);o[c.key]={n:yes?Math.max(0,Math.min(50,Math.round(+(inp?.value??PEN_SUG[c.t])||0))):0,at:t}}
     b.disabled=true;if(await penSet(o))toast(yes?'انخصم كل المقترح':'ما انخصم شي — انشالت التنبيهات');return}
@@ -1604,11 +1616,15 @@ function renderTasks(){
   $('#myMed').innerHTML=medTiles(S.me?bal(S.me):split(0));
   const mine=S.tasks.filter(t=>t.to==='all'||t.to===S.me),done=S.members[S.me]?.done||{};
   mine.sort((a,b)=>(!!done[a.id]-!!done[b.id])||((a.due||9e15)-(b.due||9e15)));
-  $('#myTasks').innerHTML=(mine.some(t=>t.due&&!done[t.id])?notifBar():'')+(mine.length?mine.map(t=>`<div class="task"><div class="tx"><h3>${esc(t.title)}</h3>${t.note?`<p>${esc(t.note)}</p>`:''}${dueLine(t,done[t.id])}${chip(t)}
+  const act=mine.filter(t=>!done[t.id]),fin=mine.filter(t=>done[t.id]).sort((a,b)=>done[b.id]-done[a.id]);
+  const tile=t=>`<div class="task"><div class="tx"><h3>${esc(t.title)}</h3>${t.note?`<p>${esc(t.note)}</p>`:''}${dueLine(t,done[t.id])}${chip(t)}
     ${t.dz&&t.need&&!done[t.id]?(()=>{const p=Math.min(tprog(t.id),t.need);return `<p class="lnk2">📿 ${esc(DZ[t.dz]||'')}: <b>${ar(p)} / ${ar(t.need)}</b></p><div class="bar"><i style="width:${p/t.need*100}%"></i></div>${p<t.need?`<button class="btn sm p" data-gotb="${esc(t.dz)}">📿 كمّليها من المسبحة</button>`:''}`})():''}
     ${t.due&&!done[t.id]&&t.due>Date.now()?`<button class="btn sm" data-ics="${esc(t.id)}">${CLK}أضيفيها لتقويم جوالي</button>`:''}</div>
-    <button class="btn ${done[t.id]?'done':''}${t.dz&&t.need&&!done[t.id]&&tprog(t.id)<t.need?' lockd':''}" data-done="${esc(t.id)}" ${S.canWrite&&S.me?'':'disabled'}>${done[t.id]?'تمّت':t.dz&&t.need&&tprog(t.id)<t.need?'🔒 أتممتها':'أتممتها'}</button></div>`).join('')
-    :'<div class="empty">ما فيه مهام لك الحين. المنظم يضيفها من لوحته.</div>');
+    <button class="btn ${done[t.id]?'done':''}${t.dz&&t.need&&!done[t.id]&&tprog(t.id)<t.need?' lockd':''}" data-done="${esc(t.id)}" ${S.canWrite&&S.me?'':'disabled'}>${done[t.id]?'تمّت':t.dz&&t.need&&tprog(t.id)<t.need?'🔒 أتممتها':'أتممتها'}</button></div>`;
+  const open=$('#myTasks').querySelector('.tdone')?.open||false;
+  $('#myTasks').innerHTML=(act.some(t=>t.due)?notifBar():'')+(act.length?act.map(tile).join('')
+    :`<div class="empty">${fin.length?'خلّصتي كل مهامك، الله يعطيك العافية 🤍':'ما فيه مهام لك الحين. المنظم يضيفها من لوحته.'}</div>`)
+    +(fin.length?`<details class="tdone"${open?' open':''}><summary>✓ المهام اللي خلّصتيها (${ar(fin.length)})</summary>${fin.map(tile).join('')}</details>`:'');
 }
 $('#myTasks').addEventListener('click',async e=>{const g=e.target.closest('[data-gotb]');if(g){S.dz=g.dataset.gotb;S.session=0;location.hash='tasbeeh';renderTb();return}
   const b=e.target.closest('[data-done]');if(!b||!S.me)return;const id=b.dataset.done;
@@ -1875,8 +1891,8 @@ const fmt=ms=>{try{return new Date(ms).toLocaleString('ar-SA-u-ca-gregory',{week
 const rel=ms=>{const d=ms-Date.now(),a=Math.abs(d),f=new Intl.RelativeTimeFormat('ar-u-nu-arab',{numeric:'auto'});
   return a<36e5?f.format(Math.round(d/6e4),'minute'):a<864e5?f.format(Math.round(d/36e5),'hour'):f.format(Math.round(d/864e5),'day')};
 function dueLine(t,doneAt){if(!t.due)return'';const now=Date.now();
-  if(doneAt)return `<p class="due ok">${CLK}${doneAt<=t.due?'أُنجزت في وقتها':'أُنجزت بعد الموعد — نقصت نقطة زرقاء'}</p>`;
-  if(t.due<now)return `<p class="due late">${CLK}انتهى الوقت ${rel(t.due)} — نقصت نقطة زرقاء</p>`;
+  if(doneAt)return `<p class="due ok">${CLK}${doneAt<=t.due?'أُنجزت في وقتها':'أُنجزت بعد الموعد'}</p>`;
+  if(t.due<now)return `<p class="due late">${CLK}انتهى الوقت ${rel(t.due)} — للحين تقدرين تخلّصينها</p>`;
   return `<p class="due${t.due-now<36e5?' soon':''}">${CLK}${fmt(t.due)} · ${rel(t.due)}</p>`}
 const canNotify=()=>{try{return 'Notification' in window&&Notification.permission!=='denied'}catch(_){return false}};
 const notifBar=()=>canNotify()&&Notification.permission!=='granted'?`<div class="nbar"><span>${CLK}فعّلي تنبيهات المتصفح عشان يجيك تذكير بالمهام</span><button class="btn sm p" id="nOn">تفعيل</button></div>`:'';
